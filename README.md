@@ -79,7 +79,7 @@ English is the source edition. Translations are separate Markdown editions so ea
 
 ## Contribute
 
-Found a mistake, unclear explanation or missing example? Open an [issue](../../issues) with the page name and a specific suggestion. For larger changes, read [CONTRIBUTING.md](CONTRIBUTING.md).
+Found a mistake, unclear explanation or missing example? Open an [issue](https://github.com/yasan0909/Morrow/issues) with the page name and a specific suggestion. For larger changes, read [CONTRIBUTING.md](CONTRIBUTING.md).
 
 Please do not include passwords, private keys, access tokens or private customer data in public issues or pull requests.
 
