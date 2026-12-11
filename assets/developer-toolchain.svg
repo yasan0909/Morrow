@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="250" viewBox="0 0 1200 250" role="img" aria-labelledby="title desc">
+<title id="title">Developer toolchain</title><desc id="desc">A balanced toolchain connects editing, version control, debugging, testing and automation.</desc>
+<rect width="1200" height="250" rx="22" fill="#f4f7fb"/>
+<g font-family="Inter,Segoe UI,Arial,sans-serif">
+<g fill="#e7f2ff" stroke="#6595c9" stroke-width="2"><rect x="28" y="62" width="195" height="122" rx="16"/><rect x="268" y="62" width="195" height="122" rx="16"/></g>
+<g fill="#e8f5ef" stroke="#5caa86" stroke-width="2"><rect x="508" y="62" width="195" height="122" rx="16"/><rect x="748" y="62" width="195" height="122" rx="16"/></g>
+<g fill="#e9eaff" stroke="#7779d4" stroke-width="2"><rect x="988" y="62" width="184" height="122" rx="16"/></g>
+<g font-size="21" font-weight="700" text-anchor="middle"><text x="125" y="111" fill="#203d66">Edit</text><text x="365" y="111" fill="#203d66">Version</text><text x="605" y="111" fill="#245b42">Debug</text><text x="845" y="111" fill="#245b42">Test</text><text x="1080" y="111" fill="#282b65">Automate</text></g>
+<g font-size="14" fill="#52657a" text-anchor="middle"><text x="125" y="143">Editor + IDE</text><text x="365" y="143">Git + review</text><text x="605" y="143">Inspect behavior</text><text x="845" y="143">Verify outcomes</text><text x="1080" y="143">Repeatable checks</text></g>
+<g stroke="#52657a" stroke-width="3" fill="none"><path d="M228 123h35m-9 -9 9 9-9 9"/><path d="M468 123h35m-9 -9 9 9-9 9"/><path d="M708 123h35m-9 -9 9 9-9 9"/><path d="M948 123h35m-9 -9 9 9-9 9"/></g>
+<text x="600" y="220" text-anchor="middle" font-size="14" fill="#52657a">Choose tools for a real need, then keep the workflow reproducible.</text>
+</g></svg>
