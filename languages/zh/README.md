@@ -42,7 +42,7 @@ Morrow 是一个开放的开发实践指南，介绍现代软件开发中常用�
 
 ## 参与项目
 
-如果发现错误、难以理解的说明或缺少的实用案例，请提交 [Issue](../../issues)。较大的修改请先阅读 [贡献指南](../../CONTRIBUTING.md)。
+如果发现错误、难以理解的说明或缺少的实用案例，请提交 [Issue](https://github.com/yasan0909/Morrow/issues)。较大的修改请先阅读 [贡献指南](../../CONTRIBUTING.md)。
 
 请勿在 Issue 或 Pull Request 中发布密码、私钥、访问令牌或用户隐私数据。
 
