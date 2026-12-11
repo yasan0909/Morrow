@@ -15,9 +15,22 @@ A useful repository usually answers these questions quickly:
 
 A strong README is not a sales pitch. Put the purpose, current status, setup steps and limitations near the top. Link deeper explanations rather than forcing every detail into one page.
 
+For a practical setup walkthrough, see [Repository setup](repository-setup.md).
+
 ## Branch-based collaboration
 
 A common workflow:
+
+```mermaid
+flowchart TD
+  A[Choose an issue or task] --> B[Create a branch]
+  B --> C[Make a focused change]
+  C --> D[Commit and push]
+  D --> E[Open a pull request]
+  E --> F[Review and update]
+  F --> G[Checks pass]
+  G --> H[Merge using project policy]
+```
 
 1. Create an issue or agree on a task.
 2. Create a branch from the default branch.
@@ -40,33 +53,19 @@ A good PR description includes:
 - **Risk:** behavior that might change or require extra review.
 - **Related work:** issue links or follow-up tasks.
 
-Keep PRs small enough to review. If a change touches unrelated areas, consider splitting it.
-
-## Issues that lead to action
-
-Before opening an issue, search existing issues and documentation. A useful bug report includes:
-
-- A short, specific title.
-- Expected behavior.
-- Actual behavior.
-- Steps to reproduce.
-- Relevant versions and environment.
-- A minimal example or sanitized log, when safe.
-
-Never include passwords, API keys, private user data or unredacted production logs.
+Keep PRs small enough to review. If a change touches unrelated areas, consider splitting it. Use the [pull request checklist](pull-request-checklist.md) before requesting review.
 
 ## Reviews that help
 
 Review the behavior and maintainability, not the author's personality. Ask questions when intent is unclear, explain why a concern matters, and distinguish blocking defects from optional suggestions.
 
-Review checklist:
+The full [pull request review guide](reviewing-pull-requests.md) explains how to inspect behavior, security, tests and maintainability, and how to leave useful comments.
 
-- Does the change solve the stated problem?
-- Are edge cases handled?
-- Are tests meaningful?
-- Are names and structure understandable?
-- Could it expose secrets or weaken permissions?
-- Does documentation need an update?
+## Issues and project planning
+
+A useful issue includes a specific title, expected and actual behavior, reproduction steps, environment details and sanitized evidence. Feature requests should explain the problem before prescribing an implementation.
+
+Use [Issues and Projects](issues-and-projects.md) for issue templates, labels, linking work and keeping a project board manageable.
 
 ## GitHub features worth knowing
 
