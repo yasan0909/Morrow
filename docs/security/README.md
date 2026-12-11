@@ -8,6 +8,8 @@ Security is part of ordinary engineering and maintenance. A small project still 
 
 ## 1. Start with a threat-aware mindset
 
+For a current overview of common web application risks, consult the [OWASP Top 10](https://owasp.org/projects/top-ten). The 2025 edition is the current release listed by OWASP at the time this guide was updated. It is an awareness and prioritization resource, not a complete security checklist or proof that an application is safe.
+
 Before choosing a control, identify:
 - what data or capability needs protection;
 - who or what should be allowed to access it;
@@ -181,7 +183,11 @@ Do not test security controls against someone else's service without permission.
 
 ## Video and guided learning
 
+<p align="center"><a href="https://www.youtube.com/watch?v=yGOXewm3DsA"><img src="https://img.youtube.com/vi/yGOXewm3DsA/hqdefault.jpg" width="72%" alt="Watch the OWASP Foundation introduction to the OWASP Top 10 2025"></a></p>
+
+- [OWASP Top 10: 2025 overview](https://www.youtube.com/watch?v=yGOXewm3DsA) — an OWASP Foundation presentation explaining the current awareness categories.
 - [GitHub Actions security hardening](https://docs.github.com/en/actions/security-for-github-actions/security-guides/security-hardening-for-github-actions) — practical official guidance for workflow security.
+- [OWASP Top 10](https://owasp.org/projects/top-ten/)
 - [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/) — concise, implementation-oriented security references.
 - [GitHub Code Security](https://docs.github.com/en/code-security) — official guides to repository security features.
 
