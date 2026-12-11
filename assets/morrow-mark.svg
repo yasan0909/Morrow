@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title desc">
+  <title id="title">Morrow</title>
+  <desc id="desc">Morrow — a practical place to get better at building software.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#111827"/>
+      <stop offset="1" stop-color="#243b53"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#a7f3d0"/>
+      <stop offset="1" stop-color="#60a5fa"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="360" rx="28" fill="url(#bg)"/>
+  <circle cx="1010" cy="90" r="180" fill="#ffffff" opacity=".035"/>
+  <circle cx="1080" cy="310" r="130" fill="#ffffff" opacity=".035"/>
+  <path d="M92 236V122h25l37 55 37-55h25v114h-27v-72l-35 50-35-50v72z" fill="url(#accent)"/>
+  <text x="275" y="185" fill="#f8fafc" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="82" font-weight="700" letter-spacing="-3">Morrow</text>
+  <text x="280" y="238" fill="#cbd5e1" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="25">A practical place to get better at building software.</text>
+  <path d="M280 270h190" stroke="url(#accent)" stroke-width="5" stroke-linecap="round"/>
+</svg>
