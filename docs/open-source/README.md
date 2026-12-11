@@ -153,6 +153,10 @@ If the project does not accept contributions or the task is outside its scope, c
 
 ## Video and guided practice
 
+<p align="center"><a href="https://www.youtube.com/watch?v=WldXhauP024"><img src="https://img.youtube.com/vi/WldXhauP024/hqdefault.jpg" width="72%" alt="Watch GitHub's beginner guide to open-source contributions"></a></p>
+
+- [Getting started with open source contributions for beginners](https://www.youtube.com/watch?v=WldXhauP024) — official GitHub walkthrough from finding a project to making a first contribution.
+- [Open Source Friday: Your first contribution to OSS](https://www.youtube.com/watch?v=OsYqwxMC1tA) — an end-to-end example of a first contribution and pull request.
 - [GitHub Skills](https://skills.github.com/) — interactive exercises for pull requests and contributing.
 - [GitHub Docs: Contributing to projects](https://docs.github.com/en/get-started/exploring-projects-on-github/contributing-to-open-source) — official contribution guidance.
 - [GitHub for Beginners video series](https://www.youtube.com/@GitHub) — official GitHub learning videos.
