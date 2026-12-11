@@ -14,20 +14,15 @@ Look for software you already use or a problem you understand. Before choosing a
 
 A high star count does not guarantee that a project is active, safe or welcoming.
 
-## Start small and verify the setup
+## Read the project before changing it
 
-1. Read the README, contribution guide and code of conduct.
-2. Search issues and pull requests to avoid duplicate work.
-3. Ask a focused question if the expected behavior is unclear.
-4. Fork the repository if that is the project's workflow.
-5. Clone your fork and add the original repository as an upstream remote.
-6. Create a branch for one change.
-7. Reproduce the problem before editing.
-8. Make the smallest change that solves it.
-9. Run relevant tests and checks.
-10. Open a pull request with context and test results.
+Start with the README, contribution guide, code of conduct and security policy. Look at recent releases and pull requests to understand the project's conventions. Search existing issues before reporting a bug or starting a feature.
 
-Example remote setup:
+If the expected behavior is unclear, ask one focused question. Avoid opening a large pull request before maintainers agree that the change fits the project.
+
+## Set up a fork-based workflow
+
+Some projects accept branches from collaborators; others use forks. Follow the repository's instructions. A common fork workflow looks like this:
 
 ```bash
 git clone https://github.com/YOUR-USER/PROJECT.git
@@ -39,6 +34,29 @@ git switch -c fix/clear-problem-name
 
 Replace the example names with the actual repository and account. Do not push to a repository you do not own unless you have permission.
 
+Before making a change, sync your local base branch when appropriate:
+
+```bash
+git fetch upstream
+git switch main
+git merge upstream/main
+git push origin main
+```
+
+Some projects prefer rebase instead of merge for this step. Follow their documented workflow.
+
+## Reproduce before you edit
+
+For a bug:
+1. Record the current behavior.
+2. Find the smallest reliable reproduction.
+3. Confirm whether the behavior is a bug or documented limitation.
+4. Add or identify a test that demonstrates the problem.
+5. Make the smallest change that fixes it.
+6. Run the relevant tests and checks again.
+
+This prevents a patch from solving a symptom while leaving the cause untouched.
+
 ## Make a contribution easy to review
 
 - Keep one logical change per pull request.
@@ -48,6 +66,8 @@ Replace the example names with the actual repository and account. Do not push to
 - Mention limitations and follow-up work.
 - Respond to review comments respectfully.
 
+A useful PR description states the motivation, summary, testing performed and anything that remains untested.
+
 ## Etiquette that saves time
 
 Be patient: maintainers may be volunteers. Do not demand a review or repeatedly ping people. If you disagree, explain the technical trade-off and stay focused on the project. Follow the repository's stated process even if another project does things differently.
@@ -55,13 +75,22 @@ Be patient: maintainers may be volunteers. Do not demand a review or repeatedly 
 ## Non-code contributions
 
 Useful contributions include:
-
 - Reproducing a bug with a minimal example.
 - Improving unclear installation or upgrade instructions.
 - Adding missing examples.
 - Testing a release on a different platform.
 - Translating documentation while preserving technical meaning.
 - Helping triage issues using the project's guidelines.
+
+## Before you submit
+
+- [ ] I read the contribution instructions.
+- [ ] The issue or task is understood.
+- [ ] My change is focused.
+- [ ] I ran relevant checks and described what I did.
+- [ ] I updated documentation where needed.
+- [ ] I removed secrets and private information.
+- [ ] The PR explains why the change is useful.
 
 ## Official references
 
