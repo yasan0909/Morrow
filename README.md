@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://github.com/yasan0909/Morrow/actions/workflows/markdown-links.yml"><img src="https://github.com/yasan0909/Morrow/actions/workflows/markdown-links.yml/badge.svg" alt="Markdown link checks"></a>
-  <a href="https://github.com/yasan0909/Morrow/stargazers"><img src="https://img.shields.io/github/stars/yasan0909/Morrow?style=flat" alt="GitHub stars"></a>
+  <a href="https://github.com/yasan0909/Morrow"><img src="https://img.shields.io/github/stars/yasan0909/Morrow?style=flat" alt="GitHub stars"></a>
   <a href="https://github.com/yasan0909/Morrow/network/members"><img src="https://img.shields.io/github/forks/yasan0909/Morrow?style=flat" alt="GitHub forks"></a>
   <a href="https://github.com/yasan0909/Morrow/issues"><img src="https://img.shields.io/github/issues/yasan0909/Morrow?style=flat" alt="Open issues"></a>
 </p>
