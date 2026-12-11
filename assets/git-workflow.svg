@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="250" viewBox="0 0 1200 250" role="img" aria-labelledby="title desc">
+<title id="title">The four areas of a Git repository</title><desc id="desc">Working tree flows into the staging area, then local commits, then a remote repository.</desc>
+<rect width="1200" height="250" rx="22" fill="#f3f7fb"/>
+<g font-family="Inter,Segoe UI,Arial,sans-serif">
+<g>
+<rect x="28" y="54" width="245" height="138" rx="18" fill="#e2f4f2" stroke="#3b9e99" stroke-width="2"/>
+<text x="150" y="105" text-anchor="middle" font-size="24" font-weight="700" fill="#143d3b">Working tree</text>
+<text x="150" y="140" text-anchor="middle" font-size="16" fill="#315c59">Edit files</text><text x="150" y="164" text-anchor="middle" font-size="14" fill="#315c59">Your current files</text>
+</g>
+<g>
+<rect x="333" y="54" width="245" height="138" rx="18" fill="#e9eaff" stroke="#7779d4" stroke-width="2"/>
+<text x="455" y="105" text-anchor="middle" font-size="24" font-weight="700" fill="#282b65">Staging area</text>
+<text x="455" y="140" text-anchor="middle" font-size="16" fill="#4a4c86">Select changes</text><text x="455" y="164" text-anchor="middle" font-size="14" fill="#4a4c86">Next commit snapshot</text>
+</g>
+<g>
+<rect x="638" y="54" width="245" height="138" rx="18" fill="#fff1df" stroke="#c58b43" stroke-width="2"/>
+<text x="760" y="105" text-anchor="middle" font-size="24" font-weight="700" fill="#6a4318">Local repository</text>
+<text x="760" y="140" text-anchor="middle" font-size="16" fill="#805d32">Commit history</text><text x="760" y="164" text-anchor="middle" font-size="14" fill="#805d32">Stored on your device</text>
+</g>
+<g>
+<rect x="943" y="54" width="229" height="138" rx="18" fill="#e8f0fb" stroke="#5d83b7" stroke-width="2"/>
+<text x="1058" y="105" text-anchor="middle" font-size="24" font-weight="700" fill="#203d66">Remote</text>
+<text x="1058" y="140" text-anchor="middle" font-size="16" fill="#45658e">Share commits</text><text x="1058" y="164" text-anchor="middle" font-size="14" fill="#45658e">GitHub or another host</text>
+</g>
+<g stroke="#52657a" stroke-width="3" fill="none"><path d="M278 123h48m-10 -9 10 9-10 9"/><path d="M583 123h48m-10 -9 10 9-10 9"/><path d="M888 123h48m-10 -9 10 9-10 9"/></g>
+<g font-size="15" font-weight="700" fill="#52657a"><text x="302" y="91" text-anchor="middle">git add</text><text x="607" y="91" text-anchor="middle">git commit</text><text x="912" y="91" text-anchor="middle">git push</text></g>
+<text x="600" y="225" text-anchor="middle" font-size="14" fill="#52657a">Inspect each transition: status → diff → staged diff → commit → push</text>
+</g></svg>
