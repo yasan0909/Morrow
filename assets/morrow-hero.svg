@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="330" viewBox="0 0 1200 330" role="img" aria-labelledby="title desc">
+<title id="title">Morrow — Learn, build, improve</title>
+<desc id="desc">An original abstract illustration of connected learning paths, with the Morrow name and its practical software engineering focus.</desc>
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101827"/><stop offset="1" stop-color="#172c46"/></linearGradient>
+  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#69d6d1"/><stop offset="1" stop-color="#9b9cff"/></linearGradient>
+</defs>
+<rect width="1200" height="330" rx="26" fill="url(#bg)"/>
+<circle cx="1030" cy="72" r="130" fill="#243f5b" opacity=".55"/>
+<circle cx="1100" cy="270" r="180" fill="#203653" opacity=".45"/>
+<g fill="none" stroke="url(#accent)" stroke-width="3" opacity=".85">
+  <path d="M760 80h90v55h90v-55h100"/>
+  <path d="M760 165h145v60h95v-60h90"/>
+  <path d="M760 250h70v-45h95v45h165"/>
+  <path d="M880 80v85M1030 135v30M1000 225v-20"/>
+</g>
+<g fill="#101827" stroke="#73d9d4" stroke-width="3">
+  <circle cx="760" cy="80" r="9"/><circle cx="940" cy="135" r="9"/><circle cx="1030" cy="80" r="9"/>
+  <circle cx="760" cy="165" r="9"/><circle cx="1000" cy="225" r="9"/><circle cx="1120" cy="250" r="9"/>
+</g>
+<g fill="#eaf4ff" font-family="Inter,Segoe UI,Arial,sans-serif">
+  <text x="78" y="105" font-size="24" letter-spacing="7" fill="#7bd9d3" font-weight="700">A PRACTICAL KNOWLEDGE REPOSITORY</text>
+  <text x="74" y="190" font-size="76" font-weight="800" letter-spacing="-2">Morrow</text>
+  <text x="78" y="238" font-size="26" fill="#c6d5e5">Learn deeply. Build confidently. Keep improving.</text>
+  <text x="78" y="285" font-size="17" fill="#9eb4ca">Git · GitHub · Engineering · Testing · Automation · Security · Open Source</text>
+</g>
+<path d="M78 305h360" stroke="url(#accent)" stroke-width="4" stroke-linecap="round"/>
+</svg>
