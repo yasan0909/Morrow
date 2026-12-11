@@ -28,22 +28,25 @@ A practical sequence:
 
 Avoid designing for imaginary scale before you have evidence. At the same time, do not ignore security, data integrity or accessibility because a project is small.
 
-## Tests answer different questions
+## Testing strategy
 
-- **Unit tests:** does a small piece of logic behave as expected?
-- **Integration tests:** do components work together across a boundary?
-- **End-to-end tests:** can a user complete an important workflow?
-- **Static analysis:** can tools detect likely defects without running the program?
+Tests should answer a real question about behavior. Use unit tests for focused logic, integration tests for boundaries, end-to-end tests for important user journeys and static analysis for issues tools can detect without running the program.
 
-No single test type proves a system is correct. Choose tests based on risk and keep them reliable.
+Start with risk, test failure paths as well as successful ones, and keep tests deterministic. Read [Testing strategy](testing-strategy.md) for examples and a practical CI sequence.
+
+## API design
+
+An API is a contract. Predictable resource names, clear status codes, consistent errors, server-side authorization and documented compatibility rules make interfaces easier to use safely.
+
+See [API design](api-design.md) for an HTTP example, validation and authorization, pagination, compatibility and a security checklist.
 
 ## Maintainability is a feature
 
 Readable names, focused modules, clear error handling, documented setup and predictable interfaces reduce the cost of future changes. Comments should explain intent or non-obvious constraints, not repeat the code line by line.
 
-## Useful next topics
+## A practical next step
 
-This section will grow into focused guides on API design, data modeling, testing strategy, architecture trade-offs, observability and release engineering. For now, use the [GitHub workflow guide](../github/README.md), [automation guide](../automation/README.md) and [security guide](../security/README.md) as practical foundations.
+Pick one small behavior in a project. Describe its expected inputs and outputs, implement it, add a test for a normal case and an edge case, then ask someone else to review the change. This teaches more than starting with a large architecture diagram.
 
 ## References
 
