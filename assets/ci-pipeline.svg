@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="250" viewBox="0 0 1200 250" role="img" aria-labelledby="title desc">
+<title id="title">Continuous integration pipeline</title><desc id="desc">A change triggers a workflow that checks out code, installs dependencies, runs tests and reports a result.</desc>
+<rect width="1200" height="250" rx="22" fill="#f4f7fb"/>
+<g font-family="Inter,Segoe UI,Arial,sans-serif">
+<g fill="#e7f2ff" stroke="#6595c9" stroke-width="2"><rect x="26" y="62" width="190" height="122" rx="16"/><rect x="266" y="62" width="190" height="122" rx="16"/></g>
+<g fill="#e8f5ef" stroke="#5caa86" stroke-width="2"><rect x="506" y="62" width="190" height="122" rx="16"/><rect x="746" y="62" width="190" height="122" rx="16"/></g>
+<g fill="#e9eaff" stroke="#7779d4" stroke-width="2"><rect x="986" y="62" width="188" height="122" rx="16"/></g>
+<g font-size="21" font-weight="700" text-anchor="middle"><text x="121" y="111" fill="#203d66">Event</text><text x="361" y="111" fill="#203d66">Checkout</text><text x="601" y="111" fill="#245b42">Install</text><text x="841" y="111" fill="#245b42">Test</text><text x="1080" y="111" fill="#282b65">Report</text></g>
+<g font-size="14" fill="#52657a" text-anchor="middle"><text x="121" y="143">push / pull request</text><text x="361" y="143">Get source</text><text x="601" y="143">Dependencies</text><text x="841" y="143">Run project checks</text><text x="1080" y="143">Pass or fail</text></g>
+<g stroke="#52657a" stroke-width="3" fill="none"><path d="M220 123h38m-9 -9 9 9-9 9"/><path d="M460 123h38m-9 -9 9 9-9 9"/><path d="M700 123h38m-9 -9 9 9-9 9"/><path d="M940 123h38m-9 -9 9 9-9 9"/></g>
+<text x="600" y="220" text-anchor="middle" font-size="14" fill="#52657a">Automate the same checks contributors can run locally.</text>
+</g></svg>
