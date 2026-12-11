@@ -76,7 +76,9 @@ Store credentials in GitHub Actions secrets or an appropriate external secret ma
 - Cancel superseded runs when appropriate.
 - Test workflow changes in a branch before relying on them.
 
-For more examples of pull-request checks, matrices, job permissions and caching, see [GitHub Actions workflow patterns](workflow-patterns.md).\n\n## When a workflow fails
+For more examples of pull-request checks, matrices, job permissions and caching, see [GitHub Actions workflow patterns](workflow-patterns.md).
+
+## When a workflow fails
 
 Open the failed run, select the failed job and inspect the first meaningful error rather than only the final “process completed with exit code” line. Check whether the failure is in dependency installation, configuration, tests or the runner environment. Reproduce the same command locally when possible.
 
