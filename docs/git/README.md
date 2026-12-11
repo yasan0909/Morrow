@@ -11,6 +11,16 @@ A typical Git project has four places to understand:
 3. **Local repository** — committed history stored on your machine.
 4. **Remote repository** — another copy of the repository, often hosted on GitHub.
 
+The usual flow is:
+
+```mermaid
+flowchart LR
+  W[Working tree] -->|git add| S[Staging area]
+  S -->|git commit| L[Local history]
+  L -->|git push| R[Remote repository]
+  R -->|git fetch| L
+```
+
 A commit records a snapshot of the staged project state plus metadata and a link to its parent history. Git does not simply save a full duplicate of every file for every commit.
 
 ## Start a repository
@@ -96,6 +106,8 @@ git merge docs/improve-install-guide
 
 Use names that describe the work, such as `fix/login-timeout`, `docs/api-setup` or `feat/export-csv`. The exact naming convention is a team choice; consistency matters more than a universal format.
 
+For a deeper comparison of merge and rebase, see [branching strategies](branching-strategies.md).
+
 ## Remotes
 
 A remote is a named reference to another repository.
@@ -112,7 +124,13 @@ git pull
 - `pull` fetches and then integrates changes according to your configuration (commonly by merge, or by rebase when configured).
 - `push` publishes local commits to a remote.
 
-Before adding a remote, check `git remote -v` so you do not accidentally add a duplicate or push to the wrong destination.
+Before adding a remote, check `git remote -v` so you do not accidentally add a duplicate or push to the wrong destination. Continue with [remotes and syncing](remotes-and-sync.md).
+
+## Commits and history
+
+Use `git status` and `git diff --cached` before committing. Write messages that explain the change, then use `git log` and `git show` to inspect history.
+
+The detailed guide covers commit structure, comparing revisions, file history and finding regressions with bisect: [Commits and history](commits-and-history.md).
 
 ## Merge and rebase
 
@@ -145,7 +163,11 @@ If the result is unclear, stop and ask the contributor who owns the change. A co
 | Create a new commit that reverses an earlier commit | `git revert <commit>` |
 | Move the current branch pointer | Learn `git reset` first; it can discard work |
 
-For shared branches, prefer `git revert` over rewriting published history. Before any destructive command, make a backup or confirm the work is recoverable.
+For shared branches, prefer `git revert` over rewriting published history. Before any destructive command, make a backup or confirm the work is recoverable. See [Undoing changes](undoing.md).
+
+## Tags and releases
+
+Use tags to mark important commits and releases. An annotated tag is generally a better fit for a published release. Read [Tags, versions and releases](tags-and-releases.md).
 
 ## Learn more
 
