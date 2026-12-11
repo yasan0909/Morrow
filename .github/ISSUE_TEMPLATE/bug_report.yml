@@ -1,0 +1,30 @@
+name: Bug report
+description: Report a reproducible problem in Morrow's content or repository.
+title: "[Bug]: "
+labels: ["content", "needs-triage"]
+body:
+  - type: markdown
+    attributes:
+      value: "Please do not include passwords, tokens, private keys or personal data."
+  - type: input
+    id: page
+    attributes:
+      label: Page or file
+      description: Which Morrow page contains the issue?
+      placeholder: docs/git/README.md
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong?
+      description: Quote the heading or describe the incorrect behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: correction
+    attributes:
+      label: Suggested correction
+      description: Include a reliable reference when the issue concerns technical behavior.
+    validations:
+      required: false
