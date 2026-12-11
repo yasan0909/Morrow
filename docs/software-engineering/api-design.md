@@ -196,6 +196,11 @@ Design a small API for bookmarks:
 
 The design is ready for implementation when another developer can build a compatible client without guessing.
 
+## Video and guided learning
+
+- [Postman: API Lifecycle, Part 1 — Build and Test an API](https://www.postman.com/events/intergalactic/api-lifecycle-part-1-build-and-test-an-api/) — a recorded session covering API design, documentation, OpenAPI and contract testing.
+- [Postman Learning Hub](https://www.postman.com/learn/) — free API learning resources with courses, documentation and video playlists.
+
 ## References
 
 - [MDN: HTTP overview](https://developer.mozilla.org/en-US/docs/Web/HTTP/Overview)
