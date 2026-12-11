@@ -313,7 +313,7 @@ Check that you can answer these questions:
 - [Git documentation](https://git-scm.com/docs)
 - [Pro Git](https://git-scm.com/book/en/v2)
 - [GitHub Docs: About Git](https://docs.github.com/en/get-started/using-git/about-git)
-- [GitHub Docs: Getting started with Git](https://docs.github.com/en/get-started/using-git/getting-started-with-git)
+- [GitHub Docs: About Git](https://docs.github.com/en/get-started/using-git/about-git)
 
 ---
 [Back to Git index](README.md) · [Morrow home](../../README.md)
