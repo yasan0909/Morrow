@@ -1,17 +1,31 @@
-# Git troubleshooting
+# Troubleshooting: diagnose before changing things
 
-When Git behaves unexpectedly, start with the state of the repository. Avoid copying a destructive command from a search result before you know what it will change.
+When a tool fails, the fastest way to make the problem worse is to change several things before understanding it. Use a repeatable process: observe, narrow, test one hypothesis and record the result.
 
-## First checks
+## A reliable debugging loop
+
+```mermaid
+flowchart TD
+  A[Describe the failure] --> B[Collect exact evidence]
+  B --> C[Reproduce safely]
+  C --> D[Form one hypothesis]
+  D --> E[Test one change]
+  E --> F{Did it fix the cause?}
+  F -- Yes --> G[Add a regression check]
+  F -- No --> D
+```
+
+## First checks for a Git problem
 
 ```bash
 git status
 git branch --show-current
 git remote -v
 git log --oneline --decorate -8
+git --version
 ```
 
-These show your working-tree state, current branch, remotes and recent history.
+These commands show the working-tree state, current branch, remotes, recent history and Git version without changing the repository.
 
 ## “Nothing to commit”
 
@@ -66,7 +80,7 @@ If the commit is only local and has not been shared, you may be able to amend it
 
 ## Ask for help well
 
-Include the exact command, complete error text with secrets removed, operating system, Git version (`git --version`), and the smallest steps that reproduce the problem. Never include credentials or private repository data without authorization.
+Include the exact command, complete error text with secrets removed, operating system, Git version and the smallest steps that reproduce the problem. Never include credentials or private repository data without authorization.
 
 ## Official references
 
