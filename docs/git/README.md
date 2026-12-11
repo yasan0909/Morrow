@@ -169,6 +169,10 @@ For shared branches, prefer `git revert` over rewriting published history. Befor
 
 Use tags to mark important commits and releases. An annotated tag is generally a better fit for a published release. Read [Tags, versions and releases](tags-and-releases.md).
 
+## Pause work or use multiple folders
+
+Use [stash and worktrees](stash-and-worktrees.md) when you need to pause local edits or keep more than one branch checked out. Use [submodules](submodules.md) only when a nested repository is genuinely the right dependency model.
+
 ## Learn more
 
 - [Pro Git](https://git-scm.com/book/en/v2)
