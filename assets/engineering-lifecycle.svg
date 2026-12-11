@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="250" viewBox="0 0 1200 250" role="img" aria-labelledby="title desc">
+<title id="title">Software engineering lifecycle</title><desc id="desc">A practical cycle from understanding a problem to design, implementation, testing, operation and learning.</desc>
+<rect width="1200" height="250" rx="22" fill="#f4f7fb"/>
+<g font-family="Inter,Segoe UI,Arial,sans-serif">
+<g fill="#e7f2ff" stroke="#6595c9" stroke-width="2"><rect x="22" y="65" width="170" height="116" rx="16"/><rect x="220" y="65" width="170" height="116" rx="16"/></g>
+<g fill="#e8f5ef" stroke="#5caa86" stroke-width="2"><rect x="418" y="65" width="170" height="116" rx="16"/><rect x="616" y="65" width="170" height="116" rx="16"/></g>
+<g fill="#fff1df" stroke="#c58b43" stroke-width="2"><rect x="814" y="65" width="170" height="116" rx="16"/></g>
+<g fill="#e9eaff" stroke="#7779d4" stroke-width="2"><rect x="1012" y="65" width="166" height="116" rx="16"/></g>
+<g font-size="19" font-weight="700" text-anchor="middle"><text x="107" y="111" fill="#203d66">Understand</text><text x="305" y="111" fill="#203d66">Design</text><text x="503" y="111" fill="#245b42">Build</text><text x="701" y="111" fill="#245b42">Test</text><text x="899" y="111" fill="#6a4318">Operate</text><text x="1095" y="111" fill="#282b65">Learn</text></g>
+<g font-size="13" fill="#52657a" text-anchor="middle"><text x="107" y="140">User + constraints</text><text x="305" y="140">Boundaries + trade-offs</text><text x="503" y="140">Small vertical slice</text><text x="701" y="140">Evidence + feedback</text><text x="899" y="140">Observe + maintain</text><text x="1095" y="140">Improve the next cycle</text></g>
+<g stroke="#52657a" stroke-width="3" fill="none"><path d="M197 123h18m-8 -8 8 8-8 8"/><path d="M395 123h18m-8 -8 8 8-8 8"/><path d="M593 123h18m-8 -8 8 8-8 8"/><path d="M791 123h18m-8 -8 8 8-8 8"/><path d="M989 123h18m-8 -8 8 8-8 8"/></g>
+<text x="600" y="220" text-anchor="middle" font-size="14" fill="#52657a">Software engineering is a continuous feedback loop, not a one-time coding task.</text>
+</g></svg>
