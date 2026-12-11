@@ -1,0 +1,26 @@
+name: Suggest a topic
+description: Suggest a practical guide or improvement.
+title: "[Idea]: "
+labels: ["enhancement", "needs-triage"]
+body:
+  - type: textarea
+    id: reader
+    attributes:
+      label: Who would this help?
+      description: Describe the reader or situation.
+    validations:
+      required: true
+  - type: textarea
+    id: task
+    attributes:
+      label: What should the reader be able to do?
+      description: Focus on a real task or recurring problem.
+    validations:
+      required: true
+  - type: textarea
+    id: references
+    attributes:
+      label: Useful references or examples
+      description: Link official documentation or a reproducible example if available.
+    validations:
+      required: false
