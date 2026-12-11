@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="250" viewBox="0 0 1200 250" role="img" aria-labelledby="title desc">
+<title id="title">Pull request lifecycle</title><desc id="desc">A task becomes a branch, a pull request, a review with checks, and finally a merge.</desc>
+<rect width="1200" height="250" rx="22" fill="#f4f7fb"/>
+<g font-family="Inter,Segoe UI,Arial,sans-serif">
+<g fill="#e7f2ff" stroke="#6595c9" stroke-width="2"><rect x="25" y="60" width="190" height="125" rx="16"/><rect x="265" y="60" width="190" height="125" rx="16"/></g>
+<g fill="#e8f5ef" stroke="#5caa86" stroke-width="2"><rect x="505" y="60" width="190" height="125" rx="16"/></g>
+<g fill="#fff1df" stroke="#c58b43" stroke-width="2"><rect x="745" y="60" width="190" height="125" rx="16"/></g>
+<g fill="#e9eaff" stroke="#7779d4" stroke-width="2"><rect x="985" y="60" width="190" height="125" rx="16"/></g>
+<g font-size="22" font-weight="700" fill="#203d66" text-anchor="middle"><text x="120" y="111">Task</text><text x="360" y="111">Branch</text><text x="600" y="111" fill="#245b42">Pull request</text><text x="840" y="111" fill="#6a4318">Review + checks</text><text x="1080" y="111" fill="#282b65">Merge</text></g>
+<g font-size="15" fill="#52657a" text-anchor="middle"><text x="120" y="143">Define outcome</text><text x="360" y="143">Make focused change</text><text x="600" y="143">Explain why + what</text><text x="840" y="143">Discuss and verify</text><text x="1080" y="143">Integrate safely</text></g>
+<g stroke="#52657a" stroke-width="3" fill="none"><path d="M220 122h38m-9 -9 9 9-9 9"/><path d="M460 122h38m-9 -9 9 9-9 9"/><path d="M700 122h38m-9 -9 9 9-9 9"/><path d="M940 122h38m-9 -9 9 9-9 9"/></g>
+<text x="600" y="220" text-anchor="middle" font-size="14" fill="#52657a">A pull request is a reviewable proposal, not just a way to upload files.</text>
+</g></svg>
