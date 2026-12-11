@@ -1,5 +1,7 @@
 # Contributing to open source: make changes maintainers can review
 
+<p align="center"><img src="../../assets/open-source-contribution.svg" alt="Open source contribution workflow" width="100%"></p>
+
 Open source contribution is not limited to writing code. Good bug reports, documentation fixes, reproductions, translations, accessibility improvements, testing and thoughtful reviews can all make a project better.
 
 A useful contribution starts with understanding the project and respecting the maintainers' process. A large pull request is not automatically more valuable than a small, well-explained fix.
