@@ -82,7 +82,7 @@ Feature availability and exact settings can change. Use the linked official docu
 
 ## Make the project approachable
 
-Add clear setup instructions, a license, contribution guidance and a security reporting path. Keep labels meaningful. Close stale issues with an explanation rather than silently abandoning them.
+Add clear setup instructions, a license, contribution guidance and a security reporting path. Keep labels meaningful. Close stale issues with an explanation rather than silently abandoning them. For recurring upkeep, use the [repository maintenance checklist](repository-maintenance.md).
 
 ## Official references
 
