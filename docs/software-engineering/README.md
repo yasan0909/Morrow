@@ -1,5 +1,7 @@
 # Software engineering beyond the editor
 
+<p align="center"><img src="../../assets/engineering-lifecycle.svg" alt="Software engineering lifecycle from understanding a problem to learning from operation" width="100%"></p>
+
 Software engineering is the work of turning a need into software that can be understood, tested, operated and changed over time. Writing code is one part of that work. The rest includes problem discovery, design, data, testing, security, collaboration, deployment and learning from real use.
 
 This section is for people starting their first project and for experienced developers who want a more systematic way to make decisions.
