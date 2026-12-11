@@ -44,6 +44,22 @@ Some teams maintain separate branches for ongoing development, releases and urge
 
 Agree on one default and document exceptions. The exact options available depend on repository settings.
 
+## Visual comparison
+
+```mermaid
+gitGraph
+  commit id: "main start"
+  branch feature
+  checkout feature
+  commit id: "feature work"
+  commit id: "more work"
+  checkout main
+  commit id: "main update"
+  merge feature id: "merge commit"
+```
+
+This shows the shape of a merge-based history. A squash or rebase merge produces a different history shape; the choice is about collaboration and traceability, not which graph looks nicest.
+
 ## A practical default for a small project
 
 1. Use `main` as the default branch.
