@@ -24,11 +24,11 @@ The goal is simple: explain the thing, show when to use it, give a safe example,
 | Make commits and understand project history | [Commits and history](docs/git/commits-and-history.md) |
 | Work with branches and choose merge or rebase | [Branching strategies](docs/git/branching-strategies.md) |
 | Sync a local project with GitHub | [Remotes and syncing](docs/git/remotes-and-sync.md) |
-| Mark a version and prepare a release | [Tags and releases](docs/git/tags-and-releases.md) |
+| Mark a version and prepare a release | [Tags and releases](docs/git/tags-and-releases.md) |\n| Pause work or use two branches in separate folders | [Stash and worktrees](docs/git/stash-and-worktrees.md) |\n| Include another Git repository as a dependency | [Submodules](docs/git/submodules.md) |
 | Set up a clear repository | [Repository setup](docs/github/repository-setup.md) |
-| Work with issues and plan tasks | [Issues and Projects](docs/github/issues-and-projects.md) |
+| Work with issues and plan tasks | [Issues and Projects](docs/github/issues-and-projects.md) |\n| Keep a repository healthy over time | [Repository maintenance](docs/github/repository-maintenance.md) |
 | Open and review pull requests | [GitHub workflow](docs/github/README.md) · [Review guide](docs/github/reviewing-pull-requests.md) |
-| Run tests and automated checks | [Automation and CI](docs/automation/README.md) · [Testing strategy](docs/software-engineering/testing-strategy.md) |
+| Run tests and automated checks | [Automation and CI](docs/automation/README.md) · [Workflow patterns](docs/automation/workflow-patterns.md) · [Testing strategy](docs/software-engineering/testing-strategy.md) |
 | Design a predictable HTTP API | [API design](docs/software-engineering/api-design.md) |
 | Improve project security | [Security basics](docs/security/README.md) |
 | Diagnose a problem without guessing | [Troubleshooting](docs/troubleshooting/README.md) |
