@@ -1,87 +1,152 @@
-# Morrow
-
-<p align="center"><img src="assets/morrow-mark.svg" alt="Morrow — A practical place to get better at building software" width="100%"></p>
-
-**A practical, hands-on field guide to Git, GitHub and the craft of building software.**
-
-Morrow is an open learning repository for people who want to understand the tools and decisions behind real software projects. It starts with version control, then moves through collaboration, testing, automation, security, releases and open source.
-
-The goal is simple: explain the thing, show when to use it, give a safe example, and point to the source documentation. No filler chapters and no pretending one workflow fits every project.
+<p align="center">
+  <img src="assets/morrow-hero.svg" width="100%" alt="Morrow — Learn deeply. Build confidently. Keep improving.">
+</p>
 
 <p align="center">
-  <a href="languages/fa/README.md">FA · فارسی</a> ·
-  <a href="languages/ru/README.md">RU · Русский</a> ·
+  <a href="https://github.com/yasan0909/Morrow/actions/workflows/markdown-links.yml"><img src="https://github.com/yasan0909/Morrow/actions/workflows/markdown-links.yml/badge.svg" alt="Markdown link checks"></a>
+  <a href="https://github.com/yasan0909/Morrow/stargazers"><img src="https://img.shields.io/github/stars/yasan0909/Morrow?style=flat" alt="GitHub stars"></a>
+  <a href="https://github.com/yasan0909/Morrow/network/members"><img src="https://img.shields.io/github/forks/yasan0909/Morrow?style=flat" alt="GitHub forks"></a>
+  <a href="https://github.com/yasan0909/Morrow/issues"><img src="https://img.shields.io/github/issues/yasan0909/Morrow?style=flat" alt="Open issues"></a>
+</p>
+
+<p align="center">
+  <a href="languages/fa/README.md">فارسی</a> ·
+  <a href="languages/ru/README.md">Русский</a> ·
   <a href="languages/zh/README.md">中文</a>
 </p>
 
----
+# Morrow
 
-## Choose a path
+**A practical, in-depth reference for learning how to build, maintain and improve software.**
+
+Morrow is an open learning repository for people at every stage: from someone opening Git for the first time to developers who want to make better engineering decisions. It brings together practical guides to Git, GitHub, software engineering, testing, automation, security, troubleshooting, developer tools and open source.
+
+The aim is not to collect short definitions. Each guide should help you understand a concept, decide when it is useful, apply it safely, recognize common failures and continue learning from reliable primary sources.
+
+> **Learn the model. Follow a real workflow. Understand the trade-offs. Practice until you can explain the result.**
+
+## Explore Morrow
 
 | I want to… | Start here |
 |---|---|
-| Understand the basics of version control | [Git essentials](docs/git/README.md) |
-| Make commits and understand project history | [Commits and history](docs/git/commits-and-history.md) |
-| Work with branches and choose merge or rebase | [Branching strategies](docs/git/branching-strategies.md) |
-| Sync a local project with GitHub | [Remotes and syncing](docs/git/remotes-and-sync.md) |
-| Mark a version and prepare a release | [Tags and releases](docs/git/tags-and-releases.md) |
-| Pause work or use two branches in separate folders | [Stash and worktrees](docs/git/stash-and-worktrees.md) |
-| Include another Git repository as a dependency | [Submodules](docs/git/submodules.md) |
-| Set up a clear repository | [Repository setup](docs/github/repository-setup.md) |
-| Work with issues and plan tasks | [Issues and Projects](docs/github/issues-and-projects.md) |
-| Keep a repository healthy over time | [Repository maintenance](docs/github/repository-maintenance.md) |
-| Open and review pull requests | [GitHub workflow](docs/github/README.md) · [Review guide](docs/github/reviewing-pull-requests.md) |
-| Run tests and automated checks | [Automation and CI](docs/automation/README.md) · [Workflow patterns](docs/automation/workflow-patterns.md) · [Testing strategy](docs/software-engineering/testing-strategy.md) |
-| Design a predictable HTTP API | [API design](docs/software-engineering/api-design.md) |
-| Improve project security | [Security basics](docs/security/README.md) |
-| Diagnose a problem without guessing | [Troubleshooting](docs/troubleshooting/README.md) |
-| Find a term | [Glossary](docs/glossary.md) |
+| Learn Git from the beginning | [Git: concepts, commands and practice](docs/git/README.md) |
+| Understand branches, merges and history | [Branching strategies](docs/git/branching-strategies.md) · [Commits and history](docs/git/commits-and-history.md) |
+| Work with remotes, forks and rejected pushes | [Remotes and syncing](docs/git/remotes-and-sync.md) |
+| Recover from mistakes safely | [Undoing changes](docs/git/undoing.md) |
+| Set up a professional GitHub repository | [Repository setup](docs/github/repository-setup.md) |
+| Use issues and plan work | [Issues and Projects](docs/github/issues-and-projects.md) |
+| Open and review pull requests | [GitHub collaboration](docs/github/README.md) · [Review guide](docs/github/reviewing-pull-requests.md) |
+| Automate checks and workflows | [Automation and CI](docs/automation/README.md) |
+| Design APIs and test software | [Software engineering](docs/software-engineering/README.md) |
+| Improve project security | [Security reference](docs/security/README.md) |
+| Diagnose Git, GitHub and CI failures | [Troubleshooting](docs/troubleshooting/README.md) |
+| Choose a useful development toolchain | [Developer tools](docs/developer-tools/README.md) |
+| Make a thoughtful open-source contribution | [Open source guide](docs/open-source/README.md) |
+| Find a technical term | [Glossary](docs/glossary.md) |
 
-## What to expect from a Morrow guide
+## Learning paths
 
-- **Task-first:** start with the problem you are trying to solve.
-- **Step-by-step:** commands appear with context, not as unexplained lists.
-- **Honest about risk:** destructive commands and security-sensitive steps are called out.
-- **Examples you can adapt:** examples state their assumptions and are not presented as universal.
-- **Trade-offs included:** learn why a method fits and when it does not.
-- **Source-led:** official references are linked for behavior that can change.
-- **Readable by design:** short sections, useful tables and diagrams only when they clarify a process.
+### 01 — Start from zero
+1. [Understand the Git model](docs/git/README.md)
+2. [Create commits and inspect history](docs/git/commits-and-history.md)
+3. [Work with branches](docs/git/branching-strategies.md)
+4. [Connect to a remote repository](docs/git/remotes-and-sync.md)
+5. [Set up a GitHub repository](docs/github/repository-setup.md)
+6. [Open your first pull request](docs/github/README.md)
 
-## Suggested learning route
+### 02 — Become a confident collaborator
+1. [Choose a branching strategy](docs/git/branching-strategies.md)
+2. [Review pull requests effectively](docs/github/reviewing-pull-requests.md)
+3. [Organize work with Issues and Projects](docs/github/issues-and-projects.md)
+4. [Keep a repository healthy](docs/github/repository-maintenance.md)
+5. [Contribute to open source](docs/open-source/README.md)
 
-```mermaid
-flowchart TD
-  A[Git basics] --> B[Branches and history]
-  B --> C[GitHub repositories]
-  C --> D[Issues and pull requests]
-  D --> E[Testing and CI]
-  E --> F[Security and releases]
-  F --> G[Open-source contribution]
-```
+### 03 — Build reliable software
+1. [Think through a software problem](docs/software-engineering/README.md)
+2. [Design predictable APIs](docs/software-engineering/api-design.md)
+3. [Choose a testing strategy](docs/software-engineering/testing-strategy.md)
+4. [Automate repeatable checks](docs/automation/README.md)
+5. [Secure the development workflow](docs/security/README.md)
+6. [Diagnose failures systematically](docs/troubleshooting/README.md)
 
-You do not need to follow every step in order. Start from the task in front of you and use the links to fill in the missing knowledge.
+## Visual guides
+
+Morrow uses original diagrams when a picture explains a system more clearly than a paragraph.
+
+<p align="center"><img src="assets/git-workflow.svg" width="100%" alt="The four areas of a Git repository and how changes move between them"></p>
+<p align="center"><img src="assets/pull-request-lifecycle.svg" width="100%" alt="The pull request lifecycle from task selection through merge"></p>
+<p align="center"><img src="assets/ci-pipeline.svg" width="100%" alt="A continuous integration pipeline from event to test result"></p>
+<p align="center"><img src="assets/security-boundaries.svg" width="100%" alt="Security boundaries between users, application policy checks and protected data"></p>
+
+## Watch and practice
+
+Videos are optional companions to the written guides. The written material remains the reference; use videos for another explanation and interactive tools to practice.
+
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=r8jQ9hVA2qs"><img src="https://img.youtube.com/vi/r8jQ9hVA2qs/hqdefault.jpg" width="48%" alt="Watch GitHub's brief introduction to Git for beginners"></a>
+  <a href="https://www.youtube.com/watch?v=BQrohJ3PT7I"><img src="https://img.youtube.com/vi/BQrohJ3PT7I/hqdefault.jpg" width="48%" alt="Watch GitHub for Beginners: How to use GitHub Actions"></a>
+</p>
+
+- [GitHub: A brief introduction to Git for beginners](https://www.youtube.com/watch?v=r8jQ9hVA2qs) — official video on Git fundamentals.
+- [GitHub for Beginners: How to use GitHub Actions](https://www.youtube.com/watch?v=BQrohJ3PT7I) — official practical introduction to Actions and CI.
+- [Learn Git Branching](https://learngitbranching.js.org/) — interactive visual exercises for Git history and branching.
+- [GitHub Skills](https://skills.github.com/) — free, task-based learning directly on GitHub.
+
+## What makes a Morrow guide useful?
+
+Guides are developed around the actual task, not a rigid word-count template. Depending on the topic, a complete guide may include:
+
+- **Concept and mental model:** what the tool or feature actually does.
+- **When to use it:** practical use cases and when another approach is better.
+- **Prerequisites:** what must be in place before following the steps.
+- **Step-by-step workflow:** commands or interface actions with context.
+- **Examples and expected results:** realistic inputs, outputs and explanations.
+- **Failure paths:** common errors, diagnosis and safe recovery.
+- **Trade-offs:** limitations, risks and alternatives.
+- **Practice:** exercises that help turn reading into usable skill.
+- **Further learning:** official references and carefully selected videos.
+
+Not every topic needs every element. A command reference should be quick to scan; a complex workflow deserves a deeper walkthrough.
 
 ## Repository map
 
-- [Git](docs/git/README.md) — snapshots, staging, commits, branches, remotes, history and releases.
-- [GitHub](docs/github/README.md) — repository setup, issues, pull requests, reviews and collaboration.
-- [Automation](docs/automation/README.md) — continuous integration and GitHub Actions.
-- [Software engineering](docs/software-engineering/README.md) — testing, API design and maintainable systems.
-- [Security](docs/security/README.md) — secrets, permissions, dependencies and responsible reporting.
-- [Open source](docs/open-source/README.md) — finding projects and making useful contributions.
-- [Developer tools](docs/developer-tools/README.md) — choosing a practical toolchain.
-- [Troubleshooting](docs/troubleshooting/README.md) — a calm, repeatable debugging process.
-- [Glossary](docs/glossary.md) — concise definitions and links.
+| Area | Coverage |
+|---|---|
+| [Git](docs/git/README.md) | Core model, commits, branches, remotes, stash, worktrees, submodules, recovery, tags and releases |
+| [GitHub](docs/github/README.md) | Repository setup, issues, projects, pull requests, reviews and maintenance |
+| [Automation](docs/automation/README.md) | CI, GitHub Actions, workflow design, permissions, caching and diagnostics |
+| [Software engineering](docs/software-engineering/README.md) | Problem framing, design, APIs, testing, reliability and maintainability |
+| [Security](docs/security/README.md) | Secrets, least privilege, dependencies, input validation and responsible reporting |
+| [Open source](docs/open-source/README.md) | Project selection, contribution workflow, review etiquette and non-code contributions |
+| [Developer tools](docs/developer-tools/README.md) | Editors, debugging, testing, API tools and reproducible toolchains |
+| [Troubleshooting](docs/troubleshooting/README.md) | Git, authentication, permissions, conflicts, CI and systematic diagnosis |
+| [Glossary](docs/glossary.md) | Concise definitions linked to deeper explanations |
 
 ## Languages
 
-English is the source edition. Translations are separate Markdown editions so each language can have a clear reading flow. See [available languages](languages/README.md). Translations are expanded progressively; if a page is not yet translated, the language index should point readers to the English source rather than imply that a translation exists.
+English is the source edition. Translations are separate Markdown editions so each language can have a clear reading flow.
+
+- [English — source edition](README.md)
+- [فارسی — Persian](languages/fa/README.md)
+- [Русский — Russian](languages/ru/README.md)
+- [中文 — Chinese](languages/zh/README.md)
+
+Translations are expanded progressively. A language index should point to the English source when a full translation is not yet available; it should never imply that an untranslated chapter is complete.
+
+## Quality and accuracy
+
+Morrow aims to be useful, not merely large. Commands and examples are checked against official references where practical. Tool behavior can change between versions, so guides link to primary documentation and identify assumptions when they matter.
+
+If you find an outdated step, broken link or unclear explanation, open an [issue](https://github.com/yasan0909/Morrow/issues) with the page name and a specific suggestion.
 
 ## Contribute
 
-Found a mistake, unclear explanation or missing example? Open an [issue](https://github.com/yasan0909/Morrow/issues) with the page name and a specific suggestion. For larger changes, read [CONTRIBUTING.md](CONTRIBUTING.md).
+Contributions are welcome when they improve correctness, clarity, practical value or accessibility.
 
-Please do not include passwords, private keys, access tokens or private customer data in public issues or pull requests.
+- Read [CONTRIBUTING.md](CONTRIBUTING.md) before proposing a substantial change.
+- Use the [bug report template](.github/ISSUE_TEMPLATE/bug_report.yml) for reproducible problems.
+- Use the [feature request template](.github/ISSUE_TEMPLATE/feature_request.yml) to explain a real learning need.
+- Never include passwords, private keys, access tokens or private customer data in public issues or pull requests.
 
 ## Primary references
 
@@ -94,4 +159,5 @@ Please do not include passwords, private keys, access tokens or private customer
 
 ---
 
-Morrow is a learning resource, not a substitute for checking documentation for the exact version and environment you use.
+<p align="center"><strong>Morrow — Learn deeply. Build confidently. Keep improving.</strong></p>
+<p align="center"><sub>Open knowledge, practical examples, and a habit of learning continuously.</sub></p>
