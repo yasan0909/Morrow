@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="250" viewBox="0 0 1200 250" role="img" aria-labelledby="title desc">
+<title id="title">Open source contribution workflow</title><desc id="desc">Choose a project, understand its rules, reproduce a problem, make a focused contribution and respond to review.</desc>
+<rect width="1200" height="250" rx="22" fill="#f4f7fb"/>
+<g font-family="Inter,Segoe UI,Arial,sans-serif">
+<g fill="#e7f2ff" stroke="#6595c9" stroke-width="2"><rect x="22" y="62" width="205" height="122" rx="16"/><rect x="266" y="62" width="205" height="122" rx="16"/></g>
+<g fill="#e8f5ef" stroke="#5caa86" stroke-width="2"><rect x="510" y="62" width="205" height="122" rx="16"/><rect x="754" y="62" width="205" height="122" rx="16"/></g>
+<g fill="#e9eaff" stroke="#7779d4" stroke-width="2"><rect x="998" y="62" width="180" height="122" rx="16"/></g>
+<g font-size="20" font-weight="700" text-anchor="middle"><text x="124" y="110" fill="#203d66">Choose</text><text x="368" y="110" fill="#203d66">Understand</text><text x="612" y="110" fill="#245b42">Reproduce</text><text x="856" y="110" fill="#245b42">Contribute</text><text x="1088" y="110" fill="#282b65">Review</text></g>
+<g font-size="14" fill="#52657a" text-anchor="middle"><text x="124" y="141">Find a real need</text><text x="368" y="141">Read project rules</text><text x="612" y="141">Verify the issue</text><text x="856" y="141">Make a focused change</text><text x="1088" y="141">Discuss + improve</text></g>
+<g stroke="#52657a" stroke-width="3" fill="none"><path d="M232 123h27m-9 -9 9 9-9 9"/><path d="M476 123h27m-9 -9 9 9-9 9"/><path d="M720 123h27m-9 -9 9 9-9 9"/><path d="M964 123h27m-9 -9 9 9-9 9"/></g>
+<text x="600" y="220" text-anchor="middle" font-size="14" fill="#52657a">The best contribution is useful, scoped, tested and easy to maintain.</text>
+</g></svg>
