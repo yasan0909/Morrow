@@ -1,5 +1,7 @@
 # Developer tools: build a toolchain that removes friction
 
+<p align="center"><img src="../../assets/developer-toolchain.svg" alt="A balanced developer toolchain for editing, version control, debugging, testing and automation" width="100%"></p>
+
 A tool should reduce friction or improve confidence. Installing more tools does not automatically make a project better. Choose tools based on the task, the project's language and the team's ability to maintain them.
 
 This guide focuses on categories and selection criteria rather than a list of fashionable products. Specific tools change; the underlying questions remain useful.
@@ -118,7 +120,12 @@ A newcomer should be able to follow the setup guide and reach the same working s
 
 Try the tool on a small task and compare the result with the current workflow. Keep it only if the improvement is real.
 
-## 11. Useful starting points
+## Video and guided practice
+
+- [Debugging in Visual Studio Code](https://code.visualstudio.com/docs/introvideos/debugging) — official video walkthrough of breakpoints, variables, the call stack and debug configuration.
+- [VS Code introduction videos](https://code.visualstudio.com/docs/getstarted/introvideos) — official short video library for editor workflows.
+
+## 12. Useful starting points
 
 - [Visual Studio Code documentation](https://code.visualstudio.com/docs)
 - [Git documentation](https://git-scm.com/doc)
