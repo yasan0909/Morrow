@@ -66,7 +66,7 @@ Start with the least permissions the workflow needs. The example grants read acc
 
 Store credentials in GitHub Actions secrets or an appropriate external secret manager; never hard-code them in workflow files. Do not print secrets to logs. Be especially careful with workflows triggered by pull requests from forks: untrusted code must not receive privileged credentials.
 
-## Keep CI maintainable
+## Make CI maintainable
 
 - Cache dependencies only when it saves meaningful time.
 - Use lockfiles and reproducible install commands.
@@ -75,6 +75,10 @@ Store credentials in GitHub Actions secrets or an appropriate external secret ma
 - Review third-party actions and their permissions.
 - Cancel superseded runs when appropriate.
 - Test workflow changes in a branch before relying on them.
+
+## When a workflow fails
+
+Open the failed run, select the failed job and inspect the first meaningful error rather than only the final “process completed with exit code” line. Check whether the failure is in dependency installation, configuration, tests or the runner environment. Reproduce the same command locally when possible.
 
 ## Official references
 
