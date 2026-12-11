@@ -1,5 +1,7 @@
 # Morrow
 
+<p align="center"><img src="assets/morrow-mark.svg" alt="Morrow — A practical place to get better at building software" width="100%"></p>
+
 **A practical place to get better at building software.**
 
 Morrow is an open, community-shaped field guide to the tools and habits behind modern software development. It starts with Git and GitHub, then follows the work outward: collaborating on code, reviewing changes, automating checks, shipping releases, securing projects, and contributing to open source.
@@ -24,6 +26,10 @@ No hype. No filler chapters. Just explanations you can use, examples you can ada
 | Make a project safer to maintain | [Security basics](docs/security/README.md) |
 | Contribute to projects beyond your own | [Open source](docs/open-source/README.md) |
 | Fix common Git problems | [Troubleshooting](docs/troubleshooting/README.md) |
+| Choose a branching model or undo a change safely | [Branching strategies](docs/git/branching-strategies.md) · [Undoing changes](docs/git/undoing.md) |
+| Set up a clear, contributor-friendly repository | [Repository setup](docs/github/repository-setup.md) |
+| Review a change consistently | [Pull request checklist](docs/github/pull-request-checklist.md) |
+| Understand engineering practices and tool choices | [Software engineering](docs/software-engineering/README.md) · [Developer tools](docs/developer-tools/README.md) |
 | Look up a term quickly | [Glossary](docs/glossary.md) |
 
 ## What makes Morrow useful
