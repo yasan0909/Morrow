@@ -11,7 +11,7 @@
 | هدفتان | راهنما |
 |---|---|
 | آشنایی با Git و ثبت نسخه‌های کار | [مبانی Git](git-basics.md) |
-| فهمیدن commit و تاریخچه پروژه | [کامیت‌ها و تاریخچه](../../docs/git/commits-and-history.md) |
+| فهمیدن commit و تاریخچه پروژه | [کامیت‌ها و تاریخچه](commits-and-history.md) |
 | کار با شاخه‌ها و انتخاب merge یا rebase | [راهبرد شاخه‌بندی](../../docs/git/branching-strategies.md) |
 | همگام‌سازی پروژه با مخزن راه دور | [Remote و همگام‌سازی](../../docs/git/remotes-and-sync.md) |
 | ساخت نسخه و انتشار آن | [Tag و Release](../../docs/git/tags-and-releases.md) |
