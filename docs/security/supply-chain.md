@@ -1,5 +1,16 @@
 # Software supply-chain security: dependencies, builds and provenance
 
+<p align="center"><img src="../../assets/supply-chain.svg" alt="<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="230" viewBox="0 0 1200 230" role="img" aria-labelledby="t d">
+<title id="t">Trust every step of the supply chain</title><desc id="d">Dependencies and build systems lead to a release artifact whose source and provenance should be traceable.</desc>
+<rect width="1200" height="230" rx="22" fill="#101b2b"/>
+<g font-family="Inter,Segoe UI,Arial,sans-serif">
+<text x="42" y="42" fill="#7ddbd4" font-size="13" font-weight="700" letter-spacing="3">MORROW FIELD GUIDE</text>
+<text x="42" y="82" fill="#eef5ff" font-size="27" font-weight="750">Trust every step of the supply chain</text>
+<g><rect x="42" y="108" width="202" height="64" rx="12" fill="#1b3850" stroke="#5fc9c3" stroke-width="1.5"/><text x="143" y="146" text-anchor="middle" fill="#f3f7ff" font-size="16" font-weight="650">Source</text><rect x="274" y="108" width="202" height="64" rx="12" fill="#263354" stroke="#8c91e7" stroke-width="1.5"/><text x="375" y="146" text-anchor="middle" fill="#f3f7ff" font-size="16" font-weight="650">Dependencies</text><rect x="506" y="108" width="202" height="64" rx="12" fill="#1b3850" stroke="#5fc9c3" stroke-width="1.5"/><text x="607" y="146" text-anchor="middle" fill="#f3f7ff" font-size="16" font-weight="650">Build</text><rect x="738" y="108" width="202" height="64" rx="12" fill="#263354" stroke="#8c91e7" stroke-width="1.5"/><text x="839" y="146" text-anchor="middle" fill="#f3f7ff" font-size="16" font-weight="650">Verify</text></g>
+<g stroke="#7edbd4" stroke-width="2.5" fill="none"><path d="M246 140h24m-8 -7 8 7-8 7"/><path d="M478 140h24m-8 -7 8 7-8 7"/><path d="M710 140h24m-8 -7 8 7-8 7"/></g>
+<text x="42" y="204" fill="#a9bfd5" font-size="14">Lock inputs, review changes, protect credentials and record artifact provenance.</text>
+</g></svg>" width="100%"></p>
+
 Modern software depends on code, packages, build tools, actions, container images and services maintained by many organizations. A vulnerability or compromise anywhere in that chain can affect the final product.
 
 Supply-chain security is not a single scanner. It is a set of practices that make dependencies visible, changes reviewable, builds reproducible where practical and releases traceable.
