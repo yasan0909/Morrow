@@ -182,7 +182,8 @@ These paths provide an order when you are unsure where to begin. They are not pr
   <li><a href="docs/github/README.md">Collaborate through pull requests</a> — keep changes reviewable.</li>
   <li><a href="docs/github/reviewing-pull-requests.md">Review changes</a> — check behavior, tests, scope and risk.</li>
   <li><a href="docs/automation/README.md">Add CI</a> — automate checks that contributors can reproduce.</li>
-  <li><a href="docs/github/repository-maintenance.md">Maintain the repository</a> — releases, labels, policies and stale work.</li>
+  <li><a href="docs/github/repository-maintenance.md">Maintain the repository</a> — labels, policies and stale work.</li>
+  <li><a href="docs/github/release-management.md">Manage releases</a> — versioning, tags, notes and release verification.</li>
 </ol>
 
 ### Path C — Grow from coding to engineering
