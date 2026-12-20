@@ -1,28 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="330" viewBox="0 0 1200 330" role="img" aria-labelledby="title desc">
-<title id="title">Morrow — Learn, build, improve</title>
-<desc id="desc">An original abstract illustration of connected learning paths, with the Morrow name and its practical software engineering focus.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="420" viewBox="0 0 1440 420" role="img" aria-labelledby="title desc">
+<title id="title">Morrow — A practical software engineering knowledge base</title>
+<desc id="desc">A dark navy editorial banner with the Morrow wordmark, learning promise, abstract connected nodes and a layered path motif.</desc>
 <defs>
-  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#101827"/><stop offset="1" stop-color="#172c46"/></linearGradient>
-  <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#69d6d1"/><stop offset="1" stop-color="#9b9cff"/></linearGradient>
+  <linearGradient id="background" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b1220"/><stop offset=".55" stop-color="#14263d"/><stop offset="1" stop-color="#182e49"/></linearGradient>
+  <linearGradient id="glow" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#68e0d2"/><stop offset=".52" stop-color="#6ea8ff"/><stop offset="1" stop-color="#b39cff"/></linearGradient>
+  <radialGradient id="orb"><stop offset="0" stop-color="#6edbd5" stop-opacity=".24"/><stop offset="1" stop-color="#6edbd5" stop-opacity="0"/></radialGradient>
+  <pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#9bb6d1" stroke-opacity=".055" stroke-width="1"/></pattern>
 </defs>
-<rect width="1200" height="330" rx="26" fill="url(#bg)"/>
-<circle cx="1030" cy="72" r="130" fill="#243f5b" opacity=".55"/>
-<circle cx="1100" cy="270" r="180" fill="#203653" opacity=".45"/>
-<g fill="none" stroke="url(#accent)" stroke-width="3" opacity=".85">
-  <path d="M760 80h90v55h90v-55h100"/>
-  <path d="M760 165h145v60h95v-60h90"/>
-  <path d="M760 250h70v-45h95v45h165"/>
-  <path d="M880 80v85M1030 135v30M1000 225v-20"/>
+<rect width="1440" height="420" rx="28" fill="url(#background)"/>
+<rect width="1440" height="420" rx="28" fill="url(#grid)"/>
+<circle cx="1120" cy="210" r="330" fill="url(#orb)"/>
+<circle cx="1290" cy="40" r="190" fill="#7288ff" opacity=".07"/>
+<g fill="none" stroke="url(#glow)" stroke-width="2.5" opacity=".8">
+  <path d="M850 65h112v76h118v-76h190"/>
+  <path d="M820 180h145v-48h135v105h170"/>
+  <path d="M850 305h95v-65h120v65h170"/>
+  <path d="M960 141v39M1085 132v-67M1190 237v68M1065 240v-59"/>
+  <path d="M960 141h0M1085 132h0"/>
 </g>
-<g fill="#101827" stroke="#73d9d4" stroke-width="3">
-  <circle cx="760" cy="80" r="9"/><circle cx="940" cy="135" r="9"/><circle cx="1030" cy="80" r="9"/>
-  <circle cx="760" cy="165" r="9"/><circle cx="1000" cy="225" r="9"/><circle cx="1120" cy="250" r="9"/>
+<g fill="#0d1b2c" stroke="#82e2d9" stroke-width="3">
+  <circle cx="850" cy="65" r="8"/><circle cx="1080" cy="141" r="8"/><circle cx="1270" cy="65" r="8"/>
+  <circle cx="820" cy="180" r="8"/><circle cx="1100" cy="237" r="8"/><circle cx="1270" cy="237" r="8"/>
+  <circle cx="850" cy="305" r="8"/><circle cx="1065" cy="240" r="8"/><circle cx="1235" cy="305" r="8"/>
 </g>
-<g fill="#eaf4ff" font-family="Inter,Segoe UI,Arial,sans-serif">
-  <text x="78" y="105" font-size="24" letter-spacing="7" fill="#7bd9d3" font-weight="700">A PRACTICAL KNOWLEDGE REPOSITORY</text>
-  <text x="74" y="190" font-size="76" font-weight="800" letter-spacing="-2">Morrow</text>
-  <text x="78" y="238" font-size="26" fill="#c6d5e5">Learn deeply. Build confidently. Keep improving.</text>
-  <text x="78" y="285" font-size="17" fill="#9eb4ca">Git · GitHub · Engineering · Testing · Automation · Security · Open Source</text>
+<g font-family="Inter,Segoe UI,Arial,sans-serif">
+  <text x="86" y="94" fill="#7fe0d7" font-size="17" font-weight="700" letter-spacing="5">THE PRACTICAL KNOWLEDGE REPOSITORY</text>
+  <text x="80" y="205" fill="#f3f7ff" font-size="100" font-weight="800" letter-spacing="-4">Morrow</text>
+  <rect x="87" y="232" width="420" height="4" rx="2" fill="url(#glow)"/>
+  <text x="88" y="285" fill="#d9e7f6" font-size="29" font-weight="600">Understand the craft. Build with confidence.</text>
+  <text x="88" y="326" fill="#a9bfd5" font-size="19">A growing, hands-on reference for software development and engineering.</text>
+  <g fill="#9fb8d0" font-size="15" font-weight="600" letter-spacing="1.2">
+    <text x="88" y="376">GIT</text><circle cx="132" cy="371" r="3" fill="#75d9d2"/>
+    <text x="151" y="376">GITHUB</text><circle cx="223" cy="371" r="3" fill="#75d9d2"/>
+    <text x="242" y="376">ENGINEERING</text><circle cx="374" cy="371" r="3" fill="#75d9d2"/>
+    <text x="393" y="376">TESTING</text><circle cx="481" cy="371" r="3" fill="#75d9d2"/>
+    <text x="500" y="376">AUTOMATION</text><circle cx="625" cy="371" r="3" fill="#75d9d2"/>
+    <text x="644" y="376">SECURITY</text><circle cx="737" cy="371" r="3" fill="#75d9d2"/>
+    <text x="756" y="376">OPEN SOURCE</text>
+  </g>
 </g>
-<path d="M78 305h360" stroke="url(#accent)" stroke-width="4" stroke-linecap="round"/>
 </svg>
