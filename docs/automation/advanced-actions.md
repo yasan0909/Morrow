@@ -279,6 +279,12 @@ A retry is useful for transient infrastructure failures. It is not a fix for det
 - [ ] Concurrency cannot interrupt a critical operation unsafely.
 - [ ] Failure logs are useful but do not disclose credentials.
 
+## Video and guided practice
+
+<p align="center"><a href="https://www.youtube.com/watch?v=BQrohJ3PT7I"><img src="https://img.youtube.com/vi/BQrohJ3PT7I/hqdefault.jpg" width="72%" alt="GitHub for Beginners: How to use GitHub Actions"></a></p>
+
+- [GitHub for Beginners: How to use GitHub Actions](https://www.youtube.com/watch?v=BQrohJ3PT7I) — a practical introduction to workflow automation. Use this alongside the advanced examples above; it does not cover every security and deployment topic in this chapter.
+
 ## Further reading
 
 - [GitHub Actions documentation](https://docs.github.com/actions)
