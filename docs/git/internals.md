@@ -1,5 +1,16 @@
 # Git internals: objects, references, the index and recovery
 
+<p align="center"><img src="../../assets/git-object-model.svg" alt="<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="230" viewBox="0 0 1200 230" role="img" aria-labelledby="t d">
+<title id="t">Git's object model</title><desc id="d">Git commits point to trees, trees point to blobs and nested trees, and references point to commits.</desc>
+<rect width="1200" height="230" rx="22" fill="#101b2b"/>
+<g font-family="Inter,Segoe UI,Arial,sans-serif">
+<text x="42" y="42" fill="#7ddbd4" font-size="13" font-weight="700" letter-spacing="3">MORROW FIELD GUIDE</text>
+<text x="42" y="82" fill="#eef5ff" font-size="27" font-weight="750">Git's object model</text>
+<g><rect x="42" y="108" width="202" height="64" rx="12" fill="#1b3850" stroke="#5fc9c3" stroke-width="1.5"/><text x="143" y="146" text-anchor="middle" fill="#f3f7ff" font-size="16" font-weight="650">References</text><rect x="274" y="108" width="202" height="64" rx="12" fill="#263354" stroke="#8c91e7" stroke-width="1.5"/><text x="375" y="146" text-anchor="middle" fill="#f3f7ff" font-size="16" font-weight="650">Commit</text><rect x="506" y="108" width="202" height="64" rx="12" fill="#1b3850" stroke="#5fc9c3" stroke-width="1.5"/><text x="607" y="146" text-anchor="middle" fill="#f3f7ff" font-size="16" font-weight="650">Tree</text><rect x="738" y="108" width="202" height="64" rx="12" fill="#263354" stroke="#8c91e7" stroke-width="1.5"/><text x="839" y="146" text-anchor="middle" fill="#f3f7ff" font-size="16" font-weight="650">Blob</text></g>
+<g stroke="#7edbd4" stroke-width="2.5" fill="none"><path d="M246 140h24m-8 -7 8 7-8 7"/><path d="M478 140h24m-8 -7 8 7-8 7"/><path d="M710 140h24m-8 -7 8 7-8 7"/></g>
+<text x="42" y="204" fill="#a9bfd5" font-size="14">Names move; objects describe snapshots. Inspect first, never edit .git internals manually.</text>
+</g></svg>" width="100%"></p>
+
 Understanding Git's internal model makes commands less mysterious. You do not need to memorize object formats to use Git well, but knowing what Git stores—and what a branch name actually points to—helps when history looks confusing or a recovery operation is needed.
 
 This chapter focuses on the core storage model used by ordinary repositories. It complements the [Git documentation](https://git-scm.com/docs) and the internals chapters of [Pro Git](https://git-scm.com/book/en/v2/Git-Internals).
