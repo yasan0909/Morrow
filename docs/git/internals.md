@@ -13,7 +13,7 @@
 
 Understanding Git's internal model makes commands less mysterious. You do not need to memorize object formats to use Git well, but knowing what Git stores—and what a branch name actually points to—helps when history looks confusing or a recovery operation is needed.
 
-This chapter focuses on the core storage model used by ordinary repositories. It complements the [Git documentation](https://git-scm.com/docs) and the internals chapters of [Pro Git](https://git-scm.com/book/en/v2/Git-Internals).
+This chapter focuses on the core storage model used by ordinary repositories. It complements the [Git documentation](https://git-scm.com/docs) and the internals chapters of [Pro Git](https://git-scm.com/book/en/v2/Git-Internals-Plumbing-and-Porcelain).
 
 ## 1. Git stores objects, not a sequence of file copies
 
