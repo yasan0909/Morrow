@@ -1,5 +1,16 @@
 # Advanced GitHub Actions: reusable workflows, matrices, environments and safe releases
 
+<p align="center"><img src="../../assets/actions-workflow-model.svg" alt="<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="230" viewBox="0 0 1200 230" role="img" aria-labelledby="t d">
+<title id="t">A dependable CI workflow</title><desc id="d">A CI workflow validates source, builds, tests, publishes artifacts and deploys through controlled gates.</desc>
+<rect width="1200" height="230" rx="22" fill="#101b2b"/>
+<g font-family="Inter,Segoe UI,Arial,sans-serif">
+<text x="42" y="42" fill="#7ddbd4" font-size="13" font-weight="700" letter-spacing="3">MORROW FIELD GUIDE</text>
+<text x="42" y="82" fill="#eef5ff" font-size="27" font-weight="750">A dependable CI workflow</text>
+<g><rect x="42" y="108" width="202" height="64" rx="12" fill="#1b3850" stroke="#5fc9c3" stroke-width="1.5"/><text x="143" y="146" text-anchor="middle" fill="#f3f7ff" font-size="16" font-weight="650">Trigger</text><rect x="274" y="108" width="202" height="64" rx="12" fill="#263354" stroke="#8c91e7" stroke-width="1.5"/><text x="375" y="146" text-anchor="middle" fill="#f3f7ff" font-size="16" font-weight="650">Validate</text><rect x="506" y="108" width="202" height="64" rx="12" fill="#1b3850" stroke="#5fc9c3" stroke-width="1.5"/><text x="607" y="146" text-anchor="middle" fill="#f3f7ff" font-size="16" font-weight="650">Build + test</text><rect x="738" y="108" width="202" height="64" rx="12" fill="#263354" stroke="#8c91e7" stroke-width="1.5"/><text x="839" y="146" text-anchor="middle" fill="#f3f7ff" font-size="16" font-weight="650">Release</text></g>
+<g stroke="#7edbd4" stroke-width="2.5" fill="none"><path d="M246 140h24m-8 -7 8 7-8 7"/><path d="M478 140h24m-8 -7 8 7-8 7"/><path d="M710 140h24m-8 -7 8 7-8 7"/></g>
+<text x="42" y="204" fill="#a9bfd5" font-size="14">Keep permissions minimal and promote the same verified artifact between environments.</text>
+</g></svg>" width="100%"></p>
+
 A workflow that runs one command is easy to understand. A production workflow must also handle different platforms, dependencies, permissions, secrets, concurrency, deployment approvals and failures. This chapter explains the design decisions behind those features.
 
 Examples use GitHub Actions YAML. Adapt action versions, runtime versions and deployment commands to the actual project. Never copy a deployment example without reviewing its permissions and trust boundaries.
