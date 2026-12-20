@@ -1,5 +1,16 @@
 # Software architecture: make boundaries and trade-offs explicit
 
+<p align="center"><img src="../../assets/architecture-boundaries.svg" alt="<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="230" viewBox="0 0 1200 230" role="img" aria-labelledby="t d">
+<title id="t">Architecture is about boundaries</title><desc id="d">A system architecture separates user interfaces, application capabilities, domain rules, data ownership and external systems.</desc>
+<rect width="1200" height="230" rx="22" fill="#101b2b"/>
+<g font-family="Inter,Segoe UI,Arial,sans-serif">
+<text x="42" y="42" fill="#7ddbd4" font-size="13" font-weight="700" letter-spacing="3">MORROW FIELD GUIDE</text>
+<text x="42" y="82" fill="#eef5ff" font-size="27" font-weight="750">Architecture is about boundaries</text>
+<g><rect x="42" y="108" width="202" height="64" rx="12" fill="#1b3850" stroke="#5fc9c3" stroke-width="1.5"/><text x="143" y="146" text-anchor="middle" fill="#f3f7ff" font-size="16" font-weight="650">Users</text><rect x="274" y="108" width="202" height="64" rx="12" fill="#263354" stroke="#8c91e7" stroke-width="1.5"/><text x="375" y="146" text-anchor="middle" fill="#f3f7ff" font-size="16" font-weight="650">Interface</text><rect x="506" y="108" width="202" height="64" rx="12" fill="#1b3850" stroke="#5fc9c3" stroke-width="1.5"/><text x="607" y="146" text-anchor="middle" fill="#f3f7ff" font-size="16" font-weight="650">Domain</text><rect x="738" y="108" width="202" height="64" rx="12" fill="#263354" stroke="#8c91e7" stroke-width="1.5"/><text x="839" y="146" text-anchor="middle" fill="#f3f7ff" font-size="16" font-weight="650">Data + APIs</text></g>
+<g stroke="#7edbd4" stroke-width="2.5" fill="none"><path d="M246 140h24m-8 -7 8 7-8 7"/><path d="M478 140h24m-8 -7 8 7-8 7"/><path d="M710 140h24m-8 -7 8 7-8 7"/></g>
+<text x="42" y="204" fill="#a9bfd5" font-size="14">Make ownership, trust boundaries and failure paths explicit before choosing a framework.</text>
+</g></svg>" width="100%"></p>
+
 Architecture is the set of important decisions that shape how a system is divided, how its parts communicate, where data lives and how the system changes over time. It is not a diagram collection or a contest to use the newest pattern.
 
 A useful architecture makes the important qualities of a system achievable: correctness, maintainability, security, performance, reliability, accessibility and cost control.
