@@ -119,7 +119,7 @@ update public.user_gifts u set model_serial=n.n from numbered n where n.id=u.id 
 update public.gift_catalog c set minted_count=coalesce((select max(model_serial) from public.user_gifts g where g.catalog_id=c.id),0);
 create unique index if not exists user_gifts_model_serial_unique on public.user_gifts(catalog_id,model_serial);
 create or replace function public.morrow_assign_gift_serial()
-returns trigger language plpgsql security definer set search_path=public as $
+returns trigger language plpgsql security definer set search_path=public as $function$
 begin
  update public.gift_catalog set minted_count=minted_count+1 where id=new.catalog_id returning minted_count into new.model_serial;
  return new;
