@@ -63,7 +63,7 @@ function authView(){ $("#app").innerHTML='<main class="auth"><div class="auth-ca
  };
 }
 function shell(){const p=S.me;$("#app").innerHTML='<div class="layout"><aside class="rail"><div class="mark">M</div><i></i><div class="server">MC</div><button class="plus" id="invite" type="button" aria-label="Invite people">＋</button></aside><aside class="channels"><div class="workspace"><b>Morrow</b><small>COMMUNITY SPACE</small></div><p class="section">YOUR CHANNELS</p><div class="channel active"># &nbsp; general <i></i></div><p class="section online-title">ONLINE NOW <span id="online-count">0</span></p><div id="online-list"></div><div class="dock">'+avatar(p)+'<div><b>'+esc(p.username)+'</b><small>'+(p.role==="admin"?"Community owner":"Online")+'</small></div>'+badges(p)+'<button id="profile">⚙</button></div></aside><main class="main"><header><div><b><span>#</span> general</b><small>Where the community comes together</small></div><div class="head-actions"><button id="language-toggle" class="language-toggle" type="button">فارسی</button><button id="stars-open" class="treasury-open" type="button">✦ Stars & Gifts</button><span id="online-head">0 online</span><button id="profile-head" class="profile-head" type="button">My profile</button>'+(p.role==="admin"?'<button id="admin">⚡ Manage</button>':"")+'</div></header><section class="feed" id="feed"><div class="welcome"><div>✦</div><section><small>THE BEGINNING OF SOMETHING GOOD</small><h2>Welcome to Morrow.</h2><p>This is the start of <b>#general</b>. Say hello and make yourself at home.</p></section></div><div id="messages"></div></section><footer><form id="composer"><button type="button" class="add" id="add-menu" aria-label="More message options">＋</button><input id="body" maxlength="2000" placeholder="Message #general" autocomplete="off"><button class="send">➤</button></form><small>Be kind. Keep it Morrow.</small></footer></main><aside class="members" id="members"><b>MEMBERS <span id="member-count">0</span></b><div id="member-list"></div></aside><div id="modal"></div></div>';
- $("#composer").onsubmit=send;$("#stars-open").onclick=openTreasury;$("#profile").onclick=profileModal;$("#profile-head").onclick=profileModal;$("#invite").onclick=inviteModal;$("#add-menu").onclick=attachmentMenu;$("#admin")?.addEventListener("click",adminModal)}
+ $("#composer").onsubmit=send;$("#stars-open").onclick=openTreasury;$("#profile").onclick=profileModal;$("#profile-head").onclick=profileModal;$("#invite").onclick=inviteModal;$("#add-menu").onclick=attachmentMenu;$("#admin")?.addEventListener("click",adminModal);installLanguageToggle()}
 async function openTreasury(){
  try{
   const [bal,cat,owned,users]=await Promise.all([
@@ -104,8 +104,12 @@ async function boot(sessionOverride=null){
  }
  S.me=p;
  setBootStage("Opening the community…");
- const {data:r,error:re}=await withTimeout(db.from("chat_rooms").select("*").eq("slug","general").single(),"Community loading");
- if(re||!r)throw re||new Error("کانال general در دیتابیس پیدا نشد.");
+ console.info("[Morrow boot] querying general room");
+ const roomResult=await withTimeout(db.from("chat_rooms").select("id,name,slug,description,is_public").eq("slug","general").maybeSingle(),"Community query",10000);
+ if(roomResult.error)throw new Error("Community query failed: "+roomResult.error.message+" (code: "+(roomResult.error.code||"unknown")+")");
+ const r=roomResult.data;
+ if(!r)throw new Error("Community room general is missing. Run the room seed from schema.sql in Supabase.");
+ if(!r.is_public)throw new Error("Community room general exists but is not public.");
  S.room=r;shell();
  await loadMessages();await loadPeople();await heartbeat();
  db.channel("morrow-messages").on("postgres_changes",{event:"*",schema:"public",table:"messages",filter:"room_id=eq."+r.id},async()=>loadMessages()).subscribe();
@@ -160,5 +164,5 @@ function installLanguageToggle(){
  const b=document.querySelector("#language-toggle");if(b&&!b.dataset.ready){b.dataset.ready="1";b.onclick=()=>{localStorage.setItem("morrow-language",localStorage.getItem("morrow-language")==="fa"?"en":"fa");location.reload()};}
  applyLanguage();
 }
-new MutationObserver(()=>installLanguageToggle()).observe(document.body,{childList:true,subtree:true});
+// Language setup runs explicitly after each view is rendered; no global DOM observer.
 installLanguageToggle();
