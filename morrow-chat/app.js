@@ -83,8 +83,8 @@ async function openTreasury(){
   import("./horse-studio.js").then(studio=>{
    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
     const el=entry.target;
-    if(entry.isIntersecting){if(!el.dataset.mounted)studio.mountHorse(el,el.dataset.horseCard)}
-    else if(el.dataset.mounted){el.dataset.mounted="";el.replaceChildren()}
+    if(entry.isIntersecting){if(!el.dataset.mounted)el._horseCleanup=studio.mountHorse(el,el.dataset.horseCard)}
+    else if(el.dataset.mounted){el._horseCleanup?.();el._horseCleanup=null;el.dataset.mounted="";el.replaceChildren()}
    }),{root:$("#treasury-shop"),rootMargin:"80px"});
    document.querySelectorAll("[data-horse-card]").forEach(el=>observer.observe(el));
   }).catch(e=>console.warn("Horse thumbnails unavailable",e));
