@@ -5,3 +5,19 @@
 .profile-status b{font-size:13px}.profile-status small{display:block;color:var(--muted);font-size:9px;margin-top:4px}.profile-badges{display:flex;align-items:center;gap:5px;margin-top:5px}.badge-note{line-height:1.6;padding:9px 11px;background:#8b7cff0c;border-radius:8px}
 .invite-link input{width:100%;padding:12px;background:#101218;border:1px solid var(--line);border-radius:9px;color:white}.emoji-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:18px}.emoji-choice{padding:12px 5px;border-radius:9px;background:#ffffff0a;font-size:21px}.emoji-choice:active{background:#8b7cff33}
 @media(max-width:650px){.profile-head{padding:7px 9px;font-size:9px}.head-actions{gap:7px}.head-actions #online-head{font-size:9px}}
+
+.language-toggle{background:#ffffff0a!important;border:1px solid #ffffff20!important;color:#d8d2ff!important;padding:8px 10px!important;border-radius:8px!important;font-size:10px!important}
+.modal input[type=file]{padding:10px;font-size:10px}
+body.fa-mode{font-family:Tahoma,"DM Sans",sans-serif}
+body.fa-mode .layout,body.fa-mode .modal,body.fa-mode .auth-card{text-align:right}
+body.fa-mode .main header b span{margin-right:0;margin-left:8px}
+body.fa-mode .main header small{margin-left:0;margin-right:22px}
+body.fa-mode .dock{direction:rtl}
+body.fa-mode .message,body.fa-mode .person,body.fa-mode .profile-status{direction:rtl}
+body.fa-mode .meta{direction:rtl}
+body.fa-mode .owner,body.fa-mode .vip{direction:ltr}
+body.fa-mode .head-actions{direction:rtl}
+body.fa-mode .main footer form{direction:rtl}
+body.fa-mode .send{transform:scaleX(-1)}
+body.fa-mode .close{right:auto;left:15px}
+body.fa-mode .online-title span,body.fa-mode .members>b span{float:left}
