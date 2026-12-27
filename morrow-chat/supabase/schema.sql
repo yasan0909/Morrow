@@ -11,6 +11,8 @@ create table if not exists public.profiles (
  created_at timestamptz not null default now(),
  constraint username_format check(username ~ '^[A-Za-z0-9_]{3,24}$')
 );
+create unique index if not exists profiles_username_casefold_unique on public.profiles(lower(username));
+
 create table if not exists public.chat_rooms (
  id uuid primary key default gen_random_uuid(), name text not null, slug text not null unique,
  description text not null default '', is_public boolean not null default true, created_at timestamptz not null default now()
@@ -66,6 +68,8 @@ drop policy if exists "authors edit own messages" on public.messages;
 create policy "authors edit own messages" on public.messages for update to authenticated using(user_id=auth.uid() and deleted_at is null) with check(user_id=auth.uid());
 grant select,insert,update on public.messages to authenticated;
 
+drop policy if exists "members read presence" on public.online_presence;
+create policy "members read presence" on public.online_presence for select to authenticated using(true);
 drop policy if exists "members manage own presence" on public.online_presence;
 create policy "members manage own presence" on public.online_presence for all to authenticated using(user_id=auth.uid()) with check(user_id=auth.uid());
 grant select,insert,update,delete on public.online_presence to authenticated;
