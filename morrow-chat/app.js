@@ -30,7 +30,34 @@ function toast(t){let el=$("#toast");if(!el){el=document.createElement("div");el
 function authView(){ $("#app").innerHTML='<main class="auth"><div class="auth-card"><div class="brand"><b class="mark">M</b><div><strong>MORROW</strong><small>YOUR SPACE. YOUR PEOPLE.</small></div></div><p class="eyebrow">A BETTER PLACE TO CONNECT</p><h1 id="heading">Welcome back.</h1><p class="sub" id="sub">Sign in to return to your community.</p><form id="auth"><label>Username<input id="username" minlength="3" maxlength="24" autocomplete="username" required placeholder="yourname"></label><label>Password<input id="password" type="password" minlength="8" autocomplete="current-password" required placeholder="At least 8 characters"></label><button class="primary" id="submit">Sign in <span>→</span></button></form><p class="switch" id="switch">New to Morrow? <button>Create an account</button></p><p class="error" id="error"></p><small class="foot">PRIVATE BY DESIGN · MADE FOR COMMUNITY</small></div></main>';
  let signup=false;const toggle=()=>{signup=!signup;$("#heading").textContent=signup?"Create your account.":"Welcome back." ;$("#sub").textContent=signup?"Choose a username and make this space yours.":"Sign in to return to your community.";$("#submit").innerHTML=signup?'Create account <span>→</span>':'Sign in <span>→</span>';$("#switch").innerHTML=signup?'Already have an account? <button>Sign in</button>':'New to Morrow? <button>Create an account</button>';$("#switch button").onclick=toggle;$("#password").autocomplete=signup?"new-password":"current-password"};
  $("#switch button").onclick=toggle;
- $("#auth").onsubmit=async e=>{e.preventDefault();const u=$("#username").value.trim(),pw=$("#password").value;if(!/^[A-Za-z0-9_]{3,24}$/.test(u))return $("#error").textContent="Use 3–24 letters, numbers or underscores.";if(pw.length<8)return $("#error").textContent="Password must contain at least 8 characters.";if(!db)return $("#error").textContent="Connect your Morrow project in index.html first.";$("#submit").disabled=true;const email=u.toLowerCase()+"@users.morrow.chat";const r=signup?await db.auth.signUp({email,password:pw,options:{data:{username:u}}}):await db.auth.signInWithPassword({email,password:pw});$("#submit").disabled=false;if(r.error)return $("#error").textContent=r.error.message;if(signup&&!r.data.session)return $("#error").textContent="Account created. Disable email confirmation in Auth settings, then sign in.";await boot()};
+ $("#auth").onsubmit=async e=>{
+  e.preventDefault();
+  const u=$("#username").value.trim(),pw=$("#password").value,button=$("#submit"),error=$("#error");
+  if(!/^[A-Za-z0-9_]{3,24}$/.test(u)){error.textContent="Use 3–24 letters, numbers or underscores.";return}
+  if(pw.length<8){error.textContent="Password must contain at least 8 characters.";return}
+  if(!db){error.textContent="Connection is not ready. Reload and try again.";return}
+  button.disabled=true;error.textContent=signup?"Creating your account…":"Signing in…";
+  try{
+   const email=u.toLowerCase()+"@users.morrow.chat";
+   const result=signup
+    ?await db.auth.signUp({email,password:pw,options:{data:{username:u}}})
+    :await db.auth.signInWithPassword({email,password:pw});
+   if(result.error)throw result.error;
+   if(signup&&!result.data.session){
+    error.textContent="Account created, but email confirmation is still enabled. Disable it in Supabase Auth, then sign in.";
+    return;
+   }
+   if(result.data.session)S.session=result.data.session;
+   error.textContent="Preparing your space…";
+   await boot();
+  }catch(err){
+   console.error("Morrow authentication failed:",err);
+   error.textContent=String(err?.message||"Could not complete sign in. Please try again.");
+   button.disabled=false;
+  }finally{
+   if(button.isConnected)button.disabled=false;
+  }
+ };
 }
 function shell(){const p=S.me;$("#app").innerHTML='<div class="layout"><aside class="rail"><div class="mark">M</div><i></i><div class="server">MC</div><button class="plus" id="invite" type="button" aria-label="Invite people">＋</button></aside><aside class="channels"><div class="workspace"><b>Morrow</b><small>COMMUNITY SPACE</small></div><p class="section">YOUR CHANNELS</p><div class="channel active"># &nbsp; general <i></i></div><p class="section online-title">ONLINE NOW <span id="online-count">0</span></p><div id="online-list"></div><div class="dock">'+avatar(p)+'<div><b>'+esc(p.username)+'</b><small>'+(p.role==="admin"?"Community owner":"Online")+'</small></div>'+badges(p)+'<button id="profile">⚙</button></div></aside><main class="main"><header><div><b><span>#</span> general</b><small>Where the community comes together</small></div><div class="head-actions"><button id="language-toggle" class="language-toggle" type="button">فارسی</button><button id="stars-open" class="treasury-open" type="button">✦ Stars & Gifts</button><span id="online-head">0 online</span><button id="profile-head" class="profile-head" type="button">My profile</button>'+(p.role==="admin"?'<button id="admin">⚡ Manage</button>':"")+'</div></header><section class="feed" id="feed"><div class="welcome"><div>✦</div><section><small>THE BEGINNING OF SOMETHING GOOD</small><h2>Welcome to Morrow.</h2><p>This is the start of <b>#general</b>. Say hello and make yourself at home.</p></section></div><div id="messages"></div></section><footer><form id="composer"><button type="button" class="add" id="add-menu" aria-label="More message options">＋</button><input id="body" maxlength="2000" placeholder="Message #general" autocomplete="off"><button class="send">➤</button></form><small>Be kind. Keep it Morrow.</small></footer></main><aside class="members" id="members"><b>MEMBERS <span id="member-count">0</span></b><div id="member-list"></div></aside><div id="modal"></div></div>';
  $("#composer").onsubmit=send;$("#stars-open").onclick=openTreasury;$("#profile").onclick=profileModal;$("#profile-head").onclick=profileModal;$("#invite").onclick=inviteModal;$("#add-menu").onclick=attachmentMenu;$("#admin")?.addEventListener("click",adminModal)}
@@ -60,9 +87,15 @@ async function boot(){
  if(sessionError)throw sessionError;
  S.session=session;
  if(!session){authView();return}
- const {data:p,error}=await db.from("profiles").select("*").eq("id",session.user.id).maybeSingle();
+ let {data:p,error}=await db.from("profiles").select("*").eq("id",session.user.id).maybeSingle();
  if(error)throw error;
- if(!p){throw new Error("پروفایل حساب پیدا نشد. تنظیمات trigger ساخت پروفایل در Supabase را بررسی می‌کنیم.");}
+ if(!p){
+  const recovery=await db.rpc("morrow_ensure_profile");
+  if(recovery.error)throw new Error("حساب وارد شده اما پروفایل ساخته نشده است: "+recovery.error.message);
+  const retry=await db.from("profiles").select("*").eq("id",session.user.id).maybeSingle();
+  if(retry.error||!retry.data)throw retry.error||new Error("Profile recovery did not return a profile.");
+  p=retry.data;
+ }
  S.me=p;
  const {data:r,error:re}=await db.from("chat_rooms").select("*").eq("slug","general").single();
  if(re||!r)throw re||new Error("کانال general در دیتابیس پیدا نشد.");
