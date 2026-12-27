@@ -114,6 +114,7 @@ async function boot(sessionOverride=null){
  db.channel("morrow-messages").on("postgres_changes",{event:"*",schema:"public",table:"messages",filter:"room_id=eq."+r.id},async()=>{if(S.room?.id===r.id&&!activeDm)loadMessages()}).subscribe();
  db.channel("morrow-profiles").on("postgres_changes",{event:"*",schema:"public",table:"profiles"},loadPeople).subscribe();
  db.channel("morrow-presence").on("postgres_changes",{event:"*",schema:"public",table:"online_presence"},loadPeople).subscribe();
+ if(!window.__morrowDmListChannel)window.__morrowDmListChannel=db.channel("morrow-dm-list").on("postgres_changes",{event:"*",schema:"public",table:"dm_conversations"},loadSocialNav).on("postgres_changes",{event:"INSERT",schema:"public",table:"dm_messages"},loadSocialNav).subscribe();
  if(!window.__morrowHeartbeat){window.__morrowHeartbeat=setInterval(()=>heartbeat().catch(e=>console.warn(e)),30000);}
 }
 let replyTarget=null;
@@ -192,6 +193,7 @@ async function loadSocialNav(){
  if(!db||!S.session||!$("#social-nav"))return;
  const {data:dms,error}=await db.from("dm_conversations").select("id,user_a,user_b,created_at").or("user_a.eq."+S.session.user.id+",user_b.eq."+S.session.user.id).order("created_at",{ascending:false}).limit(60);
  if(error){console.warn("DM list:",error.message);return}
+ const recent=await db.from("dm_messages").select("conversation_id,created_at").order("created_at",{ascending:false}).limit(300);const latest={};(recent.data||[]).forEach(m=>{if(latest[m.conversation_id]===undefined)latest[m.conversation_id]=m.created_at});(dms||[]).sort((x,y)=>new Date(latest[y.id]||y.created_at)-new Date(latest[x.id]||x.created_at));
  const peerIds=[...new Set((dms||[]).map(x=>x.user_a===S.session.user.id?x.user_b:x.user_a))];
  const peers=peerIds.length?await db.from("profiles").select("id,username,avatar_url").in("id",peerIds):{data:[]};
  const peerMap=Object.fromEntries((peers.data||[]).map(x=>[x.id,x]));
