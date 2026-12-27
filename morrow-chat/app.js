@@ -238,6 +238,7 @@ async function openGeneral(){
  showChatBody("Message #general…");$("#composer").onsubmit=send;clearReply();await loadMessages();
 }
 function showChatHeader(title,sub,kind){
+ document.body.classList.toggle("morrow-chat-subpage",kind!=="general");
  const h=$(".main header");if(!h)return;
  h.innerHTML='<div class="current-chat-title"><b><span>'+(kind==="dm"?"↗":"#")+'</span> '+esc(title)+'</b><small>'+esc(sub)+'</small></div><div class="head-actions"><button id="stars-open" class="treasury-open" type="button">✦ Stars & Gifts</button><button id="profile-head" class="profile-head" type="button">My profile</button><button id="back-community" class="profile-head">Community</button>'+(S.me?.role==="admin"?'<button id="admin">⚡ Manage</button>':'')+'</div>';
  $("#profile-head").onclick=profileModal;$("#stars-open").onclick=openTreasury;$("#admin")?.addEventListener("click",adminModal);
@@ -260,9 +261,10 @@ function giftArt(slug,label=""){
 }
 async function giftDetailModal(g,p,senderMap={}){
  if(!g)return;
- const slug=g.gift_catalog?.slug||"figure",sender=senderMap[g.sender_id]||"Morrow Treasury";
- const art=giftArt(slug,g.model_name||g.gift_catalog?.name);
+ const slug=g.gift_catalog?.slug||"figure",sender=senderMap[g.sender_id]||"Morrow Treasury",isHorse=slug.startsWith("horse-");
+ const art=isHorse?'<div class="gift-detail-3d" id="gift-detail-3d"></div>':giftArt(slug,g.model_name||g.gift_catalog?.name);
  modal('<div class="gift-detail-hero gift-bg-'+esc(slug)+'">'+art+'<div class="gift-detail-title"><h2>'+esc(g.model_name||g.gift_catalog?.name||"Collectible")+' <small>#'+(g.model_serial||g.serial_number||"—")+'</small></h2><span>'+esc(g.edition||"Morrow Collectible")+'</span></div></div><div class="gift-detail-table"><div><small>Owner</small><b>'+esc(p.username)+'</b></div><div><small>Model</small><b>'+esc(g.model_name||g.gift_catalog?.name||"—")+'</b></div><div><small>Symbol</small><b>'+esc(g.gift_catalog?.art_key||slug)+'</b></div><div><small>Background</small><b>'+esc(g.background_name||"Midnight")+'</b></div><div><small>Quantity</small><b>#'+(g.model_serial||g.serial_number||"—")+'</b></div><div><small>Rarity</small><b>'+esc(g.gift_catalog?.rarity||"Collectible")+'</b></div><div><small>Value</small><b>✦ '+Number(g.gift_catalog?.price||0).toLocaleString()+'</b></div><div><small>Gifted by</small><b>'+esc(sender)+'</b></div></div><button id="detail-send-gift" class="primary">Send a Gift</button>');
+ if(isHorse){try{const studio=await import("./horse-studio.js");studio.mountHorse($("#gift-detail-3d"),slug)}catch(e){console.error("Gift 3D detail:",e);toast("3D horse preview could not load.")}}
  $("#detail-send-gift").onclick=()=>profileGiftPicker(p,[]);
 }
 async function profileGiftPicker(target,owned=[]){
