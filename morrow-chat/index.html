@@ -4,8 +4,8 @@ window.__morrowAppLoaded=false;
 window.setTimeout(function(){
  const app=document.getElementById("app");
  if(!window.__morrowAppLoaded && app && app.querySelector(".boot")){
-  app.innerHTML='<main class="boot-error"><div class="boot-error-card"><b class="mark">M</b><h2>Morrow could not load</h2><p>فایل اصلی برنامه اجرا نشده است. احتمالاً مرورگر نسخه قدیمی را نگه داشته یا بارگذاری فایل ناموفق بوده.</p><button class="primary" onclick="location.href=location.pathname+'?refresh='+Date.now()">Reload latest version</button></div></main>';
+  app.innerHTML='<main class="boot-error"><div class="boot-error-card"><b class="mark">M</b><h2>Morrow could not load</h2><p>The app did not start. Your browser may have an outdated cached version.</p><button class="primary" onclick="location.href=location.pathname+'?refresh='+Date.now()">Reload latest version</button></div></main>';
  }
  },20000);
 </script>
-<script type="module" src="./app.js?v=20261227-diag1" onerror="document.getElementById('app').innerHTML='<main class=&quot;boot-error&quot;><div class=&quot;boot-error-card&quot;><h2>App file failed to load</h2><p>مرورگر نتوانست فایل برنامه را دریافت کند. اتصال یا کش مرورگر را بررسی کن.</p><button class=&quot;primary&quot; onclick=&quot;location.reload()&quot;>Retry</button></div></main>'"></script></body></html>
+<script type="module" src="./app.js?v=20261227-social1" onerror="document.getElementById('app').innerHTML='<main class=&quot;boot-error&quot;><div class=&quot;boot-error-card&quot;><h2>App file failed to load</h2><p>The browser could not load the app file. Check your connection or cache.</p><button class=&quot;primary&quot; onclick=&quot;location.reload()&quot;>Retry</button></div></main>'"></script></body></html>
