@@ -185,3 +185,24 @@ body.fa-mode .treasury-head,body.fa-mode .treasury-panel{text-align:right}body.f
 @keyframes ownerFrameFlow{to{background-position:0 0,300% 0}}
 .message.owner-message .meta b{color:#ffe7a4}.message.owner-message .avatar{border:2px solid #f4d68c;box-shadow:0 0 14px #f4d68c77}
 .message.owner-message p{color:#fff7e2}
+
+/* Morrow chat navigation and Telegram-style replies */
+.rail .plus,#invite{display:none!important}
+.channels>.channel{display:flex;width:calc(100% - 22px);margin:0 11px 8px;padding:10px 12px;border:0;border-radius:9px;background:#ffffff0b;color:#e8eaf0;text-align:left;font:600 11px inherit;cursor:pointer}
+.channels>.channel.active{background:#ffffff12;color:#fff}
+#social-nav{padding:8px 10px 14px;max-height:42vh;overflow-y:auto;border-top:1px solid #ffffff0b}
+.social-nav-head{margin:5px 3px 8px}
+.social-nav-item{padding:8px 9px;min-height:42px}
+.social-nav-item .avatar{width:30px;height:30px;flex:0 0 30px}
+#reply-preview{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 14px 8px;padding:9px 12px;border-left:3px solid #9a84ff;border-radius:9px;background:#8b7cff16;color:#e8eaf0}
+#reply-preview[hidden]{display:none}
+.reply-preview-copy{display:grid;gap:3px;min-width:0}
+.reply-preview-copy b{font-size:10px;color:#c7baff}
+.reply-preview-copy span{font-size:10px;color:#aab1bf;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(65vw,520px)}
+#cancel-reply{width:25px;height:25px;border:0;border-radius:7px;background:#ffffff12;color:#d9dce5;font-size:17px}
+.message .actions button[data-reply]{color:#a99bff}
+.message-reply-context{display:grid;gap:3px;width:100%;margin:7px 0;padding:7px 9px;border:0;border-left:2px solid #9a84ff;border-radius:5px;background:#8b7cff14;color:#c9c0ff;text-align:left}
+.message-reply-context b{font-size:9px}
+.message-reply-context span{font-size:9px;color:#aeb5c5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.message[data-message-id]{scroll-margin:80px}
+.reply-highlight{outline:2px solid #a99bff!important;box-shadow:0 0 22px #a99bff44!important;transition:box-shadow .2s}
