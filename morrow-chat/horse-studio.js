@@ -1,3 +1,4 @@
+import * as THREE from "https://esm.sh/three@0.170.0";
 const palette = {
  "horse-gold":["#e8ad35","#ffdc75","#75451b"],"horse-bat":["#29233f","#9a5cff","#120e20"],
  "horse-ramadan":["#142d5c","#e9c56c","#2768a5"],"horse-gladiator":["#7e302b","#c88a45","#341b1b"],
