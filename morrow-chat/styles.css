@@ -157,3 +157,31 @@ body.fa-mode .treasury-head,body.fa-mode .treasury-panel{text-align:right}body.f
 
 .gift-picker-tabs{display:flex;gap:7px;margin:14px 0 12px}.gift-picker-tabs button{padding:9px 12px;border-radius:9px;background:#ffffff0b;color:#aab1bf;font-size:9px}.gift-picker-tabs button.active{background:#8b7cff2b;color:#ded7ff;border:1px solid #8b7cff66}
 .gift-send-picker[hidden]{display:none}
+
+/* Morrow profile and account settings refinement */
+.tg-profile-top{flex-direction:column;justify-content:center;text-align:center;gap:10px;padding:12px 0 22px}
+.tg-profile-avatar .avatar{width:104px;height:104px;border:3px solid #ffffff16;box-shadow:0 10px 32px #0008;font-size:26px}
+.tg-profile-name h2{justify-content:center}
+.message-author,.message .avatar[data-profile-id],.person[data-profile-id]{cursor:pointer}
+.message-author:hover{text-decoration:underline;color:#9fcaff}
+.settings-profile{padding:4px 1px 8px}
+.settings-cover{display:flex;align-items:center;gap:14px;padding:12px 0 20px;border-bottom:1px solid #ffffff12;margin-bottom:16px}
+.settings-cover h2{font-size:20px;margin:5px 0}.settings-cover span,.avatar-editor small{display:block;color:#8e96a4;font-size:10px;margin-top:5px}
+.settings-avatar .avatar{width:68px;height:68px;border:2px solid #ffffff22}
+.settings-section-title{font-size:9px;letter-spacing:.14em;color:#8993a5;font-weight:900;margin:16px 0 10px}
+.tg-settings-form{display:grid;gap:12px}
+.tg-settings-form label{display:grid;gap:7px;color:#aab1bf;font-size:10px}
+.tg-settings-form input,.tg-settings-form textarea{width:100%;border:1px solid #303440;background:#171a21;color:#f5f6fa;border-radius:11px;padding:12px;font:inherit;font-size:12px;outline:none}
+.tg-settings-form input:focus,.tg-settings-form textarea:focus{border-color:#8b7cff;box-shadow:0 0 0 3px #8b7cff20}
+.tg-settings-form textarea{min-height:92px;resize:vertical}
+.field-count{display:block;text-align:right;color:#7e8797;font-size:9px}
+.avatar-editor{display:flex;align-items:center;gap:13px;padding:13px;border:1px solid #ffffff12;border-radius:14px;background:#ffffff05}
+.avatar-editor .avatar{width:56px;height:56px;flex:0 0 56px}
+.avatar-editor b{font-size:11px}.upload-button{display:inline-flex!important;width:max-content;margin-top:9px;padding:8px 11px;border-radius:9px;background:#293b52;color:#a8d7ff!important;font-size:10px!important;cursor:pointer}
+.save-profile{margin-top:4px}.settings-secondary,.settings-logout{width:100%;padding:12px;margin-top:10px;border-radius:11px;background:#ffffff08;color:#c9c4ff;font-size:11px}.settings-logout{color:#ff8585}
+.admin-row button.enabled{background:#263b32;color:#8ce5b5;border:1px solid #62d99b55}
+.message.owner-message{position:relative;margin:9px auto;padding:14px 13px;border:1px solid transparent;border-radius:16px;background:linear-gradient(#17191f,#17191f) padding-box,linear-gradient(125deg,#fff0b0,#d6a64c,#9c76ff,#fff0b0) border-box;background-size:100% 100%,300% 300%;animation:ownerFrameFlow 9s linear infinite;box-shadow:0 0 22px #d6a64c22,inset 0 0 22px #d6a64c0d}
+.message.owner-message:after{content:"✦ OWNER";position:absolute;right:13px;top:-8px;padding:3px 8px;border-radius:7px;background:linear-gradient(110deg,#493718,#27203c);border:1px solid #f4d68c;color:#ffe9ad;font-size:7px;font-weight:900;letter-spacing:.14em;box-shadow:0 0 14px #f4d68c55}
+@keyframes ownerFrameFlow{to{background-position:0 0,300% 0}}
+.message.owner-message .meta b{color:#ffe7a4}.message.owner-message .avatar{border:2px solid #f4d68c;box-shadow:0 0 14px #f4d68c77}
+.message.owner-message p{color:#fff7e2}
