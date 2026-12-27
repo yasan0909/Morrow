@@ -8,7 +8,7 @@ async function initClient(){
   let mod;
   try{mod=await import("https://esm.sh/@supabase/supabase-js@2");}
   catch(first){try{mod=await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm");}
-   catch(second){throw new Error("کتابخانه اتصال بارگذاری نشد. اینترنت یا دسترسی به CDN را بررسی کن.");}}
+   catch(second){throw new Error("Could not load the connection library. Check your internet connection.");}}
   db=mod.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
   return db;
  })();
@@ -20,7 +20,7 @@ function bootError(err){
  console.error("Morrow startup error:",err);
  const msg=String(err?.message||err||"Unknown startup error");
  const app=$("#app");if(!app)return;
- app.innerHTML='<main class="boot-error"><div class="boot-error-card"><b class="mark">M</b><h2>Morrow could not start</h2><p>'+esc(msg)+'</p><button id="retry-boot" class="primary">Try again</button><small>اگر مشکل ادامه داشت، اتصال اینترنت یا وضعیت Supabase را بررسی کن.</small></div></main>';
+ app.innerHTML='<main class="boot-error"><div class="boot-error-card"><b class="mark">M</b><h2>Morrow could not start</h2><p>'+esc(msg)+'</p><button id="retry-boot" class="primary">Try again</button><small>If the issue continues, check your connection and Supabase status.</small></div></main>';
  $("#retry-boot").onclick=()=>{clientInit=null;db=null;app.innerHTML='<section class="boot"><div class="brand-mark">M</div><div class="loader"></div><p>Preparing your space</p></section>';boot().catch(bootError)};
 }
 const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -97,7 +97,7 @@ async function boot(sessionOverride=null){
  if(!p){
   setBootStage("Repairing your account profile…");
   const recovery=await withTimeout(db.rpc("morrow_ensure_profile"),"Profile recovery");
-  if(recovery.error)throw new Error("حساب وارد شده اما پروفایل ساخته نشده است: "+recovery.error.message);
+  if(recovery.error)throw new Error("Signed-in account has no profile: "+recovery.error.message);
   const retry=await withTimeout(db.from("profiles").select("*").eq("id",session.user.id).maybeSingle(),"Profile reload");
   if(retry.error||!retry.data)throw retry.error||new Error("Profile recovery did not return a profile.");
   p=retry.data;
@@ -110,7 +110,7 @@ async function boot(sessionOverride=null){
  const r=roomResult.data;
  if(!r)throw new Error("Community room general is missing. Run the room seed from schema.sql in Supabase.");
  if(!r.is_public)throw new Error("Community room general exists but is not public.");
- S.room=r;shell();
+ S.room=r;window.__morrowGeneralRoom=r;shell();
  await loadMessages();await loadPeople();await heartbeat();
  db.channel("morrow-messages").on("postgres_changes",{event:"*",schema:"public",table:"messages",filter:"room_id=eq."+r.id},async()=>loadMessages()).subscribe();
  db.channel("morrow-profiles").on("postgres_changes",{event:"*",schema:"public",table:"profiles"},loadPeople).subscribe();
@@ -183,9 +183,12 @@ async function publicProfile(userId){
   db.from("user_gifts").select("id,serial_number,model_name,background_name,background_hex,edition,level,acquired_at,sender_id,gift_catalog(name,slug,rarity,description)").eq("owner_id",userId).order("acquired_at",{ascending:false})
  ]);
  if(error)return toast(error.message);if(giftError)return toast(giftError.message);
- const giftCards=(gifts||[]).map(g=>'<article class="nft-card" style="--nft-bg:'+esc(g.background_hex||"#111827")+'"><div class="nft-art nft-'+esc(g.gift_catalog?.slug||"relic")+'"><span>✧</span><b>'+esc((g.model_name||"Relic").slice(0,1))+'</b></div><div class="nft-meta"><span class="nft-edition">'+esc(g.edition||"Morrow Edition")+'</span><b>'+esc(g.model_name||g.gift_catalog?.name||"Collectible")+'</b><small>'+esc(g.gift_catalog?.name||"")+' · '+esc(g.gift_catalog?.rarity||"collectible")+'</small><div class="nft-traits"><span>Background <b>'+esc(g.background_name)+'</b></span><span>Level <b>'+g.level+'</b></span><span>Serial <b>#'+g.serial_number+'</b></span></div><small>Acquired '+new Date(g.acquired_at).toLocaleDateString()+'</small></div></article>').join("")||'<div class="nft-empty">No collectibles in this collection yet.</div>';
+ const giftCards=(gifts||[]).map(g=>'<article class="nft-card" style="--nft-bg:'+esc(g.background_hex||"#111827")+'"><div class="nft-art nft-'+esc(g.gift_catalog?.slug||"relic")+'"><span>✧</span><b>'+esc((g.model_name||"Relic").slice(0,1))+'</b></div><div class="nft-meta"><span class="nft-edition">'+esc(g.edition||"Morrow Edition")+'</span><b>'+esc(g.model_name||g.gift_catalog?.name||"Collectible")+'</b><small>'+esc(g.gift_catalog?.name||"")+' · '+esc(g.gift_catalog?.rarity||"collectible")+'</small><div class="nft-traits"><span>Background <b>'+esc(g.background_name)+'</b></span><span>Level <b>'+g.level+'</b></span><span>Serial <b>#'+g.serial_number+'</b></span></div><small>Acquired '+new Date(g.acquired_at).toLocaleDateString()+'</small>'+(p.id===S.me.id&&g.level<10?'<button class="nft-upgrade" data-upgrade="'+g.id+'">Upgrade · Level '+(g.level+1)+'</button>':"")+'</div></article>').join("")||'<div class="nft-empty">No collectibles in this collection yet.</div>';
  modal('<div class="public-profile">'+avatar(p)+'<div class="public-profile-info"><h2>'+esc(p.username)+badges(p)+'</h2><p>'+esc(p.bio||"Morrow member")+'</p><small>MEMBER SINCE '+new Date(p.created_at).toLocaleDateString()+'</small></div></div><button id="profile-message" class="primary profile-message">↗ Message</button><div class="profile-collection-head"><div><small class="eyebrow">COLLECTOR SHOWCASE</small><h3>Gift Collection</h3></div><span>'+(gifts||[]).length+' COLLECTIBLES</span></div><div class="profile-nft-grid">'+giftCards+'</div>');
  $("#profile-message").onclick=()=>{$("#modal").innerHTML="";openDm(p)};
+ if(S.me.role==="admin"){const b=document.createElement("button");b.className="plain";b.textContent="＋ Award NFT";b.style.width="100%";b.style.marginBottom="14px";$(".profile-collection-head").before(b);b.onclick=()=>awardNftModal(p.id,p.username)}
+ if(p.id===S.me.id){document.querySelectorAll("[data-upgrade]").forEach(b=>b.onclick=async()=>{b.disabled=true;const {error}=await db.rpc("morrow_upgrade_gift",{p_gift_id:b.dataset.upgrade});if(error){toast(error.message);b.disabled=false}else{toast("Collectible upgraded.");publicProfile(p.id)}})}
+
 }
 async function openDm(peer,knownId=null){
  if(!peer||peer.id===S.me.id)return;
@@ -193,7 +196,9 @@ async function openDm(peer,knownId=null){
  let conv;
  if(knownId){const q=await db.from("dm_conversations").select("*").eq("id",knownId).single();if(q.error)return toast(q.error.message);conv=q.data}
  else{
-  const q=await db.from("dm_conversations").upsert({user_a:a[0],user_b:a[1]},{onConflict:"user_a,user_b"}).select().single();
+  let q=await db.from("dm_conversations").select("*").eq("user_a",a[0]).eq("user_b",a[1]).maybeSingle();
+  if(q.error)return toast(q.error.message);
+  if(!q.data)q=await db.from("dm_conversations").insert({user_a:a[0],user_b:a[1]}).select().single();
   if(q.error)return toast(q.error.message);conv=q.data;
  }
  activeDm=conv.id;activeDmPeer=peer;activeGroup=null;S.room=null;
@@ -221,6 +226,14 @@ function createGroupModal(){
 function openGroup(room){
  activeGroup=room.id;activeDm=null;activeDmPeer=null;S.room=room;showChatHeader(room.name,"Private group · invite-only","group");showChatBody("Message "+room.name+"…");$("#composer").onsubmit=send;loadMessages();
  const header=$(".main header");if(header&&!$("#group-code-display")){const btn=document.createElement("button");btn.id="group-code-display";btn.className="profile-head";btn.textContent="Invite code";btn.onclick=()=>modal('<small class="eyebrow">PRIVATE GROUP</small><h2>Invite code</h2><div class="group-invite-code">'+esc(room.invite_code||"Owner only")+'</div><p class="muted">Anyone with this code can join.</p>');header.querySelector(".head-actions")?.prepend(btn)}
+}
+
+
+async function awardNftModal(targetId,targetName){
+ const {data:catalog,error}=await db.from("gift_catalog").select("slug,name,rarity,model_name").eq("active",true).order("sort_order");
+ if(error)return toast(error.message);
+ modal('<small class="eyebrow">OWNER STUDIO</small><h2>Award a collectible</h2><p class="muted">Create a custom edition for '+esc(targetName)+'. All traits are assigned explicitly by the owner.</p><form id="award-nft-form"><label>Gift model<select id="award-model" required>'+(catalog||[]).map(g=>'<option value="'+esc(g.slug)+'">'+esc(g.name)+' · '+esc(g.rarity)+'</option>').join("")+'</select></label><label>Custom model name<input id="award-model-name" maxlength="48" required value="Signature Edition"></label><label>Background<input id="award-background" maxlength="32" required value="Obsidian"></label><label>Background color<input id="award-color" type="color" value="#111827"></label><label>Edition tag<input id="award-edition" maxlength="32" value="Owner Edition" required></label><label>Level<input id="award-level" type="number" min="1" max="10" value="1" required></label><button class="primary">Award collectible</button></form>');
+ $("#award-nft-form").onsubmit=async e=>{e.preventDefault();const {error}=await db.rpc("morrow_admin_award_gift",{p_target_user:targetId,p_slug:$("#award-model").value,p_model:$("#award-model-name").value.trim(),p_background:$("#award-background").value.trim(),p_background_hex:$("#award-color").value,p_edition:$("#award-edition").value.trim(),p_level:Number($("#award-level").value)});if(error)return toast(error.message);toast("Collectible awarded.");publicProfile(targetId)};
 }
 
 boot().catch(bootError);
