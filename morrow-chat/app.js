@@ -154,7 +154,7 @@ function applyLanguage(){
  document.body.classList.toggle("fa-mode",fa);
  const walk=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const raw=n.nodeValue,trim=raw.trim();if(!trim)continue;if(fa&&faText[trim])n.nodeValue=raw.replace(trim,faText[trim]);else if(!fa){const en=Object.entries(faText).find(([,v])=>v===trim)?.[0];if(en)n.nodeValue=raw.replace(trim,en);}}};
  walk(document.body);
- const btn=document.querySelector("#language-toggle");if(btn)btn.textContent=fa?"English":"فارسی";
+ const btn=document.querySelector("#language-toggle");if(btn){const label=fa?"English":"فارسی";if(btn.textContent!==label)btn.textContent=label;}
 }
 function installLanguageToggle(){
  const b=document.querySelector("#language-toggle");if(b&&!b.dataset.ready){b.dataset.ready="1";b.onclick=()=>{localStorage.setItem("morrow-language",localStorage.getItem("morrow-language")==="fa"?"en":"fa");location.reload()};}
