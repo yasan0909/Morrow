@@ -81,11 +81,13 @@ async function openTreasury(){
   document.querySelectorAll("[data-buy]").forEach(b=>b.onclick=async()=>{b.disabled=true;const {data,error}=await db.rpc("morrow_buy_gift",{p_slug:b.dataset.buy});if(error){toast(error.message);b.disabled=false}else{toast("Gift added to your collection.");openTreasury()}});
   document.querySelectorAll("[data-horse-open]").forEach(b=>b.onclick=()=>openHorsePreview((cat.data||[]).find(g=>g.slug===b.dataset.horseOpen)));
   import("./horse-studio.js").then(studio=>{
+   window.__horseThumbObserver?.disconnect();
    const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
     const el=entry.target;
     if(entry.isIntersecting){if(!el.dataset.mounted)el._horseCleanup=studio.mountHorse(el,el.dataset.horseCard)}
     else if(el.dataset.mounted){el._horseCleanup?.();el._horseCleanup=null;el.dataset.mounted="";el.replaceChildren()}
-   }),{root:$("#treasury-shop"),rootMargin:"80px"});
+   }),{root:$(".modal"),rootMargin:"80px"});
+   window.__horseThumbObserver=observer;
    document.querySelectorAll("[data-horse-card]").forEach(el=>observer.observe(el));
   }).catch(e=>console.warn("Horse thumbnails unavailable",e));
   document.querySelectorAll("[data-send]").forEach(b=>b.onclick=async()=>{const sel=document.querySelector('[data-recipient="'+b.dataset.send+'"]');if(!sel.value)return toast("Choose a member first.");b.disabled=true;const {error}=await db.rpc("morrow_send_gift",{p_gift_id:b.dataset.send,p_target_user:sel.value});if(error){toast(error.message);b.disabled=false}else{toast("Gift sent.");openTreasury()}});
