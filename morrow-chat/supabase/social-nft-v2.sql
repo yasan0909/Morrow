@@ -17,7 +17,7 @@ create table if not exists public.group_members (
 );
 alter table public.group_members enable row level security;
 drop policy if exists "group members can see own memberships" on public.group_members;
-create policy "group members can see own memberships" on public.group_members for select to authenticated using(user_id=auth.uid() or exists(select 1 from public.group_members gm where gm.room_id=group_members.room_id and gm.user_id=auth.uid()));
+create policy "group members can see own memberships" on public.group_members for select to authenticated using(user_id=auth.uid());
 grant select on public.group_members to authenticated;
 
 -- Private rooms can only be discovered by members. The public community remains public.
