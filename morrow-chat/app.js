@@ -198,12 +198,16 @@ async function giftDetailModal(g,p,senderMap={}){
  detail();
 }
 async function profileGiftPicker(target,owned=[]){
- const {data:inventory,error}=await db.from("user_gifts").select("id,model_name,model_serial,gift_catalog(name,slug,rarity,collectible)").eq("owner_id",S.session.user.id).order("acquired_at",{ascending:false});
- if(error)return toast(error.message);
+ const [{data:inventory,error},{data:catalog, error:catalogError}]=await Promise.all([
+  db.from("user_gifts").select("id,model_name,model_serial,gift_catalog(name,slug,rarity,collectible)").eq("owner_id",S.session.user.id).order("acquired_at",{ascending:false}),
+  db.from("gift_catalog").select("slug,name,price,rarity,art_key").eq("active",true).eq("collectible",true).order("sort_order")
+ ]);
+ if(error)return toast(error.message);if(catalogError)return toast(catalogError.message);
  const gifts=(inventory||[]).filter(g=>g.gift_catalog?.collectible===true);
- if(!gifts.length){toast("Your collection has no collectible gifts to send yet.");return openTreasury()}
- modal('<small class="eyebrow">SEND A COLLECTIBLE</small><h2>Gift to '+esc(target.username)+'</h2><p class="muted">Choose one collectible from your collection. It will move to their profile.</p><div class="gift-send-picker">'+gifts.map(g=>'<button data-send-profile-gift="'+g.id+'">'+giftArt(g.gift_catalog.slug,g.model_name||g.gift_catalog.name)+'<span>'+esc(g.model_name||g.gift_catalog.name)+'</span><small>#'+(g.model_serial||"—")+'</small></button>').join("")+'</div>');
+ modal('<small class="eyebrow">SEND A COLLECTIBLE</small><h2>Gift to '+esc(target.username)+'</h2><p class="muted">Send one of your collectibles, or choose a gift from the Morrow collection.</p><div class="gift-picker-tabs"><button class="active" data-picker-tab="owned">My collection ('+gifts.length+')</button><button data-picker-tab="catalog">Gift shop</button></div><section id="picker-owned" class="gift-send-picker">'+(gifts.map(g=>'<button data-send-profile-gift="'+g.id+'">'+giftArt(g.gift_catalog.slug,g.model_name||g.gift_catalog.name)+'<span>'+esc(g.model_name||g.gift_catalog.name)+'</span><small>#'+(g.model_serial||"—")+'</small></button>').join("")||'<p class="treasury-empty">No collectibles in your collection.</p>')+'</section><section id="picker-catalog" class="gift-send-picker" hidden>'+((catalog||[]).map(g=>'<button data-buy-send-profile="'+esc(g.slug)+'">'+giftArt(g.slug,g.name)+'<span>'+esc(g.name)+'</span><small>✦ '+Number(g.price).toLocaleString()+'</small></button>').join("")||'<p class="treasury-empty">No collectible gifts available.</p>')+'</section>');
+ document.querySelectorAll("[data-picker-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll("[data-picker-tab]").forEach(x=>x.classList.toggle("active",x===b));$("#picker-owned").hidden=b.dataset.pickerTab!=="owned";$("#picker-catalog").hidden=b.dataset.pickerTab!=="catalog"});
  document.querySelectorAll("[data-send-profile-gift]").forEach(b=>b.onclick=async()=>{b.disabled=true;const {error}=await db.rpc("morrow_send_gift",{p_gift_id:b.dataset.sendProfileGift,p_target_user:target.id});if(error){toast(error.message);b.disabled=false}else{toast("Collectible sent to "+target.username+".");publicProfile(target.id)}});
+ document.querySelectorAll("[data-buy-send-profile]").forEach(b=>b.onclick=async()=>{b.disabled=true;const {error}=await db.rpc("morrow_send_catalog_gift",{p_slug:b.dataset.buySendProfile,p_target_user:target.id});if(error){toast(error.message);b.disabled=false}else{toast("New collectible sent to "+target.username+".");publicProfile(target.id)}});
 }
 
 async function publicProfile(userId){
