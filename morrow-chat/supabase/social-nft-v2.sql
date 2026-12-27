@@ -109,6 +109,34 @@ alter table public.user_gifts add column if not exists level integer not null de
 create unique index if not exists user_gifts_serial_unique on public.user_gifts(serial_number);
 update public.gift_catalog set art_key=slug,model_name=initcap(replace(slug,'-',' '));
 
+alter table public.gift_catalog add column if not exists minted_count bigint not null default 0;
+alter table public.user_gifts add column if not exists model_serial bigint;
+with numbered as (
+ select id,row_number() over(partition by catalog_id order by acquired_at,id) as n
+ from public.user_gifts
+)
+update public.user_gifts u set model_serial=n.n from numbered n where n.id=u.id and u.model_serial is null;
+update public.gift_catalog c set minted_count=coalesce((select max(model_serial) from public.user_gifts g where g.catalog_id=c.id),0);
+create unique index if not exists user_gifts_model_serial_unique on public.user_gifts(catalog_id,model_serial);
+create or replace function public.morrow_assign_gift_serial()
+returns trigger language plpgsql security definer set search_path=public as $
+begin
+ update public.gift_catalog set minted_count=minted_count+1 where id=new.catalog_id returning minted_count into new.model_serial;
+ return new;
+end; $;
+drop trigger if exists morrow_gift_serial_before_insert on public.user_gifts;
+create trigger morrow_gift_serial_before_insert before insert on public.user_gifts for each row execute function public.morrow_assign_gift_serial();
+
+insert into public.gift_catalog(slug,name,description,icon,rarity,price,sort_order,art_key,model_name) values
+('void-prism','Void Prism','A dark refractive prism from the edge of the Morrow universe.','◆','epic',340,7,'void-prism','Void Prism'),
+('solar-sigil','Solar Sigil','A forged emblem carrying a miniature sun.','✺','legendary',620,8,'solar-sigil','Solar Sigil'),
+('frost-warden','Frost Warden','A crystalline guardian sealed in winter glass.','❖','epic',390,9,'frost-warden','Frost Warden'),
+('nebula-orb','Nebula Orb','A rare orbiting relic surrounded by cosmic dust.','◉','rare',210,10,'nebula-orb','Nebula Orb'),
+('ember-phoenix','Ember Phoenix','A blazing insignia reborn from its own light.','✦','legendary',760,11,'ember-phoenix','Ember Phoenix'),
+('obsidian-mask','Obsidian Mask','A mysterious black-glass collector mask.','◈','legendary',880,12,'obsidian-mask','Obsidian Mask')
+on conflict(slug) do update set name=excluded.name,description=excluded.description,icon=excluded.icon,rarity=excluded.rarity,price=excluded.price,active=true,sort_order=excluded.sort_order,art_key=excluded.art_key,model_name=excluded.model_name;
+
+
 create or replace function public.morrow_admin_award_gift(p_target_user uuid,p_slug text,p_model text,p_background text,p_background_hex text,p_edition text default 'Owner Edition',p_level integer default 1)
 returns uuid language plpgsql security definer set search_path=public as $$
 declare g public.gift_catalog%rowtype; gid uuid;
