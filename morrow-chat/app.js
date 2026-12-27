@@ -86,7 +86,7 @@ async function openTreasury(){
     const el=entry.target;
     if(entry.isIntersecting){if(!el.dataset.mounted)el._horseCleanup=studio.mountHorse(el,el.dataset.horseCard)}
     else if(el.dataset.mounted){el._horseCleanup?.();el._horseCleanup=null;el.dataset.mounted="";el.replaceChildren()}
-   }),{root:$(".modal"),rootMargin:"80px"});
+   }),{root:null,rootMargin:"120px",threshold:0.01});
    window.__horseThumbObserver=observer;
    document.querySelectorAll("[data-horse-card]").forEach(el=>observer.observe(el));
   }).catch(e=>console.warn("Horse thumbnails unavailable",e));
@@ -184,12 +184,13 @@ async function adminModal(){
 }
 /* MORROW SOCIAL + COLLECTIBLE UI */
 let activeDm=null,activeDmPeer=null,activeGroup=null;
-function closeChatSidebar(){const panel=$(".channels");if(panel)panel.classList.remove("mobile-nav-open")}
+function closeChatSidebar(){const panel=$(".channels");if(panel){panel.classList.remove("mobile-nav-open");panel.setAttribute("aria-hidden","true")}}
+function openChatSidebar(){const panel=$(".channels");if(!panel||$("#modal .backdrop"))return;panel.classList.add("mobile-nav-open");panel.setAttribute("aria-hidden","false")}
 function shell(){
  baseShell();
  $("#mobile-chat-menu")?.remove();
  closeChatSidebar();
- $("#server-home")?.addEventListener("click",e=>{e.stopPropagation();$(".channels")?.classList.toggle("mobile-nav-open")});
+ $("#server-home")?.addEventListener("click",e=>{e.stopPropagation();if($("#modal .backdrop"))return;const panel=$(".channels");if(panel?.classList.contains("mobile-nav-open"))closeChatSidebar();else openChatSidebar()});
  $("#close-chat-sidebar")?.addEventListener("click",closeChatSidebar);
  document.querySelectorAll(".language-toggle").forEach(x=>x.remove());
  loadSocialNav();
