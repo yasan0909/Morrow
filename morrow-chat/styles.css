@@ -89,3 +89,11 @@ body.fa-mode .treasury-head,body.fa-mode .treasury-panel{text-align:right}body.f
 .nft-upgrade{width:100%;margin-top:9px;padding:7px;border:1px solid #a78bfa55;border-radius:7px;background:#8b7cff20;color:#ddd5ff;font-size:8px;font-weight:800}
 #award-nft-form label{display:block;margin:11px 0;color:#aeb5c5;font-size:10px}
 #award-nft-form input,#award-nft-form select{display:block;width:100%;margin-top:6px;padding:11px;border:1px solid #ffffff18;border-radius:8px;background:#11141b;color:#f0f1f5;font-size:11px}
+
+.nft-void-prism{background:radial-gradient(circle,#a78bfa88,transparent 34%),linear-gradient(135deg,#251b48,#090b13)}
+.nft-solar-sigil{background:radial-gradient(circle,#fde68a99,transparent 32%),linear-gradient(135deg,#614414,#16100b)}
+.nft-frost-warden{background:radial-gradient(circle,#bae6fd88,transparent 30%),linear-gradient(135deg,#164e63,#0b1524)}
+.nft-nebula-orb{background:radial-gradient(circle,#c4b5fd88,transparent 30%),linear-gradient(135deg,#312e81,#0c1022)}
+.nft-ember-phoenix{background:radial-gradient(circle,#fb923c99,transparent 28%),linear-gradient(135deg,#7c2d12,#160d0a)}
+.nft-obsidian-mask{background:radial-gradient(circle,#94a3b866,transparent 30%),linear-gradient(135deg,#30343b,#050608)}
+.gift-card .nft-art{height:92px;margin:-13px -13px 10px}.gift-card .nft-art>b{font-size:30px}
