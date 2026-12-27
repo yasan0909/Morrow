@@ -238,7 +238,7 @@ async function openGeneral(){
  showChatBody("Message #general…");$("#composer").onsubmit=send;clearReply();await loadMessages();
 }
 function showChatHeader(title,sub,kind){
- document.body.classList.toggle("morrow-chat-subpage",kind!=="general");
+ document.body.classList.toggle("morrow-chat-subpage",kind!=="community");
  const h=$(".main header");if(!h)return;
  h.innerHTML='<div class="current-chat-title"><b><span>'+(kind==="dm"?"↗":"#")+'</span> '+esc(title)+'</b><small>'+esc(sub)+'</small></div><div class="head-actions"><button id="stars-open" class="treasury-open" type="button">✦ Stars & Gifts</button><button id="profile-head" class="profile-head" type="button">My profile</button><button id="back-community" class="profile-head">Community</button>'+(S.me?.role==="admin"?'<button id="admin">⚡ Manage</button>':'')+'</div>';
  $("#profile-head").onclick=profileModal;$("#stars-open").onclick=openTreasury;$("#admin")?.addEventListener("click",adminModal);
