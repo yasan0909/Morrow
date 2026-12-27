@@ -1,6 +1,7 @@
 -- MORROW HORSE COLLECTIBLES V1
 -- Run once in Supabase SQL Editor after collectibles-v3.sql.
 -- Exact horse model is selected by the member. Only the decorative background is randomized.
+update public.gift_catalog set active=false where collectible=true and slug not like 'horse-%';
 
 alter table public.gift_catalog
  add column if not exists model_name text,
