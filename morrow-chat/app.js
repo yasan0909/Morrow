@@ -194,14 +194,6 @@ async function giftDetailModal(g,p,senderMap={}){
  const art=giftArt(slug,g.model_name||g.gift_catalog?.name);
  modal('<div class="gift-detail-hero gift-bg-'+esc(slug)+'">'+art+'<div class="gift-detail-title"><h2>'+esc(g.model_name||g.gift_catalog?.name||"Collectible")+' <small>#'+(g.model_serial||g.serial_number||"—")+'</small></h2><span>'+esc(g.edition||"Morrow Collectible")+'</span></div></div><div class="gift-detail-table"><div><small>Owner</small><b>'+esc(p.username)+'</b></div><div><small>Model</small><b>'+esc(g.model_name||g.gift_catalog?.name||"—")+'</b></div><div><small>Symbol</small><b>'+esc(g.gift_catalog?.art_key||slug)+'</b></div><div><small>Background</small><b>'+esc(g.background_name||"Midnight")+'</b></div><div><small>Quantity</small><b>#'+(g.model_serial||g.serial_number||"—")+'</b></div><div><small>Rarity</small><b>'+esc(g.gift_catalog?.rarity||"Collectible")+'</b></div><div><small>Value</small><b>✦ '+Number(g.gift_catalog?.price||0).toLocaleString()+'</b></div><div><small>Gifted by</small><b>'+esc(sender)+'</b></div></div><button id="detail-send-gift" class="primary">Send a Gift</button>');
  $("#detail-send-gift").onclick=()=>profileGiftPicker(p,[]);
-}){
- if(!g)return;
- const slug=g.gift_catalog?.slug||"figure",sender=senderMap[g.sender_id]||"Morrow Treasury";
- const art=giftArt(slug,g.model_name||g.gift_catalog?.name);
- const detail=()=>modal('<div class="gift-detail-hero gift-bg-'+esc(slug)+'">'+art+'<div class="gift-detail-title"><h2>'+esc(g.model_name||g.gift_catalog?.name||"Collectible")+' <small>#'+(g.model_serial||g.serial_number||"—")+'</small></h2><span>'+esc(g.edition||"Morrow Collectible")+'</span></div></div><div class="gift-detail-table"><div><small>Owner</small><b>'+esc(p.username)+'</b></div><div><small>Model</small><b>'+esc(g.model_name||g.gift_catalog?.name||"—")+'</b></div><div><small>Symbol</small><b>'+esc(g.gift_catalog?.art_key||slug)+'</b></div><div><small>Background</small><b>'+esc(g.background_name||"Midnight")+'</b></div><div><small>Quantity</small><b>#'+(g.model_serial||g.serial_number||"—")+'</b></div><div><small>Rarity</small><b>'+esc(g.gift_catalog?.rarity||"Collectible")+'</b></div><div><small>Value</small><b>✦ '+Number(g.gift_catalog?.price||0).toLocaleString()+'</b></div><div><small>Gifted by</small><b>'+esc(sender)+'</b></div></div><button id="detail-send-gift" class="primary">Send a Gift</button>');
- $("#detail-send-gift").onclick=()=>profileGiftPicker(p,[]);
- };
- detail();
 }
 async function profileGiftPicker(target,owned=[]){
  const [{data:inventory,error},{data:catalog, error:catalogError}]=await Promise.all([
