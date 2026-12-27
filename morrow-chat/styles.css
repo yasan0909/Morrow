@@ -97,3 +97,7 @@ body.fa-mode .treasury-head,body.fa-mode .treasury-panel{text-align:right}body.f
 .nft-ember-phoenix{background:radial-gradient(circle,#fb923c99,transparent 28%),linear-gradient(135deg,#7c2d12,#160d0a)}
 .nft-obsidian-mask{background:radial-gradient(circle,#94a3b866,transparent 30%),linear-gradient(135deg,#30343b,#050608)}
 .gift-card .nft-art{height:92px;margin:-13px -13px 10px}.gift-card .nft-art>b{font-size:30px}
+
+.owned-gift .nft-art{width:58px;height:58px;flex:0 0 58px;border-radius:10px}
+.owned-gift .nft-art:before{width:31px;height:31px}.owned-gift .nft-art:after{width:20px;height:20px}.owned-gift .nft-art>b{font-size:20px}
+#view-my-collection{width:100%;margin:0 0 14px;padding:10px;border:1px solid #ffffff18;border-radius:8px;background:#ffffff08;color:#c9c4ff;font-size:10px}
