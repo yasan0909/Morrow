@@ -174,14 +174,23 @@ async function adminModal(){
 }
 /* MORROW SOCIAL + COLLECTIBLE UI */
 let activeDm=null,activeDmPeer=null,activeGroup=null;
+function closeChatSidebar(){const panel=$(".channels");if(panel)panel.classList.remove("mobile-nav-open")}
 function shell(){
  baseShell();
  $("#mobile-chat-menu")?.remove();
- $("#server-home")?.addEventListener("click",()=>$(".channels")?.classList.toggle("mobile-nav-open"));
- $("#close-chat-sidebar")?.addEventListener("click",()=>$(".channels")?.classList.remove("mobile-nav-open"));
+ closeChatSidebar();
+ $("#server-home")?.addEventListener("click",e=>{e.stopPropagation();$(".channels")?.classList.toggle("mobile-nav-open")});
+ $("#close-chat-sidebar")?.addEventListener("click",closeChatSidebar);
  document.querySelectorAll(".language-toggle").forEach(x=>x.remove());
  loadSocialNav();
 }
+document.addEventListener("click",e=>{
+ if(!window.matchMedia("(max-width:650px)").matches)return;
+ const panel=$(".channels");if(!panel?.classList.contains("mobile-nav-open"))return;
+ if(e.target.closest(".channels")||e.target.closest("#server-home"))return;
+ closeChatSidebar();
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeChatSidebar()});
 
 async function loadPeople(){
  await baseLoadPeople();
@@ -207,6 +216,7 @@ async function loadSocialNav(){
  $("#dm-nav-list").querySelectorAll("[data-dm]").forEach(b=>b.onclick=()=>openDm(peerMap[b.dataset.peer],b.dataset.dm));
 }
 async function openGeneral(){
+ closeChatSidebar();
  $(".channels")?.classList.remove("mobile-nav-open");
  $("#general-nav")?.classList.add("active");
  activeDm=null;activeDmPeer=null;activeGroup=null;S.room=window.__morrowGeneralRoom;
@@ -216,7 +226,12 @@ async function openGeneral(){
  showChatHeader("General","Where the community comes together","community");
  showChatBody("Message #general…");$("#composer").onsubmit=send;clearReply();await loadMessages();
 }
-function showChatHeader(title,sub,kind){const h=$(".main header");if(h)h.innerHTML='<div><b><span>'+ (kind==="dm"?"↗":"#")+'</span> '+esc(title)+'</b><small>'+esc(sub)+'</small></div><div class="head-actions"><button id="back-community" class="profile-head">Community</button></div>';$("#back-community").onclick=()=>{activeDm=null;activeDmPeer=null;activeGroup=null;S.room=window.__morrowGeneralRoom||S.room;shell();loadMessages();loadSocialNav()}}
+function showChatHeader(title,sub,kind){
+ const h=$(".main header");if(!h)return;
+ h.innerHTML='<div class="current-chat-title"><b><span>'+(kind==="dm"?"↗":"#")+'</span> '+esc(title)+'</b><small>'+esc(sub)+'</small></div><div class="head-actions"><button id="stars-open" class="treasury-open" type="button">✦ Stars & Gifts</button><button id="profile-head" class="profile-head" type="button">My profile</button><button id="back-community" class="profile-head">Community</button>'+(S.me?.role==="admin"?'<button id="admin">⚡ Manage</button>':'')+'</div>';
+ $("#profile-head").onclick=profileModal;$("#stars-open").onclick=openTreasury;$("#admin")?.addEventListener("click",adminModal);
+ $("#back-community").onclick=()=>{activeDm=null;activeDmPeer=null;activeGroup=null;S.room=window.__morrowGeneralRoom||S.room;shell();loadMessages();loadSocialNav()};
+}
 function showChatBody(placeholder){const feed=$("#feed");if(feed)feed.innerHTML='<div id="messages"></div>';const form=$("#composer");if(form){const input=$("#body");input.placeholder=placeholder;}}
 function giftArt(slug,label=""){
  const art={
@@ -278,7 +293,7 @@ async function openDm(peer,knownId=null){
  const a=[S.session.user.id,peer.id].sort();let conv;
  if(knownId){const q=await db.from("dm_conversations").select("*").eq("id",knownId).single();if(q.error)return toast(q.error.message);conv=q.data}
  else{let q=await db.from("dm_conversations").select("*").eq("user_a",a[0]).eq("user_b",a[1]).maybeSingle();if(q.error)return toast(q.error.message);if(!q.data)q=await db.from("dm_conversations").insert({user_a:a[0],user_b:a[1]}).select().single();if(q.error)return toast(q.error.message);conv=q.data}
- activeDm=conv.id;activeDmPeer=peer;activeGroup=null;S.room=null;$(".channels")?.classList.remove("mobile-nav-open");$("#general-nav")?.classList.remove("active");
+ activeDm=conv.id;activeDmPeer=peer;activeGroup=null;S.room=null;closeChatSidebar();$(".channels")?.classList.remove("mobile-nav-open");$("#general-nav")?.classList.remove("active");
  showChatHeader(peer.username,"Private conversation · only you and "+peer.username,"dm");showChatBody("Message "+peer.username+"…");clearReply();
  await loadDmMessages();$("#composer").onsubmit=sendDm;
  $("#dm-nav-list")?.querySelectorAll("[data-dm]").forEach(x=>x.classList.toggle("selected",x.dataset.dm===conv.id));
@@ -303,7 +318,7 @@ function createGroupModal(){
  $("#create-group-form").onsubmit=async e=>{e.preventDefault();const {data,error}=await db.rpc("morrow_create_private_group",{p_name:$("#private-group-name").value.trim(),p_description:$("#private-group-description").value.trim()});if(error)return toast(error.message);$("#modal").innerHTML="";await loadSocialNav();const {data:room}=await db.from("chat_rooms").select("*").eq("id",data[0].room_id).single();if(room){modal('<small class="eyebrow">GROUP CREATED</small><h2>'+esc(room.name)+'</h2><p class="muted">Share this private invite code with people you want to add.</p><div class="group-invite-code">'+esc(data[0].invite_code)+'</div><button id="copy-group-code" class="primary">Copy invite code</button><button id="open-new-group" class="plain">Open group</button>');$("#copy-group-code").onclick=()=>navigator.clipboard.writeText(data[0].invite_code).then(()=>toast("Invite code copied."));$("#open-new-group").onclick=()=>{ $("#modal").innerHTML="";openGroup(room)}}}
 }
 function openGroup(room){
- activeGroup=room.id;activeDm=null;activeDmPeer=null;S.room=room;$("#general-nav")?.classList.remove("active");clearReply();
+ activeGroup=room.id;activeDm=null;activeDmPeer=null;S.room=room;closeChatSidebar();$("#general-nav")?.classList.remove("active");clearReply();
  if(window.__morrowGroupChannel)db.removeChannel(window.__morrowGroupChannel);
  window.__morrowGroupChannel=db.channel("group-"+room.id).on("postgres_changes",{event:"*",schema:"public",table:"messages",filter:"room_id=eq."+room.id},loadMessages).subscribe();
  showChatHeader(room.name,"Private group · invite-only","group");showChatBody("Message "+room.name+"…");$("#composer").onsubmit=send;loadMessages();
