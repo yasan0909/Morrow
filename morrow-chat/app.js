@@ -62,8 +62,7 @@ function authView(){ $("#app").innerHTML='<main class="auth"><div class="auth-ca
   }
  };
 }
-function baseShell(){const p=S.me;$("#app").innerHTML='<div class="layout"><aside class="rail"><div class="mark">M</div><i></i><div class="server">MC</div><button class="plus" id="invite" type="button" aria-label="Invite people">＋</button></aside><aside class="channels"><div class="workspace"><b>Morrow</b><small>COMMUNITY SPACE</small></div><p class="section">YOUR CHANNELS</p><div class="channel active"># &nbsp; general <i></i></div><p class="section online-title">ONLINE NOW <span id="online-count">0</span></p><div id="online-list"></div><div class="dock">'+avatar(p)+'<div><b>'+esc(p.username)+'</b><small>'+(p.role==="admin"?"Community owner":"Online")+'</small></div>'+badges(p)+'<button id="profile">⚙</button></div></aside><main class="main"><header><div><b><span>#</span> general</b><small>Where the community comes together</small></div><div class="head-actions"><button id="stars-open" class="treasury-open" type="button">✦ Stars & Gifts</button><span id="online-head">0 online</span><button id="profile-head" class="profile-head" type="button">My profile</button>'+(p.role==="admin"?'<button id="admin">⚡ Manage</button>':"")+'</div></header><section class="feed" id="feed"><div class="welcome"><div>✦</div><section><small>THE BEGINNING OF SOMETHING GOOD</small><h2>Welcome to Morrow.</h2><p>This is the start of <b>#general</b>. Say hello and make yourself at home.</p></section></div><div id="messages"></div></section><footer><form id="composer"><button type="button" class="add" id="add-menu" aria-label="More message options">＋</button><input id="body" maxlength="2000" placeholder="Message #general" autocomplete="off"><button class="send">➤</button></form><small>Be kind. Keep it Morrow.</small></footer></main><aside class="members" id="members"><b>MEMBERS <span id="member-count">0</span></b><div id="member-list"></div></aside><div id="modal"></div></div>';
- $("#composer").onsubmit=send;$("#stars-open").onclick=openTreasury;$("#profile").onclick=profileModal;$("#profile-head").onclick=profileModal;$("#invite").onclick=inviteModal;$("#add-menu").onclick=attachmentMenu;$("#admin")?.addEventListener("click",adminModal);}
+function baseShell(){const p=S.me;$("#app").innerHTML='<div class="layout"><aside class="rail"><div class="mark">M</div><i></i><div class="server">MC</div></aside><aside class="channels"><div class="workspace"><b>Morrow</b><small>COMMUNITY SPACE</small></div><p class="section">CHATS</p><button class="channel active" id="general-nav"># &nbsp; General</button><div id="social-nav"></div><p class="section online-title">ONLINE NOW <span id="online-count">0</span></p><div id="online-list"></div><div class="dock">'+avatar(p)+'<div><b>'+esc(p.username)+'</b><small>'+(p.role==="admin"?"Community owner":"Online")+'</small></div>'+badges(p)+'<button id="profile">⚙</button></div></aside><main class="main"><header><div><b><span>#</span> general</b><small>Where the community comes together</small></div><div class="head-actions"><button id="stars-open" class="treasury-open" type="button">✦ Stars & Gifts</button><span id="online-head">0 online</span><button id="profile-head" class="profile-head" type="button">My profile</button>'+(p.role==="admin"?'<button id="admin">⚡ Manage</button>':"")+'</div></header><section class="feed" id="feed"><div class="welcome"><div>✦</div><section><small>THE BEGINNING OF SOMETHING GOOD</small><h2>Welcome to Morrow.</h2><p>This is the start of <b>#general</b>. Say hello and make yourself at home.</p></section></div><div id="messages"></div></section><footer><div id="reply-preview" hidden></div><form id="composer"><button type="button" class="add" id="add-menu" aria-label="More message options">＋</button><input id="body" maxlength="2000" placeholder="Message #general" autocomplete="off"><button class="send">➤</button></form><small>Be kind. Keep it Morrow.</small></footer></main><aside class="members" id="members"><b>MEMBERS <span id="member-count">0</span></b><div id="member-list"></div></aside><div id="modal"></div></div>';$("#composer").onsubmit=send;$("#stars-open").onclick=openTreasury;$("#profile").onclick=profileModal;$("#profile-head").onclick=profileModal;$("#add-menu").onclick=attachmentMenu;$("#admin")?.addEventListener("click",adminModal);$("#general-nav").onclick=openGeneral;}
 async function openTreasury(){
  try{
   const [bal,cat,owned,users]=await Promise.all([
@@ -117,15 +116,34 @@ async function boot(sessionOverride=null){
  db.channel("morrow-presence").on("postgres_changes",{event:"*",schema:"public",table:"online_presence"},loadPeople).subscribe();
  if(!window.__morrowHeartbeat){window.__morrowHeartbeat=setInterval(()=>heartbeat().catch(e=>console.warn(e)),30000);}
 }
+let replyTarget=null;
+function clearReply(){replyTarget=null;const box=$("#reply-preview");if(box){box.hidden=true;box.innerHTML=""}}
+function setReplyTarget(message,isDm){
+ replyTarget={id:message.id,isDm,username:message.profile?.username||"Member",body:message.body};
+ const box=$("#reply-preview");if(!box)return;
+ box.hidden=false;box.innerHTML='<div class="reply-preview-copy"><b>Replying to '+esc(replyTarget.username)+'</b><span>'+esc(replyTarget.body.slice(0,140))+'</span></div><button type="button" aria-label="Cancel reply" id="cancel-reply">×</button>';
+ $("#cancel-reply").onclick=clearReply;$("#body").focus();
+}
+function bindMessageActions(box,messages,isDm){
+ box.querySelectorAll("[data-reply]").forEach(b=>b.onclick=()=>{const m=messages.find(x=>x.id===b.dataset.reply);if(m)setReplyTarget(m,isDm)});
+ box.querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>{const target=box.querySelector('[data-message-id="'+b.dataset.jump+'"]');if(target){target.scrollIntoView({behavior:"smooth",block:"center"});target.classList.add("reply-highlight");setTimeout(()=>target.classList.remove("reply-highlight"),1400)}});
+ box.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editMessage(b.dataset.edit));box.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>deleteMessage(b.dataset.delete));
+}
 async function loadMessages(){
- const {data,error}=await db.from("messages").select("id,user_id,body,created_at,edited_at,deleted_at").eq("room_id",S.room.id).is("deleted_at",null).order("created_at").limit(200);
+ const {data,error}=await db.from("messages").select("id,user_id,body,created_at,edited_at,deleted_at,reply_to").eq("room_id",S.room.id).is("deleted_at",null).order("created_at").limit(200);
  if(error)return toast(error.message);
  const ids=[...new Set((data||[]).map(m=>m.user_id))],people=ids.length?await db.from("profiles").select("id,username,role,is_verified,vip_until,avatar_url").in("id",ids):{data:[]},map=Object.fromEntries((people.data||[]).map(p=>[p.id,p]));
- S.messages=(data||[]).map(m=>({...m,profile:map[m.user_id]}));const box=$("#messages");if(!box)return;
- box.innerHTML=S.messages.length?S.messages.map(m=>{const p=m.profile||{},owner=p.role==="admin",vip=p.vip_until&&new Date(p.vip_until)>new Date();return '<article class="message '+(owner?"owner-message":vip?"vip-message":"")+'">'+avatar(p).replace('class="avatar"','class="avatar" data-profile-id="'+m.user_id+'"')+'<div><div class="meta"><b data-profile-id="'+m.user_id+'" class="message-author">'+esc(p.username||"Member")+'</b>'+badges(p)+'<time>'+new Date(m.created_at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})+'</time>'+(m.edited_at?'<time>edited</time>':"")+'</div><p>'+esc(m.body)+'</p><div class="actions">'+(m.user_id===S.session.user.id?'<button data-edit="'+m.id+'">Edit</button>':"")+(S.me.role==="admin"?'<button data-delete="'+m.id+'">Delete</button>':"")+'</div></div></article>'}).join(""):'<p class="empty">No messages yet. Start the conversation.</p>';
- box.querySelectorAll("[data-edit]").forEach(b=>b.onclick=()=>editMessage(b.dataset.edit));box.querySelectorAll("[data-delete]").forEach(b=>b.onclick=()=>deleteMessage(b.dataset.delete));$("#feed").scrollTop=$("#feed").scrollHeight;
+ const replyIds=[...new Set((data||[]).map(m=>m.reply_to).filter(Boolean))];
+ const replies=replyIds.length?await db.from("messages").select("id,body,user_id").in("id",replyIds):{data:[]};
+ const replyUserIds=[...new Set((replies.data||[]).map(x=>x.user_id).filter(id=>!map[id]))];
+ const replyPeople=replyUserIds.length?await db.from("profiles").select("id,username").in("id",replyUserIds):{data:[]};(replyPeople.data||[]).forEach(p=>map[p.id]=p);
+ const replyMap=Object.fromEntries((replies.data||[]).map(x=>[x.id,{...x,username:map[x.user_id]?.username||"Member"}]));
+ S.messages=(data||[]).map(m=>({...m,profile:map[m.user_id],reply:replyMap[m.reply_to]}));
+ const box=$("#messages");if(!box)return;
+ box.innerHTML=S.messages.length?S.messages.map(m=>{const p=m.profile||{},owner=p.role==="admin",vip=p.vip_until&&new Date(p.vip_until)>new Date();return '<article class="message '+(owner?"owner-message":vip?"vip-message":"")+'" data-message-id="'+m.id+'">'+avatar(p).replace('class="avatar"','class="avatar" data-profile-id="'+m.user_id+'"')+'<div><div class="meta"><b data-profile-id="'+m.user_id+'" class="message-author">'+esc(p.username||"Member")+'</b>'+badges(p)+'<time>'+new Date(m.created_at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})+'</time>'+(m.edited_at?'<time>edited</time>':"")+'</div>'+(m.reply?'<button class="message-reply-context" data-jump="'+m.reply_to+'"><b>↪ '+esc(m.reply.username)+'</b><span>'+esc(m.reply.body.slice(0,120))+'</span></button>':"")+'<p>'+esc(m.body)+'</p><div class="actions"><button data-reply="'+m.id+'">Reply</button>'+(m.user_id===S.session.user.id?'<button data-edit="'+m.id+'">Edit</button>':"")+(S.me.role==="admin"?'<button data-delete="'+m.id+'">Delete</button>':"")+'</div></div></article>'}).join(""):'<p class="empty">No messages yet. Start the conversation.</p>';
+ bindMessageActions(box,S.messages,false);$("#feed").scrollTop=$("#feed").scrollHeight;
 }
-async function send(e){e.preventDefault();const input=$("#body"),body=input.value.trim();if(!body)return;const {error}=await db.from("messages").insert({room_id:S.room.id,user_id:S.session.user.id,body});if(error)toast(error.message);else input.value=""}
+async function send(e){e.preventDefault();const input=$("#body"),body=input.value.trim();if(!body||!S.room)return;const row={room_id:S.room.id,user_id:S.session.user.id,body};if(replyTarget?.id)row.reply_to=replyTarget.id;const {error}=await db.from("messages").insert(row);if(error)toast(error.message);else{input.value="";clearReply()}}
 async function editMessage(id){const m=S.messages.find(x=>x.id===id),body=prompt("Edit message",m.body);if(body===null||!body.trim())return;const {error}=await db.from("messages").update({body:body.trim(),edited_at:new Date().toISOString()}).eq("id",id);if(error)toast(error.message);else loadMessages()}
 async function deleteMessage(id){if(!confirm("Delete this message?"))return;const {error}=await db.rpc("admin_delete_message",{target_message:id});if(error)toast(error.message);else loadMessages()}
 async function baseLoadPeople(){const [{data:p},{data:o}]=await Promise.all([db.from("profiles").select("id,username,role,is_verified,vip_until,avatar_url").order("username").limit(300),db.from("online_presence").select("user_id").gte("last_seen",new Date(Date.now()-90000).toISOString())]);S.people=p||[];const ids=new Set((o||[]).map(x=>x.user_id));const count=ids.size;if($("#online-count"))$("#online-count").textContent=count;if($("#online-head"))$("#online-head").textContent=count+" online";if($("#member-count"))$("#member-count").textContent=S.people.length;if($("#online-list"))$("#online-list").innerHTML=S.people.filter(x=>ids.has(x.id)).map(x=>'<div class="person">'+avatar(x)+'<span>'+esc(x.username)+'</span>'+badges(x)+'</div>').join("");if($("#member-list"))$("#member-list").innerHTML=S.people.map(x=>'<div class="person">'+avatar(x)+'<span>'+esc(x.username)+'</span>'+badges(x)+'</div>').join("")}
@@ -151,15 +169,13 @@ function shell(){
  baseShell();
  const ch=document.querySelector(".channels"),dock=document.querySelector(".dock");
  if(ch&&dock&&!document.querySelector("#social-nav")){
-  const nav=document.createElement("section");nav.id="social-nav";nav.innerHTML='<div class="social-nav-head"><span>DIRECT MESSAGES</span><button id="new-dm" title="New message">＋</button></div><div id="dm-nav-list"></div><div class="social-nav-head group-nav-head"><span>PRIVATE GROUPS</span><button id="new-group" title="Create group">＋</button></div><div id="group-nav-list"></div><button id="join-group" class="join-group">＋ Join with invite code</button>';
+  const nav=document.createElement("section");nav.id="social-nav";nav.innerHTML='<div class="social-nav-head"><span>PRIVATE CHATS</span></div><div id="dm-nav-list"></div>';
   ch.insertBefore(nav,dock);
-  $("#new-dm").onclick=()=>{modal('<small class="eyebrow">NEW CONVERSATION</small><h2>Start a message</h2><label>Find a member<input id="dm-search" placeholder="Search username"></label><div id="dm-search-results" class="member-search-results"></div>');$("#dm-search").oninput=()=>{const q=$("#dm-search").value.toLowerCase();$("#dm-search-results").innerHTML=S.people.filter(p=>p.id!==S.me.id&&p.username.toLowerCase().includes(q)).slice(0,20).map(p=>'<button data-start-dm="'+p.id+'">'+avatar(p)+'<span>'+esc(p.username)+'</span></button>').join("");$("#dm-search-results").querySelectorAll("[data-start-dm]").forEach(b=>b.onclick=()=>{const p=S.people.find(x=>x.id===b.dataset.startDm);$("#modal").innerHTML="";openDm(p)})}};
-  $("#new-group").onclick=createGroupModal;
-  $("#join-group").onclick=()=>{modal('<small class="eyebrow">PRIVATE SPACE</small><h2>Join a group</h2><p class="muted">Enter the invite code shared by a group member.</p><form id="join-group-form"><label>Invite code<input id="group-code" maxlength="16" required placeholder="e.g. 8A2F91BC"></label><button class="primary">Join group</button></form>');$("#join-group-form").onsubmit=async e=>{e.preventDefault();const {data,error}=await db.rpc("morrow_join_private_group",{p_code:$("#group-code").value.trim()});if(error)return toast(error.message);$("#modal").innerHTML="";await loadSocialNav();const {data:room}=await db.from("chat_rooms").select("*").eq("id",data).single();if(room)openGroup(room)}};
  }
  document.querySelectorAll(".language-toggle").forEach(x=>x.remove());
  loadSocialNav();
 }
+
 async function loadPeople(){
  await baseLoadPeople();
  for(const container of [$("#member-list"),$("#online-list")]){
@@ -174,19 +190,21 @@ async function loadPeople(){
 document.addEventListener("click",e=>{const p=e.target.closest("[data-profile-id]");if(p){const person=S.people.find(x=>x.id===p.dataset.profileId);if(person)publicProfile(person.id)}});
 async function loadSocialNav(){
  if(!db||!S.session||!$("#social-nav"))return;
- const [dms,groups]=await Promise.all([
-  db.from("dm_conversations").select("id,user_a,user_b").or("user_a.eq."+S.session.user.id+",user_b.eq."+S.session.user.id).order("created_at",{ascending:false}).limit(40),
-  db.from("group_members").select("room_id,chat_rooms(id,name,invite_code,description)").eq("user_id",S.session.user.id)
- ]);
- if(dms.error)console.warn("DM list:",dms.error.message);
- const peerIds=(dms.data||[]).map(x=>x.user_a===S.session.user.id?x.user_b:x.user_a);
+ const {data:dms,error}=await db.from("dm_conversations").select("id,user_a,user_b,created_at").or("user_a.eq."+S.session.user.id+",user_b.eq."+S.session.user.id).order("created_at",{ascending:false}).limit(60);
+ if(error){console.warn("DM list:",error.message);return}
+ const peerIds=[...new Set((dms||[]).map(x=>x.user_a===S.session.user.id?x.user_b:x.user_a))];
  const peers=peerIds.length?await db.from("profiles").select("id,username,avatar_url").in("id",peerIds):{data:[]};
  const peerMap=Object.fromEntries((peers.data||[]).map(x=>[x.id,x]));
- $("#dm-nav-list").innerHTML=(dms.data||[]).map(x=>{const id=x.user_a===S.session.user.id?x.user_b:x.user_a,p=peerMap[id];return p?'<button class="social-nav-item '+(activeDm===x.id?'selected':'')+'" data-dm="'+x.id+'" data-peer="'+id+'">'+avatar(p)+'<span>'+esc(p.username)+'</span></button>':""}).join("")||'<p class="nav-empty">No conversations yet</p>';
+ $("#dm-nav-list").innerHTML=(dms||[]).map(x=>{const id=x.user_a===S.session.user.id?x.user_b:x.user_a,p=peerMap[id];return p?'<button class="social-nav-item '+(activeDm===x.id?'selected':'')+'" data-dm="'+x.id+'" data-peer="'+id+'">'+avatar(p)+'<span>'+esc(p.username)+'</span></button>':""}).join("")||'<p class="nav-empty">No private chats yet</p>';
  $("#dm-nav-list").querySelectorAll("[data-dm]").forEach(b=>b.onclick=()=>openDm(peerMap[b.dataset.peer],b.dataset.dm));
- const gs=(groups.data||[]).map(x=>x.chat_rooms).filter(Boolean);
- $("#group-nav-list").innerHTML=gs.map(g=>'<button class="social-nav-item '+(activeGroup===g.id?'selected':'')+'" data-group="'+g.id+'"><span class="group-symbol">#</span><span>'+esc(g.name)+'</span></button>').join("")||'<p class="nav-empty">No private groups yet</p>';
- $("#group-nav-list").querySelectorAll("[data-group]").forEach(b=>b.onclick=async()=>{const {data}=await db.from("chat_rooms").select("*").eq("id",b.dataset.group).single();if(data)openGroup(data)});
+}
+async function openGeneral(){
+ activeDm=null;activeDmPeer=null;activeGroup=null;S.room=window.__morrowGeneralRoom;
+ if(window.__morrowDmChannel){db.removeChannel(window.__morrowDmChannel);window.__morrowDmChannel=null}
+ if(window.__morrowGroupChannel){db.removeChannel(window.__morrowGroupChannel);window.__morrowGroupChannel=null}
+ document.querySelectorAll("#dm-nav-list .social-nav-item").forEach(x=>x.classList.remove("selected"));
+ showChatHeader("General","Where the community comes together","community");
+ showChatBody("Message #general…");$("#composer").onsubmit=send;clearReply();await loadMessages();
 }
 function showChatHeader(title,sub,kind){const h=$(".main header");if(h)h.innerHTML='<div><b><span>'+ (kind==="dm"?"↗":"#")+'</span> '+esc(title)+'</b><small>'+esc(sub)+'</small></div><div class="head-actions"><button id="back-community" class="profile-head">Community</button></div>';$("#back-community").onclick=()=>{activeDm=null;activeDmPeer=null;activeGroup=null;S.room=window.__morrowGeneralRoom||S.room;shell();loadMessages();loadSocialNav()}}
 function showChatBody(placeholder){const feed=$("#feed");if(feed)feed.innerHTML='<div id="messages"></div>';const form=$("#composer");if(form){const input=$("#body");input.placeholder=placeholder;}}
@@ -247,42 +265,40 @@ async function publicProfile(userId){
 }
 async function openDm(peer,knownId=null){
  if(!peer||peer.id===S.me.id)return;
- const a=[S.session.user.id,peer.id].sort();
- let conv;
+ const a=[S.session.user.id,peer.id].sort();let conv;
  if(knownId){const q=await db.from("dm_conversations").select("*").eq("id",knownId).single();if(q.error)return toast(q.error.message);conv=q.data}
- else{
-  let q=await db.from("dm_conversations").select("*").eq("user_a",a[0]).eq("user_b",a[1]).maybeSingle();
-  if(q.error)return toast(q.error.message);
-  if(!q.data)q=await db.from("dm_conversations").insert({user_a:a[0],user_b:a[1]}).select().single();
-  if(q.error)return toast(q.error.message);conv=q.data;
- }
+ else{let q=await db.from("dm_conversations").select("*").eq("user_a",a[0]).eq("user_b",a[1]).maybeSingle();if(q.error)return toast(q.error.message);if(!q.data)q=await db.from("dm_conversations").insert({user_a:a[0],user_b:a[1]}).select().single();if(q.error)return toast(q.error.message);conv=q.data}
  activeDm=conv.id;activeDmPeer=peer;activeGroup=null;S.room=null;
- showChatHeader(peer.username,"Private conversation · only you and "+peer.username,"dm");showChatBody("Message "+peer.username+"…");
- await loadDmMessages();
- $("#composer").onsubmit=sendDm;
- const nav=$("#dm-nav-list");if(nav&&!nav.querySelector('[data-dm="'+conv.id+'"]'))loadSocialNav();
+ showChatHeader(peer.username,"Private conversation · only you and "+peer.username,"dm");showChatBody("Message "+peer.username+"…");clearReply();
+ await loadDmMessages();$("#composer").onsubmit=sendDm;
+ $("#dm-nav-list")?.querySelectorAll("[data-dm]").forEach(x=>x.classList.toggle("selected",x.dataset.dm===conv.id));
  if(window.__morrowDmChannel)db.removeChannel(window.__morrowDmChannel);
  window.__morrowDmChannel=db.channel("dm-"+conv.id).on("postgres_changes",{event:"*",schema:"public",table:"dm_messages",filter:"conversation_id=eq."+conv.id},loadDmMessages).subscribe();
 }
 async function loadDmMessages(){
  if(!activeDm)return;
- const {data,error}=await db.from("dm_messages").select("id,sender_id,body,created_at,edited_at").eq("conversation_id",activeDm).order("created_at").limit(250);if(error)return toast(error.message);
+ const {data,error}=await db.from("dm_messages").select("id,sender_id,body,created_at,edited_at,reply_to").eq("conversation_id",activeDm).order("created_at").limit(250);if(error)return toast(error.message);
  const ids=[...new Set((data||[]).map(x=>x.sender_id))],people=ids.length?await db.from("profiles").select("id,username,avatar_url,role,is_verified,vip_until").in("id",ids):{data:[]},map=Object.fromEntries((people.data||[]).map(x=>[x.id,x]));
+ const replyIds=[...new Set((data||[]).map(m=>m.reply_to).filter(Boolean))],replies=replyIds.length?await db.from("dm_messages").select("id,body,sender_id").in("id",replyIds):{data:[]};
+ const replyUserIds=[...new Set((replies.data||[]).map(x=>x.sender_id).filter(id=>!map[id]))],replyPeople=replyUserIds.length?await db.from("profiles").select("id,username").in("id",replyUserIds):{data:[]};(replyPeople.data||[]).forEach(p=>map[p.id]=p);
+ const replyMap=Object.fromEntries((replies.data||[]).map(x=>[x.id,{...x,username:map[x.sender_id]?.username||"Member"}]));
+ const messages=(data||[]).map(m=>({...m,profile:map[m.sender_id]||{},reply:replyMap[m.reply_to]}));
  const box=$("#messages");if(!box)return;
- box.innerHTML=(data||[]).map(m=>{const p=map[m.sender_id]||{},owner=p.role==="admin",vip=p.vip_until&&new Date(p.vip_until)>new Date();return '<article class="message '+(m.sender_id===S.session.user.id?"own-message ":"")+(owner?"owner-message":vip?"vip-message":"")+'">'+avatar(p).replace('class="avatar"','class="avatar" data-profile-id="'+m.sender_id+'"')+'<div><div class="meta"><b data-profile-id="'+m.sender_id+'" class="message-author">'+esc(p.username||"Member")+'</b>'+badges(p)+'<time>'+new Date(m.created_at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})+'</time></div><p>'+esc(m.body)+'</p></div></article>'}).join("")||'<p class="empty">This is the beginning of your conversation.</p>';
- $("#feed").scrollTop=$("#feed").scrollHeight;
+ box.innerHTML=messages.map(m=>{const p=m.profile,owner=p.role==="admin",vip=p.vip_until&&new Date(p.vip_until)>new Date();return '<article class="message '+(m.sender_id===S.session.user.id?"own-message ":"")+(owner?"owner-message":vip?"vip-message":"")+'" data-message-id="'+m.id+'">'+avatar(p).replace('class="avatar"','class="avatar" data-profile-id="'+m.sender_id+'"')+'<div><div class="meta"><b data-profile-id="'+m.sender_id+'" class="message-author">'+esc(p.username||"Member")+'</b>'+badges(p)+'<time>'+new Date(m.created_at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})+'</time></div>'+(m.reply?'<button class="message-reply-context" data-jump="'+m.reply_to+'"><b>↪ '+esc(m.reply.username)+'</b><span>'+esc(m.reply.body.slice(0,120))+'</span></button>':"")+'<p>'+esc(m.body)+'</p><div class="actions"><button data-reply="'+m.id+'">Reply</button></div></div></article>'}).join("")||'<p class="empty">This is the beginning of your conversation.</p>';
+ bindMessageActions(box,messages,true);$("#feed").scrollTop=$("#feed").scrollHeight;
 }
-async function sendDm(e){e.preventDefault();const input=$("#body"),body=input.value.trim();if(!body||!activeDm)return;const {error}=await db.from("dm_messages").insert({conversation_id:activeDm,sender_id:S.session.user.id,body});if(error)toast(error.message);else input.value=""}
+async function sendDm(e){e.preventDefault();const input=$("#body"),body=input.value.trim();if(!body||!activeDm)return;const row={conversation_id:activeDm,sender_id:S.session.user.id,body};if(replyTarget?.id)row.reply_to=replyTarget.id;const {error}=await db.from("dm_messages").insert(row);if(error)toast(error.message);else{input.value="";clearReply()}}
 function createGroupModal(){
  modal('<small class="eyebrow">PRIVATE COMMUNITY</small><h2>Create a private group</h2><p class="muted">Only people with your invite code can join.</p><form id="create-group-form"><label>Group name<input id="private-group-name" maxlength="48" minlength="2" required placeholder="The inner circle"></label><label>Description<input id="private-group-description" maxlength="180" placeholder="A private place for your people"></label><button class="primary">Create group</button></form>');
  $("#create-group-form").onsubmit=async e=>{e.preventDefault();const {data,error}=await db.rpc("morrow_create_private_group",{p_name:$("#private-group-name").value.trim(),p_description:$("#private-group-description").value.trim()});if(error)return toast(error.message);$("#modal").innerHTML="";await loadSocialNav();const {data:room}=await db.from("chat_rooms").select("*").eq("id",data[0].room_id).single();if(room){modal('<small class="eyebrow">GROUP CREATED</small><h2>'+esc(room.name)+'</h2><p class="muted">Share this private invite code with people you want to add.</p><div class="group-invite-code">'+esc(data[0].invite_code)+'</div><button id="copy-group-code" class="primary">Copy invite code</button><button id="open-new-group" class="plain">Open group</button>');$("#copy-group-code").onclick=()=>navigator.clipboard.writeText(data[0].invite_code).then(()=>toast("Invite code copied."));$("#open-new-group").onclick=()=>{ $("#modal").innerHTML="";openGroup(room)}}}
 }
 function openGroup(room){
- activeGroup=room.id;activeDm=null;activeDmPeer=null;S.room=room;if(window.__morrowGroupChannel)db.removeChannel(window.__morrowGroupChannel);window.__morrowGroupChannel=db.channel("group-"+room.id).on("postgres_changes",{event:"*",schema:"public",table:"messages",filter:"room_id=eq."+room.id},loadMessages).subscribe();showChatHeader(room.name,"Private group · invite-only","group");showChatBody("Message "+room.name+"…");$("#composer").onsubmit=send;loadMessages();
+ activeGroup=room.id;activeDm=null;activeDmPeer=null;S.room=room;clearReply();
+ if(window.__morrowGroupChannel)db.removeChannel(window.__morrowGroupChannel);
+ window.__morrowGroupChannel=db.channel("group-"+room.id).on("postgres_changes",{event:"*",schema:"public",table:"messages",filter:"room_id=eq."+room.id},loadMessages).subscribe();
+ showChatHeader(room.name,"Private group · invite-only","group");showChatBody("Message "+room.name+"…");$("#composer").onsubmit=send;loadMessages();
  const header=$(".main header");if(header&&!$("#group-code-display")){const btn=document.createElement("button");btn.id="group-code-display";btn.className="profile-head";btn.textContent="Invite code";btn.onclick=()=>modal('<small class="eyebrow">PRIVATE GROUP</small><h2>Invite code</h2><div class="group-invite-code">'+esc(room.invite_code||"Owner only")+'</div><p class="muted">Anyone with this code can join.</p>');header.querySelector(".head-actions")?.prepend(btn)}
 }
-
-
 async function awardNftModal(targetId,targetName){
  const {data:catalog,error}=await db.from("gift_catalog").select("slug,name,rarity,model_name").eq("active",true).order("sort_order");
  if(error)return toast(error.message);
