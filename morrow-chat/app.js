@@ -199,6 +199,7 @@ async function loadSocialNav(){
  $("#dm-nav-list").querySelectorAll("[data-dm]").forEach(b=>b.onclick=()=>openDm(peerMap[b.dataset.peer],b.dataset.dm));
 }
 async function openGeneral(){
+ $(".channels")?.classList.remove("mobile-nav-open");
  $("#general-nav")?.classList.add("active");
  activeDm=null;activeDmPeer=null;activeGroup=null;S.room=window.__morrowGeneralRoom;
  if(window.__morrowDmChannel){db.removeChannel(window.__morrowDmChannel);window.__morrowDmChannel=null}
