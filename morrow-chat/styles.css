@@ -154,3 +154,6 @@ body.fa-mode .treasury-head,body.fa-mode .treasury-panel{text-align:right}body.f
 @keyframes vipFrameFlow{to{background-position:0 0,260% 0}}
 .message.vip-message .meta b{color:#f2d895}.message.vip-message .avatar{border:1px solid #edcf7a99;box-shadow:0 0 12px #e9c56b55}
 .message.vip-message p{color:#f2edf9}
+
+.gift-picker-tabs{display:flex;gap:7px;margin:14px 0 12px}.gift-picker-tabs button{padding:9px 12px;border-radius:9px;background:#ffffff0b;color:#aab1bf;font-size:9px}.gift-picker-tabs button.active{background:#8b7cff2b;color:#ded7ff;border:1px solid #8b7cff66}
+.gift-send-picker[hidden]{display:none}
