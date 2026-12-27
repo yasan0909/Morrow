@@ -185,7 +185,7 @@ async function adminModal(){
 /* MORROW SOCIAL + COLLECTIBLE UI */
 let activeDm=null,activeDmPeer=null,activeGroup=null;
 function closeChatSidebar(){const panel=$(".channels");if(panel){panel.classList.remove("mobile-nav-open");panel.setAttribute("aria-hidden","true")}}
-function openChatSidebar(){const panel=$(".channels");if(!panel||$("#modal .backdrop"))return;panel.classList.add("mobile-nav-open");panel.setAttribute("aria-hidden","false")}
+function openChatSidebar(){const panel=$(".channels");if(!panel||$("#modal .backdrop")||activeDm||activeGroup)return;panel.classList.add("mobile-nav-open");panel.setAttribute("aria-hidden","false")}
 function shell(){
  baseShell();
  $("#mobile-chat-menu")?.remove();
