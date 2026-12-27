@@ -326,3 +326,29 @@ body.fa-mode .treasury-head,body.fa-mode .treasury-panel{text-align:right}body.f
 .horse-card-3d:empty:before{content:"♞";position:absolute;inset:0;display:grid;place-items:center;color:#e5c779;font-size:86px;text-shadow:0 10px 24px #000b,0 0 24px #d6ad5b66}
 .horse-card-art i{z-index:3;pointer-events:none}
 @media(max-width:650px){.horse-card-art,.horse-card-3d,.horse-card-3d canvas{height:142px;min-height:142px}}
+
+/* Full-viewport collectible modal: never leave the left rail uncovered */
+#modal{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;z-index:10000!important;pointer-events:none!important}
+#modal:has(.backdrop){pointer-events:auto!important}
+#modal .backdrop{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;min-height:100dvh;display:flex!important;align-items:center!important;justify-content:center!important;overflow-y:auto!important;padding:16px!important;box-sizing:border-box!important;z-index:10000!important}
+#modal .modal{width:min(100%,520px)!important;max-height:calc(100dvh - 32px)!important;margin:auto!important;box-sizing:border-box!important;overflow-y:auto!important;overscroll-behavior:contain}
+.layout:has(#modal .backdrop) .rail,.layout:has(#modal .backdrop) .channels{visibility:hidden!important;pointer-events:none!important}
+.gift-detail-hero{position:relative;min-height:300px;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;padding:18px 14px 16px}
+.gift-detail-3d{width:100%;height:250px;min-height:250px;position:relative}
+.gift-detail-3d canvas{display:block;width:100%!important;height:100%!important}
+.gift-detail-hero .gift-detail-title{position:relative;z-index:2;width:100%;text-align:center;margin-top:8px}
+.gift-detail-hero .gift-detail-title h2{margin:4px 0}
+.gift-detail-table{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;overflow:hidden;border:1px solid #ffffff16;border-radius:14px;margin:12px 0}
+.gift-detail-table>div{min-width:0;padding:12px;background:#ffffff06}
+.gift-detail-table>div b{display:block;overflow-wrap:anywhere;margin-top:5px;font-size:12px}
+@media(max-width:650px){
+ #modal .backdrop{padding:10px!important;align-items:center!important}
+ #modal .modal{width:100%!important;max-height:calc(100dvh - 20px)!important;padding:17px!important;border-radius:16px}
+ .gift-detail-hero{min-height:270px;padding:12px 8px}
+ .gift-detail-3d{height:215px;min-height:215px}
+ .gift-detail-table>div{padding:9px}
+}
+@media(max-width:650px){
+ body.morrow-chat-subpage .rail{display:none!important}
+ body.morrow-chat-subpage .layout{grid-template-columns:minmax(0,1fr)!important}
+}
