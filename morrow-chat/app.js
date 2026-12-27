@@ -13,6 +13,8 @@ async function initClient(){
  })();
  return clientInit;
 }
+function withTimeout(promise,label,ms=12000){let timer;return Promise.race([promise,new Promise((_,reject)=>{timer=setTimeout(()=>reject(new Error(label+" timed out. Check your connection and try again.")),ms)})]).finally(()=>clearTimeout(timer))}
+function setBootStage(label){const p=$("#app .boot p");if(p)p.textContent=label}
 function bootError(err){
  console.error("Morrow startup error:",err);
  const msg=String(err?.message||err||"Unknown startup error");
@@ -49,7 +51,7 @@ function authView(){ $("#app").innerHTML='<main class="auth"><div class="auth-ca
    }
    if(result.data.session)S.session=result.data.session;
    error.textContent="Preparing your space…";
-   await boot();
+   await boot(result.data.session||null);
   }catch(err){
    console.error("Morrow authentication failed:",err);
    error.textContent=String(err?.message||"Could not complete sign in. Please try again.");
@@ -81,23 +83,27 @@ async function openTreasury(){
   $("#stars-transfer-form").onsubmit=async e=>{e.preventDefault();const target=$("#stars-recipient").value,amount=Number($("#stars-amount").value);const {error}=await db.rpc("morrow_transfer_stars",{p_target_user:target,p_amount:amount});if(error)toast(error.message);else{toast("Stars sent.");openTreasury()}};
  }catch(e){toast("Stars & Gifts: "+(e.message||e));console.error(e)}
 }
-async function boot(){
- await initClient();
- const {data:{session},error:sessionError}=await db.auth.getSession();
- if(sessionError)throw sessionError;
+async function boot(sessionOverride=null){
+ setBootStage("Connecting to Morrow…");
+ await withTimeout(initClient(),"Supabase connection");
+ let session=sessionOverride||null;
+ if(!session){setBootStage("Checking your session…");const result=await withTimeout(db.auth.getSession(),"Session check");if(result.error)throw result.error;session=result.data.session;}
  S.session=session;
  if(!session){authView();return}
- let {data:p,error}=await db.from("profiles").select("*").eq("id",session.user.id).maybeSingle();
+ setBootStage("Loading your profile…");
+ let {data:p,error}=await withTimeout(db.from("profiles").select("*").eq("id",session.user.id).maybeSingle(),"Profile loading");
  if(error)throw error;
  if(!p){
-  const recovery=await db.rpc("morrow_ensure_profile");
+  setBootStage("Repairing your account profile…");
+  const recovery=await withTimeout(db.rpc("morrow_ensure_profile"),"Profile recovery");
   if(recovery.error)throw new Error("حساب وارد شده اما پروفایل ساخته نشده است: "+recovery.error.message);
-  const retry=await db.from("profiles").select("*").eq("id",session.user.id).maybeSingle();
+  const retry=await withTimeout(db.from("profiles").select("*").eq("id",session.user.id).maybeSingle(),"Profile reload");
   if(retry.error||!retry.data)throw retry.error||new Error("Profile recovery did not return a profile.");
   p=retry.data;
  }
  S.me=p;
- const {data:r,error:re}=await db.from("chat_rooms").select("*").eq("slug","general").single();
+ setBootStage("Opening the community…");
+ const {data:r,error:re}=await withTimeout(db.from("chat_rooms").select("*").eq("slug","general").single(),"Community loading");
  if(re||!r)throw re||new Error("کانال general در دیتابیس پیدا نشد.");
  S.room=r;shell();
  await loadMessages();await loadPeople();await heartbeat();
