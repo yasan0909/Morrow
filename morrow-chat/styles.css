@@ -271,3 +271,26 @@ body.fa-mode .treasury-head,body.fa-mode .treasury-panel{text-align:right}body.f
  .welcome{align-items:flex-start}
  .tg-gift-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* Morrow stylized 3D horse collection */
+.horse-card{background:radial-gradient(ellipse at 50% 12%,#8d75ff22,transparent 58%),linear-gradient(145deg,#242432,#151720);border-color:#9c88ff30}
+.horse-card-open{display:block;width:100%;padding:0;background:transparent;text-align:left;color:inherit}
+.horse-card-art{height:122px;position:relative;display:grid;place-items:center;overflow:hidden;border-radius:10px;background:radial-gradient(ellipse at 50% 75%,#9c8bff2c,transparent 58%),linear-gradient(145deg,#2b2c3b,#171923)}
+.horse-card-art:before{content:"";position:absolute;width:118px;height:24px;bottom:15px;border-radius:50%;background:#a18aff22;filter:blur(12px)}
+.horse-card-art svg{position:relative;z-index:1;width:90%;height:100%;padding:9px;color:#c5b7ff;fill:currentColor;filter:drop-shadow(0 8px 10px #000b);animation:horseIdle 3.2s ease-in-out infinite}
+.horse-card:nth-child(3n) .horse-card-art svg{color:#f3c96e}.horse-card:nth-child(3n+1) .horse-card-art svg{color:#79d9c4}
+.horse-card-art i{position:absolute;bottom:13px;width:62%;height:1px;background:linear-gradient(90deg,transparent,#d8caffaa,transparent);box-shadow:0 0 12px #9e8aff}
+@keyframes horseIdle{0%,100%{transform:translateY(2px) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1deg)}}
+.horse-card .gift-rarity{margin-top:10px}.horse-card h3{margin:6px 0}.horse-card-open p{min-height:36px;margin:0;color:#9da4b5;font-size:9px;line-height:1.55}
+.horse-preview-modal{padding-top:2px}.horse-preview-heading h2{margin:6px 0}.horse-preview-heading p{margin:0;color:#aab1c1;font-size:10px;line-height:1.5}
+.horse-stage{height:min(48vh,310px);min-height:230px;position:relative;margin:15px -8px 10px;border-radius:16px;overflow:hidden;background:radial-gradient(ellipse at 50% 70%,#7662c955,transparent 58%),linear-gradient(145deg,#292a3b,#10121a);border:1px solid #ffffff16}
+.horse-stage-horse-bat{background:radial-gradient(ellipse at 50% 70%,#8e4fff66,transparent 58%),linear-gradient(145deg,#21172f,#0e0d16)}
+.horse-stage-horse-gold{background:radial-gradient(ellipse at 50% 70%,#c58a3d66,transparent 58%),linear-gradient(145deg,#3b2b1c,#111117)}
+.horse-stage-horse-ramadan{background:radial-gradient(ellipse at 50% 70%,#326bb866,transparent 58%),linear-gradient(145deg,#14294c,#0d1324)}
+.horse-stage-horse-gladiator{background:radial-gradient(ellipse at 50% 70%,#b84d3f66,transparent 58%),linear-gradient(145deg,#39201e,#111117)}
+.horse-3d{position:absolute;inset:0}.horse-3d canvas{display:block;width:100%;height:100%}
+.horse-stage-glint{position:absolute;inset:auto 10% 12%;height:1px;background:linear-gradient(90deg,transparent,#fff8,transparent);box-shadow:0 0 18px #b9a7ff;pointer-events:none}
+.horse-preview-meta{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;color:#a8a2c6;font-size:7px;letter-spacing:.1em}
+.horse-preview-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px}.horse-preview-footer>b{color:#ffdc8a;font-size:12px;white-space:nowrap}.horse-preview-footer .primary{width:auto;margin:0;padding:11px 16px;font-size:10px}
+.horse-random-note{margin:10px 0 0;color:#8f96a8;font-size:9px;line-height:1.5}
+@media(max-width:650px){.horse-stage{height:250px;min-height:210px}.horse-preview-footer .primary{padding:10px 12px}.horse-preview-meta{font-size:6px}}
