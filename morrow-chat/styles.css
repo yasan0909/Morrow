@@ -101,3 +101,56 @@ body.fa-mode .treasury-head,body.fa-mode .treasury-panel{text-align:right}body.f
 .owned-gift .nft-art{width:58px;height:58px;flex:0 0 58px;border-radius:10px}
 .owned-gift .nft-art:before{width:31px;height:31px}.owned-gift .nft-art:after{width:20px;height:20px}.owned-gift .nft-art>b{font-size:20px}
 #view-my-collection{width:100%;margin:0 0 14px;padding:10px;border:1px solid #ffffff18;border-radius:8px;background:#ffffff08;color:#c9c4ff;font-size:10px}
+
+
+/* MORROW TELEGRAM-STYLE PROFILES + COLLECTIBLE SHOWCASE */
+.modal:has(.tg-profile){width:min(100%,560px);max-height:92dvh;padding:0;background:#111216;border:1px solid #ffffff16;border-radius:22px}
+.modal:has(.tg-profile)>.close{z-index:5;right:13px;top:11px;width:34px;height:34px;border-radius:50%;background:#292b31;color:white}
+.tg-profile{max-height:calc(92dvh - 2px);overflow:auto;padding:28px 20px 24px}
+.tg-profile-top{display:flex;align-items:center;gap:15px;padding:4px 0 20px}
+.tg-profile-avatar .avatar{width:82px;height:82px;border-radius:50%;font-size:20px}
+.tg-profile-name h2{margin:0 0 7px;font:800 21px Manrope;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.profile-presence{font-size:10px;color:#8e96a4}.profile-presence i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#55d99b;margin-right:5px;box-shadow:0 0 9px #55d99b88}
+.tg-profile-actions{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:2px 0 18px}
+.tg-action{min-height:67px;display:grid;place-items:center;align-content:center;gap:5px;border:1px solid #ffffff0b;border-radius:14px;background:#23252b;color:#f5f6fa}
+.tg-action b{font-size:19px;color:#d9d4ff}.tg-action span{font-size:10px;font-weight:700}
+.tg-profile-info{padding:10px 15px;border-radius:17px;background:#1a1b20;border:1px solid #ffffff08}
+.tg-info-row{padding:9px 0;border-bottom:1px solid #ffffff0a}.tg-info-row:last-child{border:0}
+.tg-info-row small{display:block;color:#777f8e;font-size:9px;margin-bottom:5px}.tg-info-row p{margin:0;color:#e9eaf0;font-size:12px;line-height:1.55;overflow-wrap:anywhere}
+.tg-profile-tabs{display:flex;gap:6px;overflow-x:auto;margin:17px -4px 13px;padding:3px 4px 8px;scrollbar-width:none}
+.tg-profile-tabs button{flex:0 0 auto;padding:9px 13px;border-radius:22px;background:#202228;color:#aab0bb;font-size:10px;white-space:nowrap}
+.tg-profile-tabs button.active{background:#293b52;color:#80c8ff;font-weight:800}.tg-profile-tabs b{margin-left:4px}
+.tg-gift-filter{display:flex;align-items:center;justify-content:space-between;margin:3px 0 12px}.tg-gift-filter b{font-size:12px}.tg-gift-filter span{font-size:9px;color:#8a92a0}
+.tg-gift-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.profile-gift-tile{position:relative;display:grid;place-items:center;min-width:0;aspect-ratio:1/1;border-radius:14px;background:#1c1e23;border:1px solid #ffffff08;overflow:hidden;padding:7px}
+.profile-gift-tile:active{transform:scale(.97)}
+.gift-tile-serial{position:absolute;bottom:5px;right:7px;color:#aeb5c0;font-size:7px}
+.collectible-art{width:100%;height:100%;max-width:118px;max-height:118px;overflow:visible;filter:drop-shadow(0 8px 10px #0008);animation:collectibleBob 3.8s ease-in-out infinite}
+@keyframes collectibleBob{50%{transform:translateY(-4px) rotate(2deg)}}
+.nft-art .collectible-art{max-height:94px}.owned-gift .collectible-art{max-height:58px}
+.art-ice-cream{filter:drop-shadow(0 0 9px #ff7bcf66)}.art-horse{filter:drop-shadow(0 0 9px #e4a86d55)}.art-torch{filter:drop-shadow(0 0 11px #ff9a2d99)}.art-pepe{filter:drop-shadow(0 0 8px #8fda6d77)}.art-figure{filter:drop-shadow(0 0 8px #a99bff77)}.art-lollipop{filter:drop-shadow(0 0 9px #ff68ca77)}.art-rocket{filter:drop-shadow(0 0 10px #5ecbff77)}
+.gift-detail-hero{position:relative;min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;margin:-27px -27px 18px;padding:25px 20px 18px;overflow:hidden;background:radial-gradient(circle at 50% 30%,#eac56c66,transparent 36%),linear-gradient(145deg,#886b2e,#392d17 80%);border-radius:18px 18px 0 0}
+.gift-detail-hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(#fff3 1px,transparent 1px);background-size:22px 22px;opacity:.3}
+.gift-detail-hero .collectible-art{position:relative;width:145px;height:150px;max-width:150px;max-height:150px;z-index:1}
+.gift-detail-title{position:relative;z-index:1;text-align:center}.gift-detail-title h2{margin:0 0 5px;font-size:17px}.gift-detail-title h2 small{color:#f4d98c;font-size:10px}.gift-detail-title span{font-size:10px;color:#f4dfb4}
+.gift-bg-ice-cream{background:radial-gradient(circle at 50% 30%,#ff8bcb88,transparent 35%),linear-gradient(145deg,#9a5d7c,#39223e 80%)}
+.gift-bg-horse{background:radial-gradient(circle at 50% 30%,#f0bc7a88,transparent 35%),linear-gradient(145deg,#8c5c37,#322017 80%)}
+.gift-bg-torch{background:radial-gradient(circle at 50% 30%,#ffb13b99,transparent 35%),linear-gradient(145deg,#946020,#30170e 80%)}
+.gift-bg-pepe{background:radial-gradient(circle at 50% 30%,#9bdf7288,transparent 35%),linear-gradient(145deg,#4f7839,#18251a 80%)}
+.gift-bg-figure{background:radial-gradient(circle at 50% 30%,#b5a4ff88,transparent 35%),linear-gradient(145deg,#5b4b92,#1d1830 80%)}
+.gift-bg-lollipop{background:radial-gradient(circle at 50% 30%,#ff8ad988,transparent 35%),linear-gradient(145deg,#944d91,#311b42 80%)}
+.gift-bg-rocket{background:radial-gradient(circle at 50% 30%,#5fc9ff88,transparent 35%),linear-gradient(145deg,#315c90,#111f3d 80%)}
+.gift-detail-table{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:#34363c;border:1px solid #34363c;border-radius:13px;overflow:hidden}
+.gift-detail-table>div{display:grid;gap:5px;padding:11px;background:#202126;min-width:0}
+.gift-detail-table small{font-size:9px;color:#9da4af}.gift-detail-table b{font-size:11px;overflow-wrap:anywhere}
+.gift-detail-hero+.gift-detail-table+button{margin-top:15px}
+.gift-send-picker{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;max-height:50dvh;overflow:auto}
+.gift-send-picker button{display:grid;justify-items:center;gap:4px;padding:9px 5px;border:1px solid #ffffff15;border-radius:12px;background:#22242a}
+.gift-send-picker .collectible-art{height:74px}.gift-send-picker span{font-size:9px}.gift-send-picker small{font-size:8px;color:#929aaa}
+@media(max-width:650px){.modal:has(.tg-profile){width:100%;max-height:94dvh;border-radius:19px}.tg-profile{max-height:94dvh;padding:24px 13px 18px}.tg-profile-top{gap:12px}.tg-profile-avatar .avatar{width:68px;height:68px}.tg-profile-name h2{font-size:18px}.tg-profile-actions{gap:6px}.tg-action{min-height:62px}.tg-gift-grid{gap:7px}.profile-gift-tile{border-radius:11px}.gift-detail-hero{margin:-20px -14px 14px;min-height:225px}.gift-detail-table>div{padding:9px}.gift-detail-table b{font-size:10px}}
+/* VIP-exclusive animated message frame */
+.message.vip-message{position:relative;margin:8px auto;padding:13px 12px;border:1px solid transparent;border-radius:15px;background:linear-gradient(#17191f,#17191f) padding-box,linear-gradient(115deg,#e6c46e,#9d7bff,#5fd6ff,#e6c46e) border-box;background-size:100% 100%,260% 260%;animation:vipFrameFlow 7s linear infinite;box-shadow:0 0 18px #a98aff18,inset 0 0 22px #a98aff0b}
+.message.vip-message:after{content:"VIP";position:absolute;right:13px;top:-7px;padding:2px 7px;border-radius:7px;background:linear-gradient(100deg,#8e6a25,#513b16);border:1px solid #f1d78c88;color:#ffe9ac;font-size:7px;font-weight:900;letter-spacing:.13em;box-shadow:0 0 12px #f4cb6b44}
+@keyframes vipFrameFlow{to{background-position:0 0,260% 0}}
+.message.vip-message .meta b{color:#f2d895}.message.vip-message .avatar{border:1px solid #edcf7a99;box-shadow:0 0 12px #e9c56b55}
+.message.vip-message p{color:#f2edf9}
