@@ -123,7 +123,7 @@ returns trigger language plpgsql security definer set search_path=public as $fun
 begin
  update public.gift_catalog set minted_count=minted_count+1 where id=new.catalog_id returning minted_count into new.model_serial;
  return new;
-end; $;
+end; $function$;
 drop trigger if exists morrow_gift_serial_before_insert on public.user_gifts;
 create trigger morrow_gift_serial_before_insert before insert on public.user_gifts for each row execute function public.morrow_assign_gift_serial();
 
