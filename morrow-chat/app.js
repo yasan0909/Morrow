@@ -62,8 +62,8 @@ function authView(){ $("#app").innerHTML='<main class="auth"><div class="auth-ca
   }
  };
 }
-function shell(){const p=S.me;$("#app").innerHTML='<div class="layout"><aside class="rail"><div class="mark">M</div><i></i><div class="server">MC</div><button class="plus" id="invite" type="button" aria-label="Invite people">＋</button></aside><aside class="channels"><div class="workspace"><b>Morrow</b><small>COMMUNITY SPACE</small></div><p class="section">YOUR CHANNELS</p><div class="channel active"># &nbsp; general <i></i></div><p class="section online-title">ONLINE NOW <span id="online-count">0</span></p><div id="online-list"></div><div class="dock">'+avatar(p)+'<div><b>'+esc(p.username)+'</b><small>'+(p.role==="admin"?"Community owner":"Online")+'</small></div>'+badges(p)+'<button id="profile">⚙</button></div></aside><main class="main"><header><div><b><span>#</span> general</b><small>Where the community comes together</small></div><div class="head-actions"><button id="language-toggle" class="language-toggle" type="button">فارسی</button><button id="stars-open" class="treasury-open" type="button">✦ Stars & Gifts</button><span id="online-head">0 online</span><button id="profile-head" class="profile-head" type="button">My profile</button>'+(p.role==="admin"?'<button id="admin">⚡ Manage</button>':"")+'</div></header><section class="feed" id="feed"><div class="welcome"><div>✦</div><section><small>THE BEGINNING OF SOMETHING GOOD</small><h2>Welcome to Morrow.</h2><p>This is the start of <b>#general</b>. Say hello and make yourself at home.</p></section></div><div id="messages"></div></section><footer><form id="composer"><button type="button" class="add" id="add-menu" aria-label="More message options">＋</button><input id="body" maxlength="2000" placeholder="Message #general" autocomplete="off"><button class="send">➤</button></form><small>Be kind. Keep it Morrow.</small></footer></main><aside class="members" id="members"><b>MEMBERS <span id="member-count">0</span></b><div id="member-list"></div></aside><div id="modal"></div></div>';
- $("#composer").onsubmit=send;$("#stars-open").onclick=openTreasury;$("#profile").onclick=profileModal;$("#profile-head").onclick=profileModal;$("#invite").onclick=inviteModal;$("#add-menu").onclick=attachmentMenu;$("#admin")?.addEventListener("click",adminModal);installLanguageToggle()}
+function shell(){const p=S.me;$("#app").innerHTML='<div class="layout"><aside class="rail"><div class="mark">M</div><i></i><div class="server">MC</div><button class="plus" id="invite" type="button" aria-label="Invite people">＋</button></aside><aside class="channels"><div class="workspace"><b>Morrow</b><small>COMMUNITY SPACE</small></div><p class="section">YOUR CHANNELS</p><div class="channel active"># &nbsp; general <i></i></div><p class="section online-title">ONLINE NOW <span id="online-count">0</span></p><div id="online-list"></div><div class="dock">'+avatar(p)+'<div><b>'+esc(p.username)+'</b><small>'+(p.role==="admin"?"Community owner":"Online")+'</small></div>'+badges(p)+'<button id="profile">⚙</button></div></aside><main class="main"><header><div><b><span>#</span> general</b><small>Where the community comes together</small></div><div class="head-actions"><button id="stars-open" class="treasury-open" type="button">✦ Stars & Gifts</button><span id="online-head">0 online</span><button id="profile-head" class="profile-head" type="button">My profile</button>'+(p.role==="admin"?'<button id="admin">⚡ Manage</button>':"")+'</div></header><section class="feed" id="feed"><div class="welcome"><div>✦</div><section><small>THE BEGINNING OF SOMETHING GOOD</small><h2>Welcome to Morrow.</h2><p>This is the start of <b>#general</b>. Say hello and make yourself at home.</p></section></div><div id="messages"></div></section><footer><form id="composer"><button type="button" class="add" id="add-menu" aria-label="More message options">＋</button><input id="body" maxlength="2000" placeholder="Message #general" autocomplete="off"><button class="send">➤</button></form><small>Be kind. Keep it Morrow.</small></footer></main><aside class="members" id="members"><b>MEMBERS <span id="member-count">0</span></b><div id="member-list"></div></aside><div id="modal"></div></div>';
+ $("#composer").onsubmit=send;$("#stars-open").onclick=openTreasury;$("#profile").onclick=profileModal;$("#profile-head").onclick=profileModal;$("#invite").onclick=inviteModal;$("#add-menu").onclick=attachmentMenu;$("#admin")?.addEventListener("click",adminModal);}
 async function openTreasury(){
  try{
   const [bal,cat,owned,users]=await Promise.all([
@@ -128,41 +128,102 @@ function inviteModal(){modal('<small class="eyebrow">GROW THE COMMUNITY</small><
 function attachmentMenu(){modal('<small class="eyebrow">MESSAGE TOOLS</small><h2>Quick insert</h2><p class="muted">Choose an emoji to add it to your message.</p><div class="emoji-grid">'+["😀","😂","❤️","🔥","✨","👋","🎮","👍","🎉","💜","😎","🤝"].map(x=>'<button type="button" class="emoji-choice">'+x+'</button>').join("")+'</div>');$(".emoji-grid").querySelectorAll("button").forEach(b=>b.onclick=()=>{$("#body").value+=$("#body").value?" "+b.textContent:b.textContent;$("#modal").innerHTML="";$("#body").focus()})}
 function profileModal(){modal('<small class="eyebrow">YOUR ACCOUNT</small><h2>Profile settings</h2><div class="profile-status">'+avatar(S.me)+'<div><b>'+esc(S.me.username)+'</b><div class="profile-badges">'+badges(S.me)+'</div><small>'+(S.me.role==="admin"?"Community owner":(S.me.is_verified?"Verified member":"Community member"))+(S.me.vip_until&&new Date(S.me.vip_until)>new Date()?" · VIP active":"")+'</small></div></div><p class="muted badge-note">Verified and VIP badges are granted by the Morrow owner. They cannot be enabled from your own profile.</p><form id="profile-form"><label>Avatar image URL<input id="avatar-url" type="url" value="'+esc(S.me.avatar_url||"")+'" placeholder="https://…"></label><label>Upload profile picture<input id="avatar-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label><label>About you<textarea id="bio" maxlength="160">'+esc(S.me.bio||"")+'</textarea></label><button class="primary">Save profile</button></form><button id="logout" class="plain">Sign out</button>');$("#profile-form").onsubmit=async e=>{e.preventDefault();let avatarUrl=$("#avatar-url").value.trim()||null;const file=$("#avatar-file").files[0];if(file){if(file.size>5*1024*1024)return toast("Image must be 5 MB or smaller.");const ext=(file.name.split(".").pop()||"jpg").toLowerCase();const path=S.session.user.id+"/"+Date.now()+"."+ext;const up=await db.storage.from("profile-avatars").upload(path,file,{upsert:true,contentType:file.type});if(up.error)return toast(up.error.message);avatarUrl=db.storage.from("profile-avatars").getPublicUrl(path).data.publicUrl;}const {error}=await db.from("profiles").update({avatar_url:avatarUrl,bio:$("#bio").value.trim()}).eq("id",S.session.user.id);if(error)toast(error.message);else{await boot();$("#modal").innerHTML=""}};$("#logout").onclick=()=>db.auth.signOut().then(()=>{S.session=null;authView()})}
 async function adminModal(){await loadPeople();modal('<small class="eyebrow">MORROW CONTROL CENTER</small><h2>Community management</h2><p class="muted">Manage verification and VIP access.</p><div class="admin-list">'+S.people.filter(p=>p.id!==S.me.id).map(p=>'<div class="admin-row" data-id="'+p.id+'">'+avatar(p)+'<b>'+esc(p.username)+'</b><button data-kind="verify">✓ Verified</button><button data-kind="vip">♛ VIP</button></div>').join("")+'</div>');$(".admin-list").querySelectorAll(".admin-row").forEach(row=>row.querySelectorAll("button").forEach(b=>b.onclick=async()=>{const p=S.people.find(x=>x.id===row.dataset.id),kind=b.dataset.kind;const {error}=await db.rpc("admin_set_badges",{target_user:p.id,verified:kind==="verify"?!p.is_verified:p.is_verified,vip_days:kind==="vip"?(p.vip_until&&new Date(p.vip_until)>new Date()?0:30):-1});if(error)toast(error.message);else{await loadPeople();adminModal()}}))}
+
+/* MORROW SOCIAL + COLLECTIBLE UI */
+const baseShell=shell;
+const baseLoadPeople=loadPeople;
+let activeDm=null,activeDmPeer=null,activeGroup=null;
+function shell(){
+ baseShell();
+ const ch=document.querySelector(".channels"),dock=document.querySelector(".dock");
+ if(ch&&dock&&!document.querySelector("#social-nav")){
+  const nav=document.createElement("section");nav.id="social-nav";nav.innerHTML='<div class="social-nav-head"><span>DIRECT MESSAGES</span><button id="new-dm" title="New message">＋</button></div><div id="dm-nav-list"></div><div class="social-nav-head group-nav-head"><span>PRIVATE GROUPS</span><button id="new-group" title="Create group">＋</button></div><div id="group-nav-list"></div><button id="join-group" class="join-group">＋ Join with invite code</button>';
+  ch.insertBefore(nav,dock);
+  $("#new-dm").onclick=()=>modal('<small class="eyebrow">NEW CONVERSATION</small><h2>Start a message</h2><label>Find a member<input id="dm-search" placeholder="Search username"></label><div id="dm-search-results" class="member-search-results"></div>');
+  $("#dm-search").oninput=()=>{const q=$("#dm-search").value.toLowerCase();$("#dm-search-results").innerHTML=S.people.filter(p=>p.id!==S.me.id&&p.username.toLowerCase().includes(q)).slice(0,20).map(p=>'<button data-start-dm="'+p.id+'">'+avatar(p)+'<span>'+esc(p.username)+'</span></button>').join("");$("#dm-search-results").querySelectorAll("[data-start-dm]").forEach(b=>b.onclick=()=>{const p=S.people.find(x=>x.id===b.dataset.startDm);$("#modal").innerHTML="";openDm(p)})};
+  $("#new-group").onclick=createGroupModal;
+  $("#join-group").onclick=()=>{modal('<small class="eyebrow">PRIVATE SPACE</small><h2>Join a group</h2><p class="muted">Enter the invite code shared by a group member.</p><form id="join-group-form"><label>Invite code<input id="group-code" maxlength="16" required placeholder="e.g. 8A2F91BC"></label><button class="primary">Join group</button></form>');$("#join-group-form").onsubmit=async e=>{e.preventDefault();const {data,error}=await db.rpc("morrow_join_private_group",{p_code:$("#group-code").value.trim()});if(error)return toast(error.message);$("#modal").innerHTML="";await loadSocialNav();const {data:room}=await db.from("chat_rooms").select("*").eq("id",data).single();if(room)openGroup(room)}};
+ }
+ document.querySelectorAll(".language-toggle").forEach(x=>x.remove());
+ loadSocialNav();
+}
+async function loadPeople(){
+ await baseLoadPeople();
+ for(const container of [$("#member-list"),$("#online-list")]){
+  if(!container)continue;
+  container.querySelectorAll(".person").forEach(el=>{
+   const name=el.querySelector("span")?.textContent;
+   const person=S.people.find(p=>p.username===name);
+   if(person&&person.id!==S.me.id){el.dataset.profileId=person.id;el.classList.add("clickable-person");el.title="View profile"}
+  });
+ }
+}
+document.addEventListener("click",e=>{const p=e.target.closest("[data-profile-id]");if(p){const person=S.people.find(x=>x.id===p.dataset.profileId);if(person)publicProfile(person.id)}});
+async function loadSocialNav(){
+ if(!db||!S.session||!$("#social-nav"))return;
+ const [dms,groups]=await Promise.all([
+  db.from("dm_conversations").select("id,user_a,user_b").or("user_a.eq."+S.session.user.id+",user_b.eq."+S.session.user.id).order("created_at",{ascending:false}).limit(40),
+  db.from("group_members").select("room_id,chat_rooms(id,name,invite_code,description)").eq("user_id",S.session.user.id)
+ ]);
+ if(dms.error)console.warn("DM list:",dms.error.message);
+ const peerIds=(dms.data||[]).map(x=>x.user_a===S.session.user.id?x.user_b:x.user_a);
+ const peers=peerIds.length?await db.from("profiles").select("id,username,avatar_url").in("id",peerIds):{data:[]};
+ const peerMap=Object.fromEntries((peers.data||[]).map(x=>[x.id,x]));
+ $("#dm-nav-list").innerHTML=(dms.data||[]).map(x=>{const id=x.user_a===S.session.user.id?x.user_b:x.user_a,p=peerMap[id];return p?'<button class="social-nav-item '+(activeDm===x.id?'selected':'')+'" data-dm="'+x.id+'" data-peer="'+id+'">'+avatar(p)+'<span>'+esc(p.username)+'</span></button>':""}).join("")||'<p class="nav-empty">No conversations yet</p>';
+ $("#dm-nav-list").querySelectorAll("[data-dm]").forEach(b=>b.onclick=()=>openDm(peerMap[b.dataset.peer],b.dataset.dm));
+ const gs=(groups.data||[]).map(x=>x.chat_rooms).filter(Boolean);
+ $("#group-nav-list").innerHTML=gs.map(g=>'<button class="social-nav-item '+(activeGroup===g.id?'selected':'')+'" data-group="'+g.id+'"><span class="group-symbol">#</span><span>'+esc(g.name)+'</span></button>').join("")||'<p class="nav-empty">No private groups yet</p>';
+ $("#group-nav-list").querySelectorAll("[data-group]").forEach(b=>b.onclick=async()=>{const {data}=await db.from("chat_rooms").select("*").eq("id",b.dataset.group).single();if(data)openGroup(data)});
+}
+function showChatHeader(title,sub,kind){const h=$(".main header");if(h)h.innerHTML='<div><b><span>'+ (kind==="dm"?"↗":"#")+'</span> '+esc(title)+'</b><small>'+esc(sub)+'</small></div><div class="head-actions"><button id="back-community" class="profile-head">Community</button></div>';$("#back-community").onclick=()=>{activeDm=null;activeDmPeer=null;activeGroup=null;S.room=window.__morrowGeneralRoom||S.room;shell();loadMessages();loadSocialNav()}}
+function showChatBody(placeholder){const feed=$("#feed");if(feed)feed.innerHTML='<div id="messages"></div>';const form=$("#composer");if(form){const input=$("#body");input.placeholder=placeholder;}}
+async function publicProfile(userId){
+ const [{data:p,error},{data:gifts,giftError}]=await Promise.all([
+  db.from("profiles").select("*").eq("id",userId).single(),
+  db.from("user_gifts").select("id,serial_number,model_name,background_name,background_hex,edition,level,acquired_at,sender_id,gift_catalog(name,slug,rarity,description)").eq("owner_id",userId).order("acquired_at",{ascending:false})
+ ]);
+ if(error)return toast(error.message);if(giftError)return toast(giftError.message);
+ const giftCards=(gifts||[]).map(g=>'<article class="nft-card" style="--nft-bg:'+esc(g.background_hex||"#111827")+'"><div class="nft-art nft-'+esc(g.gift_catalog?.slug||"relic")+'"><span>✧</span><b>'+esc((g.model_name||"Relic").slice(0,1))+'</b></div><div class="nft-meta"><span class="nft-edition">'+esc(g.edition||"Morrow Edition")+'</span><b>'+esc(g.model_name||g.gift_catalog?.name||"Collectible")+'</b><small>'+esc(g.gift_catalog?.name||"")+' · '+esc(g.gift_catalog?.rarity||"collectible")+'</small><div class="nft-traits"><span>Background <b>'+esc(g.background_name)+'</b></span><span>Level <b>'+g.level+'</b></span><span>Serial <b>#'+g.serial_number+'</b></span></div><small>Acquired '+new Date(g.acquired_at).toLocaleDateString()+'</small></div></article>').join("")||'<div class="nft-empty">No collectibles in this collection yet.</div>';
+ modal('<div class="public-profile">'+avatar(p)+'<div class="public-profile-info"><h2>'+esc(p.username)+badges(p)+'</h2><p>'+esc(p.bio||"Morrow member")+'</p><small>MEMBER SINCE '+new Date(p.created_at).toLocaleDateString()+'</small></div></div><button id="profile-message" class="primary profile-message">↗ Message</button><div class="profile-collection-head"><div><small class="eyebrow">COLLECTOR SHOWCASE</small><h3>Gift Collection</h3></div><span>'+(gifts||[]).length+' COLLECTIBLES</span></div><div class="profile-nft-grid">'+giftCards+'</div>');
+ $("#profile-message").onclick=()=>{$("#modal").innerHTML="";openDm(p)};
+}
+async function openDm(peer,knownId=null){
+ if(!peer||peer.id===S.me.id)return;
+ const a=[S.session.user.id,peer.id].sort();
+ let conv;
+ if(knownId){const q=await db.from("dm_conversations").select("*").eq("id",knownId).single();if(q.error)return toast(q.error.message);conv=q.data}
+ else{
+  const q=await db.from("dm_conversations").upsert({user_a:a[0],user_b:a[1]},{onConflict:"user_a,user_b"}).select().single();
+  if(q.error)return toast(q.error.message);conv=q.data;
+ }
+ activeDm=conv.id;activeDmPeer=peer;activeGroup=null;S.room=null;
+ showChatHeader(peer.username,"Private conversation · only you and "+peer.username,"dm");showChatBody("Message "+peer.username+"…");
+ await loadDmMessages();
+ $("#composer").onsubmit=sendDm;
+ const nav=$("#dm-nav-list");if(nav&&!nav.querySelector('[data-dm="'+conv.id+'"]'))loadSocialNav();
+ if(window.__morrowDmChannel)db.removeChannel(window.__morrowDmChannel);
+ window.__morrowDmChannel=db.channel("dm-"+conv.id).on("postgres_changes",{event:"*",schema:"public",table:"dm_messages",filter:"conversation_id=eq."+conv.id},loadDmMessages).subscribe();
+}
+async function loadDmMessages(){
+ if(!activeDm)return;
+ const {data,error}=await db.from("dm_messages").select("id,sender_id,body,created_at,edited_at").eq("conversation_id",activeDm).order("created_at").limit(250);
+ if(error)return toast(error.message);
+ const ids=[...new Set((data||[]).map(x=>x.sender_id))],people=ids.length?await db.from("profiles").select("id,username,avatar_url,role,is_verified,vip_until").in("id",ids):{data:[]},map=Object.fromEntries((people.data||[]).map(x=>[x.id,x]));
+ const box=$("#messages");if(!box)return;
+ box.innerHTML=(data||[]).map(m=>'<article class="message '+(m.sender_id===S.session.user.id?'own-message':'')+'">'+avatar(map[m.sender_id])+'<div><div class="meta"><b>'+esc(map[m.sender_id]?.username||"Member")+'</b>'+badges(map[m.sender_id])+'<time>'+new Date(m.created_at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})+'</time></div><p>'+esc(m.body)+'</p></div></article>').join("")||'<p class="empty">This is the beginning of your conversation.</p>';
+ $("#feed").scrollTop=$("#feed").scrollHeight;
+}
+async function sendDm(e){e.preventDefault();const input=$("#body"),body=input.value.trim();if(!body||!activeDm)return;const {error}=await db.from("dm_messages").insert({conversation_id:activeDm,sender_id:S.session.user.id,body});if(error)toast(error.message);else input.value=""}
+function createGroupModal(){
+ modal('<small class="eyebrow">PRIVATE COMMUNITY</small><h2>Create a private group</h2><p class="muted">Only people with your invite code can join.</p><form id="create-group-form"><label>Group name<input id="private-group-name" maxlength="48" minlength="2" required placeholder="The inner circle"></label><label>Description<input id="private-group-description" maxlength="180" placeholder="A private place for your people"></label><button class="primary">Create group</button></form>');
+ $("#create-group-form").onsubmit=async e=>{e.preventDefault();const {data,error}=await db.rpc("morrow_create_private_group",{p_name:$("#private-group-name").value.trim(),p_description:$("#private-group-description").value.trim()});if(error)return toast(error.message);$("#modal").innerHTML="";await loadSocialNav();const {data:room}=await db.from("chat_rooms").select("*").eq("id",data[0].room_id).single();if(room){modal('<small class="eyebrow">GROUP CREATED</small><h2>'+esc(room.name)+'</h2><p class="muted">Share this private invite code with people you want to add.</p><div class="group-invite-code">'+esc(data[0].invite_code)+'</div><button id="copy-group-code" class="primary">Copy invite code</button><button id="open-new-group" class="plain">Open group</button>');$("#copy-group-code").onclick=()=>navigator.clipboard.writeText(data[0].invite_code).then(()=>toast("Invite code copied."));$("#open-new-group").onclick=()=>{ $("#modal").innerHTML="";openGroup(room)}}}
+}
+function openGroup(room){
+ activeGroup=room.id;activeDm=null;activeDmPeer=null;S.room=room;showChatHeader(room.name,"Private group · invite-only","group");showChatBody("Message "+room.name+"…");$("#composer").onsubmit=send;loadMessages();
+ const header=$(".main header");if(header&&!$("#group-code-display")){const btn=document.createElement("button");btn.id="group-code-display";btn.className="profile-head";btn.textContent="Invite code";btn.onclick=()=>modal('<small class="eyebrow">PRIVATE GROUP</small><h2>Invite code</h2><div class="group-invite-code">'+esc(room.invite_code||"Owner only")+'</div><p class="muted">Anyone with this code can join.</p>');header.querySelector(".head-actions")?.prepend(btn)}
+}
+
 boot().catch(bootError);
 
-// Lightweight Persian localization. User choice is kept on this device.
-const faText={
-"Welcome back.":"خوش برگشتی.","Sign in to return to your community.":"برای ورود دوباره، وارد حسابت شو.",
-"Create your account.":"حساب بساز.","Choose a username and make this space yours.":"یه نام کاربری انتخاب کن و فضای خودت رو بساز.",
-"Sign in":"ورود","Create account":"ساخت حساب","New to Morrow?":"تازه به مورو اومدی؟","Already have an account?":"از قبل حساب داری؟",
-"Username":"نام کاربری","Password":"رمز عبور","At least 8 characters":"حداقل ۸ کاراکتر","Use 3–24 letters, numbers or underscores.":"نام کاربری باید ۳ تا ۲۴ حرف، عدد یا زیرخط باشه.",
-"Password must contain at least 8 characters.":"رمز عبور باید حداقل ۸ کاراکتر باشه.","Morrow":"مورو","COMMUNITY SPACE":"فضای جمعی",
-"YOUR CHANNELS":"کانال‌های تو","ONLINE NOW":"آنلاین‌ها","My profile":"پروفایل من","Where the community comes together":"جایی برای گپ و گفت اعضا",
-"THE BEGINNING OF SOMETHING GOOD":"شروع یه اتفاق خوب","Welcome to Morrow.":"به مورو خوش اومدی.",
-"This is the start of #general. Say hello and make yourself at home.":"اینجا کانال عمومی موروئه؛ یه سلام بده و راحت باش.",
-"Message #general":"پیام به کانال عمومی","Be kind. Keep it Morrow.":"هوای همدیگه رو داشته باشیم.",
-"MEMBERS":"اعضا","YOUR ACCOUNT":"حساب تو","Profile settings":"تنظیمات پروفایل",
-"Verified and VIP badges are granted by the Morrow owner. They cannot be enabled from your own profile.":"نشان تأیید و VIP رو مالک مورو می‌تونه به حسابت بده.",
-"Avatar image URL":"لینک تصویر پروفایل","Upload profile picture":"آپلود عکس پروفایل","About you":"درباره من",
-"Save profile":"ذخیره تغییرات","Sign out":"خروج از حساب","GROW THE COMMUNITY":"گسترش جمع مورو",
-"Invite people to Morrow":"دعوت به مورو","Share this link so others can join the community.":"این لینک رو برای بقیه بفرست تا وارد جمع مورو بشن.",
-"Copy invite link":"کپی لینک دعوت","MESSAGE TOOLS":"ابزار پیام","Quick insert":"درج سریع",
-"Choose an emoji to add it to your message.":"یه ایموجی انتخاب کن تا به پیامت اضافه بشه.",
-"MORROW CONTROL CENTER":"مدیریت مورو","Community management":"مدیریت اعضا",
-"Manage verification and VIP access.":"نشان تأیید و دسترسی VIP اعضا رو مدیریت کن."
-};
-function applyLanguage(){
- const fa=localStorage.getItem("morrow-language")==="fa";
- document.documentElement.lang=fa?"fa":"en";
- document.documentElement.dir=fa?"rtl":"ltr";
- document.body.classList.toggle("fa-mode",fa);
- const walk=root=>{const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=w.nextNode()){const raw=n.nodeValue,trim=raw.trim();if(!trim)continue;if(fa&&faText[trim])n.nodeValue=raw.replace(trim,faText[trim]);else if(!fa){const en=Object.entries(faText).find(([,v])=>v===trim)?.[0];if(en)n.nodeValue=raw.replace(trim,en);}}};
- walk(document.body);
- const btn=document.querySelector("#language-toggle");if(btn){const label=fa?"English":"فارسی";if(btn.textContent!==label)btn.textContent=label;}
-}
-function installLanguageToggle(){
- const b=document.querySelector("#language-toggle");if(b&&!b.dataset.ready){b.dataset.ready="1";b.onclick=()=>{localStorage.setItem("morrow-language",localStorage.getItem("morrow-language")==="fa"?"en":"fa");location.reload()};}
- applyLanguage();
-}
-// Language setup runs explicitly after each view is rendered; no global DOM observer.
-installLanguageToggle();
+// Morrow interface language is English-only.
+document.documentElement.lang="en";document.documentElement.dir="ltr";
