@@ -201,6 +201,7 @@ async function loadSocialNav(){
  $("#dm-nav-list").querySelectorAll("[data-dm]").forEach(b=>b.onclick=()=>openDm(peerMap[b.dataset.peer],b.dataset.dm));
 }
 async function openGeneral(){
+ $("#general-nav")?.classList.add("active");
  activeDm=null;activeDmPeer=null;activeGroup=null;S.room=window.__morrowGeneralRoom;
  if(window.__morrowDmChannel){db.removeChannel(window.__morrowDmChannel);window.__morrowDmChannel=null}
  if(window.__morrowGroupChannel){db.removeChannel(window.__morrowGroupChannel);window.__morrowGroupChannel=null}
@@ -270,7 +271,7 @@ async function openDm(peer,knownId=null){
  const a=[S.session.user.id,peer.id].sort();let conv;
  if(knownId){const q=await db.from("dm_conversations").select("*").eq("id",knownId).single();if(q.error)return toast(q.error.message);conv=q.data}
  else{let q=await db.from("dm_conversations").select("*").eq("user_a",a[0]).eq("user_b",a[1]).maybeSingle();if(q.error)return toast(q.error.message);if(!q.data)q=await db.from("dm_conversations").insert({user_a:a[0],user_b:a[1]}).select().single();if(q.error)return toast(q.error.message);conv=q.data}
- activeDm=conv.id;activeDmPeer=peer;activeGroup=null;S.room=null;
+ activeDm=conv.id;activeDmPeer=peer;activeGroup=null;S.room=null;$("#general-nav")?.classList.remove("active");
  showChatHeader(peer.username,"Private conversation · only you and "+peer.username,"dm");showChatBody("Message "+peer.username+"…");clearReply();
  await loadDmMessages();$("#composer").onsubmit=sendDm;
  $("#dm-nav-list")?.querySelectorAll("[data-dm]").forEach(x=>x.classList.toggle("selected",x.dataset.dm===conv.id));
@@ -295,7 +296,7 @@ function createGroupModal(){
  $("#create-group-form").onsubmit=async e=>{e.preventDefault();const {data,error}=await db.rpc("morrow_create_private_group",{p_name:$("#private-group-name").value.trim(),p_description:$("#private-group-description").value.trim()});if(error)return toast(error.message);$("#modal").innerHTML="";await loadSocialNav();const {data:room}=await db.from("chat_rooms").select("*").eq("id",data[0].room_id).single();if(room){modal('<small class="eyebrow">GROUP CREATED</small><h2>'+esc(room.name)+'</h2><p class="muted">Share this private invite code with people you want to add.</p><div class="group-invite-code">'+esc(data[0].invite_code)+'</div><button id="copy-group-code" class="primary">Copy invite code</button><button id="open-new-group" class="plain">Open group</button>');$("#copy-group-code").onclick=()=>navigator.clipboard.writeText(data[0].invite_code).then(()=>toast("Invite code copied."));$("#open-new-group").onclick=()=>{ $("#modal").innerHTML="";openGroup(room)}}}
 }
 function openGroup(room){
- activeGroup=room.id;activeDm=null;activeDmPeer=null;S.room=room;clearReply();
+ activeGroup=room.id;activeDm=null;activeDmPeer=null;S.room=room;$("#general-nav")?.classList.remove("active");clearReply();
  if(window.__morrowGroupChannel)db.removeChannel(window.__morrowGroupChannel);
  window.__morrowGroupChannel=db.channel("group-"+room.id).on("postgres_changes",{event:"*",schema:"public",table:"messages",filter:"room_id=eq."+room.id},loadMessages).subscribe();
  showChatHeader(room.name,"Private group · invite-only","group");showChatBody("Message "+room.name+"…");$("#composer").onsubmit=send;loadMessages();
