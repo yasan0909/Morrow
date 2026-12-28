@@ -401,3 +401,25 @@ body.fa-mode .treasury-head,body.fa-mode .treasury-panel{text-align:right}body.f
 @keyframes horse-ice-aura{0%,100%{opacity:.25;transform:scale(.94)}50%{opacity:.9;transform:scale(1.08)}}
 @keyframes horse-petal-aura{0%,100%{opacity:.25;transform:rotate(-3deg)}50%{opacity:.85;transform:rotate(3deg)}}
 @media(max-width:650px){.horse-card-image{min-height:170px;max-height:220px}.horse-stage{min-height:240px}.horse-stage .horse-art-frame{min-height:240px}}
+
+/* Individual signature motion for the first ten horse collectibles */
+.horse-stage-horse-bat .horse-preview-image{animation:horse-bat-flight 3.2s ease-in-out infinite;filter:drop-shadow(0 0 18px #9b4dff99)}
+.horse-stage-horse-gold .horse-preview-image{animation:horse-gold-rise 3.8s ease-in-out infinite;filter:drop-shadow(0 0 22px #ffc44d99)}
+.horse-stage-horse-ramadan .horse-preview-image{animation:horse-moon-drift 5s ease-in-out infinite;filter:drop-shadow(0 0 18px #739bff88)}
+.horse-stage-horse-gladiator .horse-preview-image{animation:horse-war-pulse 2.1s ease-in-out infinite;filter:drop-shadow(0 0 20px #ed623f88)}
+.horse-stage-horse-monochrome .horse-preview-image{animation:horse-mist-drift 6s ease-in-out infinite;filter:grayscale(1) drop-shadow(0 0 16px #e4e6ed77)}
+.horse-stage-horse-ice .horse-preview-image{animation:horse-ice-shimmer 3.1s ease-in-out infinite;filter:drop-shadow(0 0 22px #6acbff99)}
+.horse-stage-horse-emerald .horse-preview-image{animation:horse-spirit-rise 3.6s ease-in-out infinite;filter:drop-shadow(0 0 22px #39e6ac99)}
+.horse-stage-horse-sakura .horse-preview-image{animation:horse-petal-sway 4.3s ease-in-out infinite;filter:drop-shadow(0 0 20px #ff9fcf99)}
+.horse-stage-horse-royal .horse-preview-image{animation:horse-royal-turn 4.8s ease-in-out infinite;filter:drop-shadow(0 0 22px #a76bff99)}
+.horse-stage-horse-celestial .horse-preview-image{animation:horse-halo-rise 4s ease-in-out infinite;filter:drop-shadow(0 0 24px #ffe4a199)}
+@keyframes horse-bat-flight{0%,100%{transform:translateY(3px) rotate(-1deg) scale(1)}50%{transform:translateY(-13px) rotate(1deg) scale(1.035)}}
+@keyframes horse-gold-rise{0%,100%{transform:translateY(0) scale(1);filter:brightness(1)}50%{transform:translateY(-9px) scale(1.025);filter:brightness(1.22)}}
+@keyframes horse-moon-drift{0%,100%{transform:translate(-3px,2px)}50%{transform:translate(4px,-8px)}}
+@keyframes horse-war-pulse{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-5px) scale(1.035)}}
+@keyframes horse-mist-drift{0%,100%{transform:translateX(-4px);opacity:.9}50%{transform:translateX(5px);opacity:1}}
+@keyframes horse-ice-shimmer{0%,100%{transform:translateY(0) scale(1);filter:brightness(1)}50%{transform:translateY(-8px) scale(1.02);filter:brightness(1.28)}}
+@keyframes horse-spirit-rise{0%,100%{transform:translateY(2px) rotate(-1deg)}50%{transform:translateY(-11px) rotate(1deg)}}
+@keyframes horse-petal-sway{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-7px) rotate(1.5deg)}}
+@keyframes horse-royal-turn{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-7px) rotate(1deg)}}
+@keyframes horse-halo-rise{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-10px) scale(1.02)}}
