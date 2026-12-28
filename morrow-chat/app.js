@@ -227,7 +227,7 @@ async function loadSocialNav(){
 
 }
 async function openGeneral(){
- activeJarvis=false;
+ activeJarvis=false;$("#jarvis-nav")?.classList.remove("active");
  closeChatSidebar();
  $(".channels")?.classList.remove("mobile-nav-open");
  $("#general-nav")?.classList.add("active");
