@@ -352,3 +352,19 @@ body.fa-mode .treasury-head,body.fa-mode .treasury-panel{text-align:right}body.f
  body.morrow-chat-subpage .rail{display:none!important}
  body.morrow-chat-subpage .layout{grid-template-columns:minmax(0,1fr)!important}
 }
+
+/* Horse collectible art: full-body render fallback and real GLB stage */
+.horse-real-fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 12px 22px #0008);pointer-events:none}
+.horse-real-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.horse-art-frame{display:flex;align-items:center;justify-content:center;position:relative;width:100%;height:100%;min-height:110px;overflow:hidden;border-radius:inherit;background:radial-gradient(ellipse at 50% 70%,#7666ec2b,transparent 65%)}
+.horse-art-img{width:100%;height:100%;max-height:180px;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 10px 18px #0009)}
+.horse-art-horse-gold .horse-art-img,.horse-art-horse-royal .horse-art-img{filter:sepia(.55) saturate(1.7) hue-rotate(350deg) drop-shadow(0 10px 18px #f4ba4b66)}
+.horse-art-horse-bat .horse-art-img,.horse-art-horse-shadow .horse-art-img{filter:brightness(.58) saturate(1.5) hue-rotate(235deg) drop-shadow(0 10px 18px #9d54ff88)}
+.horse-art-horse-ice .horse-art-img,.horse-art-horse-snow .horse-art-img{filter:saturate(.75) hue-rotate(165deg) brightness(1.12) drop-shadow(0 10px 18px #62caff88)}
+.horse-art-horse-emerald .horse-art-img,.horse-art-horse-jade .horse-art-img{filter:hue-rotate(95deg) saturate(1.6) drop-shadow(0 10px 18px #36e9a688)}
+.horse-art-horse-monochrome .horse-art-img,.horse-art-horse-chess .horse-art-img{filter:grayscale(1) contrast(1.1) drop-shadow(0 10px 18px #cbd1dd66)}
+.horse-art-horse-rose .horse-art-img,.horse-art-horse-sakura .horse-art-img,.horse-art-horse-valentine .horse-art-img{filter:hue-rotate(300deg) saturate(1.15) drop-shadow(0 10px 18px #ff8fc766)}
+.horse-art-horse-lava .horse-art-img,.horse-art-horse-magma .horse-art-img,.horse-art-horse-halloween .horse-art-img{filter:sepia(.35) saturate(1.8) hue-rotate(330deg) drop-shadow(0 10px 18px #ff783d77)}
+.horse-art-horse-ramadan .horse-art-img,.horse-art-horse-celestial .horse-art-img,.horse-art-horse-moon .horse-art-img{filter:hue-rotate(190deg) saturate(1.25) drop-shadow(0 10px 18px #8aa8ff88)}
+.horse-preview-modal .horse-stage,.gift-detail-3d{position:relative;overflow:hidden}
+@media(max-width:650px){.horse-art-frame{min-height:94px}.horse-art-img{max-height:145px}}
