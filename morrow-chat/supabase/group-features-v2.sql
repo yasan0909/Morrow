@@ -46,6 +46,8 @@ begin
  end loop;
 end; $$;
 revoke all on function private.morrow_new_group_code() from public,anon,authenticated;
+create unique index if not exists chat_rooms_invite_code_unique on public.chat_rooms(invite_code) where invite_code is not null;
+update public.chat_rooms set invite_code=private.morrow_new_group_code() where room_type='private';
 
 create or replace function public.morrow_create_private_group(p_name text,p_description text default '')
 returns table(room_id uuid,invite_code text)
