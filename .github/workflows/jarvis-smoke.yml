@@ -1,4 +1,4 @@
-name: Jarvis Worker Smoke Test (routing isolation)
+name: Jarvis Worker Smoke Test (trivial probe)
 
 on:
   push:
