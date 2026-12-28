@@ -440,3 +440,4 @@ body.fa-mode .treasury-head,body.fa-mode .treasury-panel{text-align:right}body.f
 input,textarea,[contenteditable=true]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
 button,.message{ -webkit-tap-highlight-color:transparent}
 @media(max-width:650px){.channels.mobile-nav-open{display:flex;position:fixed;z-index:15;left:54px;top:0;bottom:0;width:min(285px,calc(100vw - 54px));box-shadow:18px 0 55px #0009}.message-image{max-height:280px}}
+.send svg{width:18px;height:18px;display:block;margin:auto;transition:transform .2s ease}.send:active svg{transform:translate(2px,-2px) rotate(8deg)}.send{display:grid;place-items:center}.message-image{cursor:zoom-in}
