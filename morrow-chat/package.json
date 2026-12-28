@@ -3,13 +3,14 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "build:web": "node -e \"const fs=require('fs');fs.rmSync('www',{recursive:true,force:true});fs.cpSync('.', 'www',{recursive:true,filter:(s)=>!s.includes('/node_modules')&&!s.includes('/android')&&!s.includes('/www')&&!s.endsWith('package-lock.json')})\""
+    "build:web": "node -e \"const fs=require('fs');fs.rmSync('www',{recursive:true,force:true});fs.cpSync('.', 'www',{recursive:true,filter:(s)=>!s.split(/[\\\\/]/).some(p=>['node_modules','android','www','.git'].includes(p))&&!s.endsWith('package-lock.json')})\""
   },
   "dependencies": {
     "@capacitor/android": "^7.4.3",
     "@capacitor/core": "^7.4.3"
   },
   "devDependencies": {
-    "@capacitor/cli": "^7.4.3"
+    "@capacitor/cli": "^7.4.3",
+    "typescript": "^5.8.3"
   }
 }
