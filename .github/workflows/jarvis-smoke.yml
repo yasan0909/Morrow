@@ -1,0 +1,30 @@
+name: Jarvis Worker Smoke Test
+
+on:
+  push:
+    paths:
+      - ".github/workflows/jarvis-smoke.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  health:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Jarvis Worker health endpoint
+        shell: bash
+        run: |
+          set -euo pipefail
+          URL="https://morrow-jarvis.breezy-haven-a557.workers.dev/health"
+          echo "Checking $URL"
+          curl --silent --show-error --location --max-time 25             --dump-header /tmp/jarvis-headers.txt             --output /tmp/jarvis-body.json             --write-out 'HTTP_STATUS=%{http_code}\n'             "$URL" | tee /tmp/jarvis-status.txt
+          cat /tmp/jarvis-headers.txt
+          cat /tmp/jarvis-body.json
+          STATUS="$(sed -n 's/^HTTP_STATUS=//p' /tmp/jarvis-status.txt | tail -n 1)"
+          test "$STATUS" = "200"
+          grep -q '"status":"online"' /tmp/jarvis-body.json
+          grep -q '"aiBinding":true' /tmp/jarvis-body.json
+          grep -q '"supabaseUrl":true' /tmp/jarvis-body.json
+          grep -q '"supabaseKey":true' /tmp/jarvis-body.json
