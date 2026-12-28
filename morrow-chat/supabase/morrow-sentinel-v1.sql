@@ -50,7 +50,13 @@ create table if not exists private.morrow_sentinel_config(
 insert into private.morrow_sentinel_config(id,sentinel_user_id,shared_secret)
 select 1,p.id,'__SET_SENTINEL_SHARED_SECRET__'
 from public.profiles p where p.username='MorrowSentinel'
-on conflict(id) do update set sentinel_user_id=excluded.sentinel_user_id;
+on conflict(id) do update
+set sentinel_user_id = excluded.sentinel_user_id,
+    shared_secret = case
+      when excluded.shared_secret <> '__SET_SENTINEL_SHARED_SECRET__'
+        then excluded.shared_secret
+      else private.morrow_sentinel_config.shared_secret
+    end;
 
 create table if not exists private.morrow_sentinel_queue(
  id uuid primary key default gen_random_uuid(),
