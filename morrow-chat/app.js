@@ -126,7 +126,19 @@ async function loadMessages(){
  box.innerHTML=S.messages.length?S.messages.map(m=>{const p=m.profile||{},owner=p.role==="admin",vip=p.vip_until&&new Date(p.vip_until)>new Date();return '<article class="message '+(owner?"owner-message":vip?"vip-message":"")+'" data-message-id="'+m.id+'">'+avatar(p).replace('class="avatar"','class="avatar" data-profile-id="'+m.user_id+'"')+'<div><div class="meta"><b data-profile-id="'+m.user_id+'" class="message-author">'+esc(displayName(p))+'</b>'+badges(p)+'<time>'+new Date(m.created_at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})+'</time>'+(m.edited_at?'<time>edited</time>':"")+'</div>'+(m.reply?'<button class="message-reply-context" data-jump="'+m.reply_to+'"><b>↪ '+esc(m.reply.username)+'</b><span>'+esc(m.reply.body.slice(0,120))+'</span></button>':"")+'<p>'+esc(m.body)+'</p>'+(m.attachment_url?'<img class="message-image" src="'+esc(m.attachment_url)+'" alt="'+esc(m.attachment_name||"Shared image")+'">':"")+'<div class="actions"><button data-reply="'+m.id+'">Reply</button>'+(m.user_id===S.session.user.id?'<button data-edit="'+m.id+'">Edit</button>':"")+(S.me.role==="admin"?'<button data-delete="'+m.id+'">Delete</button>':"")+'</div></div></article>'}).join(""):'<p class="empty">No messages yet. Start the conversation.</p>';
  bindMessageActions(box,S.messages,false);$("#feed").scrollTop=$("#feed").scrollHeight;
 }
-async function send(e){e.preventDefault();const input=$("#body"),body=input.value.trim();if(!body||!S.room)return;const row={room_id:S.room.id,user_id:S.session.user.id,body};if(replyTarget?.id)row.reply_to=replyTarget.id;const {error}=await db.from("messages").insert(row);if(error)toast(error.message);else{input.value="";clearReply()}}
+async function send(e){
+ e.preventDefault();
+ const input=$("#body"),body=input.value.trim();if(!body||!S.room)return;
+ const pendingReply=replyTarget;
+ const row={room_id:S.room.id,user_id:S.session.user.id,body};
+ if(pendingReply?.id)row.reply_to=pendingReply.id;
+ const {data,error}=await db.from("messages").insert(row).select("id").single();
+ if(error)return toast(error.message);
+ input.value="";clearReply();
+ const mentionsJarvis=/(^|[^a-z0-9_])@?jarvis\\b/i.test(body);
+ const repliesToJarvis=!!(pendingReply&&String(pendingReply.username||"").toLowerCase()==="jarvis");
+ if(mentionsJarvis||repliesToJarvis)await requestJarvisAutoReply("general",data.id);
+}
 async function editMessage(id){const m=S.messages.find(x=>x.id===id),body=prompt("Edit message",m.body);if(body===null||!body.trim())return;const {error}=await db.from("messages").update({body:body.trim(),edited_at:new Date().toISOString()}).eq("id",id);if(error)toast(error.message);else loadMessages()}
 async function deleteMessage(id){if(!confirm("Delete this message?"))return;const {error}=await db.rpc("admin_delete_message",{target_message:id});if(error)toast(error.message);else loadMessages()}
 async function baseLoadPeople(){const [{data:p},{data:o}]=await Promise.all([db.from("profiles").select("id,username,display_name,is_ai,role,is_verified,is_banned,vip_until,avatar_url").order("username").limit(300),db.from("online_presence").select("user_id").gte("last_seen",new Date(Date.now()-90000).toISOString())]);S.people=p||[];const ids=new Set((o||[]).map(x=>x.user_id));S.people.filter(x=>x.is_ai).forEach(x=>ids.add(x.id));const count=ids.size;if($("#online-count"))$("#online-count").textContent=count;if($("#online-head"))$("#online-head").textContent=count+" online";if($("#member-count"))$("#member-count").textContent=S.people.length;if($("#online-list"))$("#online-list").innerHTML=S.people.filter(x=>ids.has(x.id)).map(x=>'<div class="person" data-profile-id="'+x.id+'">'+avatar(x)+'<span>'+esc(displayName(x))+'</span>'+badges(x)+'</div>').join("");if($("#member-list"))$("#member-list").innerHTML=S.people.map(x=>'<div class="person" data-profile-id="'+x.id+'">'+avatar(x)+'<span>'+esc(displayName(x))+'</span>'+badges(x)+'</div>').join("")}
@@ -323,7 +335,50 @@ async function loadDmMessages(){
  box.innerHTML=messages.map(m=>{const p=m.profile,owner=p.role==="admin",vip=p.vip_until&&new Date(p.vip_until)>new Date();return '<article class="message '+(m.sender_id===S.session.user.id?"own-message ":"")+(owner?"owner-message":vip?"vip-message":"")+'" data-message-id="'+m.id+'">'+avatar(p).replace('class="avatar"','class="avatar" data-profile-id="'+m.sender_id+'"')+'<div><div class="meta"><b data-profile-id="'+m.sender_id+'" class="message-author">'+esc(displayName(p))+'</b>'+badges(p)+'<time>'+new Date(m.created_at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})+'</time></div>'+(m.reply?'<button class="message-reply-context" data-jump="'+m.reply_to+'"><b>↪ '+esc(m.reply.username)+'</b><span>'+esc(m.reply.body.slice(0,120))+'</span></button>':"")+'<p>'+esc(m.body)+'</p>'+(m.attachment_url?'<img class="message-image" src="'+esc(m.attachment_url)+'" alt="'+esc(m.attachment_name||"Shared image")+'">':"")+'<div class="actions"><button data-reply="'+m.id+'">Reply</button></div></div></article>'}).join("")||'<p class="empty">This is the beginning of your conversation.</p>';
  bindMessageActions(box,messages,true);$("#feed").scrollTop=$("#feed").scrollHeight;
 }
-async function sendDm(e){e.preventDefault();const input=$("#body"),body=input.value.trim();if(!body||!activeDm)return;const row={conversation_id:activeDm,sender_id:S.session.user.id,body};if(replyTarget?.id)row.reply_to=replyTarget.id;const {error}=await db.from("dm_messages").insert(row);if(error)toast(error.message);else{input.value="";clearReply()}}
+
+const jarvisAutoReplyPending=new Set();
+async function requestJarvisAutoReply(scope,sourceMessageId){
+ if(jarvisAutoReplyPending.has(sourceMessageId))return;
+ jarvisAutoReplyPending.add(sourceMessageId);
+ try{
+  const {data:jarvis,error:jarvisError}=await db.from("profiles").select("id,username,is_ai").eq("username","Jarvis").eq("is_ai",true).maybeSingle();
+  if(jarvisError||!jarvis)throw new Error("Jarvis AI profile is not configured.");
+  let history=[];
+  if(scope==="general"){
+   const {data,error}=await db.from("messages").select("id,user_id,body,created_at").eq("room_id",S.room.id).in("user_id",[S.session.user.id,jarvis.id]).order("created_at",{ascending:true}).limit(12);
+   if(error)throw error;
+   history=(data||[]).map(m=>({role:m.user_id===jarvis.id?"assistant":"user",content:m.body}));
+  }else{
+   const {data,error}=await db.from("dm_messages").select("id,sender_id,body,created_at").eq("conversation_id",activeDm).in("sender_id",[S.session.user.id,jarvis.id]).order("created_at",{ascending:true}).limit(12);
+   if(error)throw error;
+   history=(data||[]).map(m=>({role:m.sender_id===jarvis.id?"assistant":"user",content:m.body}));
+  }
+  if(!history.length||history[history.length-1].role!=="user")throw new Error("Could not prepare the conversation for Jarvis.");
+  const sessionResult=await db.auth.getSession(),token=sessionResult.data?.session?.access_token;
+  if(!token)throw new Error("Your Morrow session expired. Sign in again.");
+  const response=await fetch(cfg.jarvisApiUrl||"https://morrow-jarvis.breezy-haven-a557.workers.dev/chat",{
+   method:"POST",headers:{"content-type":"application/json","authorization":"Bearer "+token},body:JSON.stringify({messages:history})
+  });
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(result.error||"Jarvis could not respond.");
+  const reply=String(result.reply||"").trim();if(!reply)throw new Error("Jarvis returned an empty reply.");
+  const saved=await db.rpc("morrow_jarvis_post_message",{p_scope:scope,p_source_message:sourceMessageId,p_content:reply});
+  if(saved.error)throw saved.error;
+  if(scope==="general"&&S.room)await loadMessages();
+  if(scope==="dm"&&activeDm)await loadDmMessages();
+ }catch(error){console.error("Jarvis auto-reply failed:",error);toast(error.message||"Jarvis is temporarily unavailable.");}
+ finally{jarvisAutoReplyPending.delete(sourceMessageId)}
+}
+async function sendDm(e){
+ e.preventDefault();
+ const input=$("#body"),body=input.value.trim();if(!body||!activeDm)return;
+ const row={conversation_id:activeDm,sender_id:S.session.user.id,body};
+ if(replyTarget?.id)row.reply_to=replyTarget.id;
+ const {data,error}=await db.from("dm_messages").insert(row).select("id").single();
+ if(error)return toast(error.message);
+ input.value="";clearReply();
+ if(activeDmPeer?.is_ai||String(activeDmPeer?.username||"").toLowerCase()==="jarvis")await requestJarvisAutoReply("dm",data.id);
+}
 
 async function openJarvis(){
  activeJarvis=true;activeDm=null;activeDmPeer=null;activeGroup=null;S.room=null;
