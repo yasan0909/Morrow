@@ -245,7 +245,7 @@ function showChatHeader(title,sub,kind){
 }
 function showChatBody(placeholder){const feed=$("#feed");if(feed)feed.innerHTML='<div id="messages"></div>';const form=$("#composer");if(form){const input=$("#body");input.placeholder=placeholder;}}
 function giftArt(slug,label=""){
- if(String(slug).startsWith("horse-"))return '<span class="horse-art-frame horse-art-'+esc(slug)+'"><img class="horse-art-img" src="https://mint.gg/free-3d-models/png/cartoon-horse.png?v=2026-12-18" alt="'+esc(label||"Collectible horse")+'" loading="lazy"></span>';
+ if(String(slug).startsWith("horse-"))return '<span class="horse-art-frame horse-art-'+esc(slug)+'"><img class="horse-art-img" src="./assets/horses/'+esc(slug)+'.webp" alt="'+esc(label||"Collectible horse")+'" loading="lazy"></span>';
  const art={
   "ice-cream":'<path d="M50 46 L72 90 Q75 96 68 98 L32 98 Q25 96 28 90 L50 46Z" fill="#d7a66e"/><path d="M25 47 C18 23 43 12 55 27 C72 12 91 34 77 51 C72 67 34 68 25 47Z" fill="#ff75bf" stroke="#ffe0f1" stroke-width="3"/><path d="M37 29l5 4m16-9 5 5m8 16 4 4" stroke="#fff" stroke-width="4" stroke-linecap="round"/>',
   "horse":'<path d="M25 84 Q17 52 38 38 L35 17 52 31 68 20 73 43 Q88 53 78 82 L66 87 59 67 44 69 39 89Z" fill="#b87942" stroke="#f4c18c" stroke-width="3"/><path d="M36 40L28 21 47 31M62 36L75 20 72 43" fill="#70452e"/><circle cx="64" cy="50" r="3" fill="#17131a"/>',
