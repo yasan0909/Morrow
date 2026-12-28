@@ -56,6 +56,8 @@ begin
 
     if position('@jarvis' in lower(v_body)) = 0
        and position('jarvis' in lower(v_body)) = 0
+       and position('جارویس' in v_body) = 0
+       and position('جرویس' in v_body) = 0
        and not exists (
          select 1 from public.messages
          where id = v_reply and user_id = v_jarvis
