@@ -39,7 +39,7 @@ async function imageData(env,item){
 function score(answer){const n=Number(answer?.noul);return Number.isFinite(n)?n:0;}
 async function classify(env,item){
  const media=await imageData(env,item);
- if(media?.unsupported)return {status:"skipped",reason:null,sexual:0,violence:0};
+ if(media?.unsupported&&!String(item.body||"").trim())return {status:"skipped",reason:null,sexual:0,violence:0};
  if(!String(item.body||"").trim()&&!media?.dataUrl)return {status:"processed",reason:null,sexual:0,violence:0};
  const result=await env.AI.run(MODEL,{
   model:"clef-2",
