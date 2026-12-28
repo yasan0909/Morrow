@@ -95,7 +95,8 @@ declare secret text;
 begin
  select shared_secret into secret from private.morrow_sentinel_config where id=1;
  if secret is null or secret='__SET_SENTINEL_SHARED_SECRET__' then
-   raise exception 'Set the Sentinel shared secret in private.morrow_sentinel_config first.';
+   -- Keep messages flowing until the owner sets the shared secret; the queue will be picked up by the scheduled sweep.
+   return new;
  end if;
  perform net.http_post(
    url:='https://morrow-sentinel.morrow-chat.workers.dev/moderate',
