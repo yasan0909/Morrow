@@ -1,4 +1,3 @@
-window.__morrowAppLoaded=true;
 const cfg=window.MORROW_CONFIG||{};
 let db=null,clientInit=null;
 async function initClient(){
