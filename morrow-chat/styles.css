@@ -423,3 +423,20 @@ body.fa-mode .treasury-head,body.fa-mode .treasury-panel{text-align:right}body.f
 @keyframes horse-petal-sway{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-7px) rotate(1.5deg)}}
 @keyframes horse-royal-turn{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-7px) rotate(1deg)}}
 @keyframes horse-halo-rise{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-10px) scale(1.02)}}
+
+/* Morrow chat update */
+.message-image{display:block;width:min(100%,360px);max-height:360px;object-fit:contain;border-radius:13px;border:1px solid #ffffff18;margin:9px 0;background:#0d0f14}
+.social-nav-head{display:flex;align-items:center;gap:6px;padding:18px 14px 7px;color:#818899;font-size:9px;font-weight:800;letter-spacing:.13em}
+.social-nav-head span{flex:1}
+.social-nav-head button{width:24px;height:24px;border-radius:7px;background:#ffffff0b;color:#b9afff;font-size:16px}
+#group-nav-list{padding:0 7px}
+.group-nav-icon{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;background:#7666ec22;color:#b9afff;font-weight:800}
+.social-nav-item{width:100%;display:flex;align-items:center;gap:9px;padding:7px;border-radius:9px;background:transparent;text-align:left;color:#c7cbd4}
+.social-nav-item.selected,.social-nav-item:hover{background:#ffffff0b}
+.dm-nav-copy{min-width:0;display:grid;gap:3px}
+.dm-nav-copy b{font-size:10px;overflow:hidden;text-overflow:ellipsis}
+.dm-nav-copy small{font-size:8px;color:#858d9d}
+.message,.welcome,.person,.modal,.main header,.channels{ -webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,[contenteditable=true]{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+button,.message{ -webkit-tap-highlight-color:transparent}
+@media(max-width:650px){.channels.mobile-nav-open{display:flex;position:fixed;z-index:15;left:54px;top:0;bottom:0;width:min(285px,calc(100vw - 54px));box-shadow:18px 0 55px #0009}.message-image{max-height:280px}}
