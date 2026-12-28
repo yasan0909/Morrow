@@ -1,4 +1,4 @@
-name: Jarvis Worker Smoke Test
+name: Jarvis Worker Smoke Test (binding isolation)
 
 on:
   push:
