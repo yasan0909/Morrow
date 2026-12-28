@@ -368,3 +368,36 @@ body.fa-mode .treasury-head,body.fa-mode .treasury-panel{text-align:right}body.f
 .horse-art-horse-ramadan .horse-art-img,.horse-art-horse-celestial .horse-art-img,.horse-art-horse-moon .horse-art-img{filter:hue-rotate(190deg) saturate(1.25) drop-shadow(0 10px 18px #8aa8ff88)}
 .horse-preview-modal .horse-stage,.gift-detail-3d{position:relative;overflow:hidden}
 @media(max-width:650px){.horse-art-frame{min-height:94px}.horse-art-img{max-height:145px}}
+
+/* Morrow 10-piece fantasy horse art collection */
+.horse-card-art{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 70%,#7666ec30,transparent 68%),#11121b}
+.horse-card-image{display:block;width:100%;height:100%;min-height:220px;max-height:300px;object-fit:contain;object-position:center center;animation:horse-idle-float 4s ease-in-out infinite;filter:drop-shadow(0 10px 24px #0008)}
+.horse-card:nth-child(2n) .horse-card-image{animation-delay:-1.7s}
+.horse-preview-image{display:block;width:100%;height:100%;max-height:100%;object-fit:contain;animation:horse-idle-float 3.8s ease-in-out infinite;filter:drop-shadow(0 12px 30px #0009)}
+.gift-detail-3d{display:block;width:100%;height:230px;object-fit:contain;animation:horse-idle-float 4s ease-in-out infinite;filter:drop-shadow(0 10px 22px #0009)}
+.horse-art-img{display:block;width:100%;height:100%;max-height:170px;object-fit:contain;object-position:center;filter:drop-shadow(0 8px 18px #0009)}
+.horse-art-frame{display:flex;align-items:center;justify-content:center;width:100%;min-height:130px;overflow:hidden}
+.horse-stage{min-height:270px}
+.horse-stage .horse-art-motion{position:absolute;inset:0;display:grid;place-items:center;animation:horse-idle-float 3.8s ease-in-out infinite}
+.horse-stage .horse-art-frame{height:100%;min-height:270px}
+.horse-stage .horse-art-img{max-height:100%;width:100%;object-fit:contain}
+.horse-effect-layer{position:absolute;inset:0;pointer-events:none;opacity:.65;background:radial-gradient(circle at 50% 48%,var(--horse-glow,#a78bfa)22,transparent 58%);mix-blend-mode:screen;animation:horse-aura 2.8s ease-in-out infinite}
+.effect-horse-bat .horse-effect-layer{--horse-glow:#a855f7;background:radial-gradient(circle at 50% 45%,#a855f755,transparent 58%);animation:horse-bat-aura 2.2s ease-in-out infinite}
+.effect-horse-gold .horse-effect-layer{--horse-glow:#fbbf24;background:radial-gradient(circle at 50% 50%,#fbbf2444,transparent 55%);animation:horse-gold-aura 3s ease-in-out infinite}
+.effect-horse-ramadan .horse-effect-layer{--horse-glow:#60a5fa;background:radial-gradient(circle at 50% 40%,#60a5fa44,transparent 55%);animation:horse-aura 4s ease-in-out infinite}
+.effect-horse-gladiator .horse-effect-layer{--horse-glow:#ef4444;background:radial-gradient(circle at 50% 60%,#ef444444,transparent 60%);animation:horse-ember-aura 1.8s ease-in-out infinite}
+.effect-horse-monochrome .horse-effect-layer{background:radial-gradient(circle at 50% 50%,#e5e7eb44,transparent 55%);animation:horse-mist-aura 5s ease-in-out infinite}
+.effect-horse-ice .horse-effect-layer{background:radial-gradient(circle at 50% 50%,#60a5fa55,transparent 58%);animation:horse-ice-aura 2.5s ease-in-out infinite}
+.effect-horse-emerald .horse-effect-layer{background:radial-gradient(circle at 50% 50%,#10b98155,transparent 58%);animation:horse-ember-aura 2.7s ease-in-out infinite}
+.effect-horse-sakura .horse-effect-layer{background:radial-gradient(circle at 50% 50%,#f9a8d455,transparent 58%);animation:horse-petal-aura 3.5s ease-in-out infinite}
+.effect-horse-royal .horse-effect-layer{background:radial-gradient(circle at 50% 50%,#a855f755,transparent 58%);animation:horse-gold-aura 3.2s ease-in-out infinite}
+.effect-horse-celestial .horse-effect-layer{background:radial-gradient(circle at 50% 50%,#fef3c755,transparent 58%);animation:horse-aura 4.2s ease-in-out infinite}
+@keyframes horse-idle-float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-7px) scale(1.015)}}
+@keyframes horse-aura{0%,100%{opacity:.35;transform:scale(.92) rotate(0)}50%{opacity:.85;transform:scale(1.08) rotate(4deg)}}
+@keyframes horse-bat-aura{0%,100%{opacity:.3;transform:scale(.9) rotate(-5deg)}50%{opacity:.95;transform:scale(1.12) rotate(7deg)}}
+@keyframes horse-gold-aura{0%,100%{opacity:.3;filter:brightness(.9)}50%{opacity:.9;filter:brightness(1.5)}}
+@keyframes horse-ember-aura{0%,100%{opacity:.25;transform:translateY(5px) scale(.96)}50%{opacity:.8;transform:translateY(-7px) scale(1.05)}}
+@keyframes horse-mist-aura{0%,100%{opacity:.2;transform:translateX(-4px)}50%{opacity:.7;transform:translateX(5px)}}
+@keyframes horse-ice-aura{0%,100%{opacity:.25;transform:scale(.94)}50%{opacity:.9;transform:scale(1.08)}}
+@keyframes horse-petal-aura{0%,100%{opacity:.25;transform:rotate(-3deg)}50%{opacity:.85;transform:rotate(3deg)}}
+@media(max-width:650px){.horse-card-image{min-height:170px;max-height:220px}.horse-stage{min-height:240px}.horse-stage .horse-art-frame{min-height:240px}}
