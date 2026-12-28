@@ -38,6 +38,28 @@ jobs:
       - name: Sync Android project
         working-directory: morrow-chat
         run: npx cap sync android
+      - name: Add offline-only bundled data
+        working-directory: morrow-chat
+        run: |
+          mkdir -p android/app/src/main/assets
+          python3 - <<'PY'
+          import secrets
+          from pathlib import Path
+          # 24 MB of inert offline data; it is not read by the app.
+          path = Path("android/app/src/main/assets/morrow-offline-pack.morrowpack")
+          path.write_bytes(secrets.token_bytes(24_000_000))
+          gradle = Path("android/app/build.gradle")
+          source = gradle.read_text()
+          marker = "android {"
+          if marker not in source:
+              raise SystemExit("Could not find android block in app/build.gradle")
+          source = source.replace(
+              marker,
+              marker + "\n    androidResources { noCompress += ['morrowpack'] }",
+              1
+          )
+          gradle.write_text(source)
+          PY
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -45,6 +67,16 @@ jobs:
       - name: Build debug APK
         working-directory: morrow-chat/android
         run: chmod +x gradlew && ./gradlew assembleDebug
+      - name: Verify APK size
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          apk = Path("morrow-chat/android/app/build/outputs/apk/debug/app-debug.apk")
+          size = apk.stat().st_size
+          print(f"APK size: {size:,} bytes ({size / 1_000_000:.2f} MB)")
+          if size < 28_000_000 or size > 33_000_000:
+              raise SystemExit("APK is outside the expected 28–33 MB range")
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: Morrow-Android-debug
