@@ -135,7 +135,7 @@ async function send(e){
  const {data,error}=await db.from("messages").insert(row).select("id").single();
  if(error)return toast(error.message);
  input.value="";clearReply();
- const mentionsJarvis=/(^|[^a-z0-9_])@?jarvis\\b/i.test(body);
+ const mentionsJarvis=/(^|[^a-z0-9_])@?jarvis(?:$|[^a-z0-9_])/i.test(body);
  const repliesToJarvis=!!(pendingReply&&String(pendingReply.username||"").toLowerCase()==="jarvis");
  if(mentionsJarvis||repliesToJarvis)await requestJarvisAutoReply("general",data.id);
 }
