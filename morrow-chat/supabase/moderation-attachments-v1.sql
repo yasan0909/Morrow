@@ -14,9 +14,12 @@ create table if not exists public.user_blocks(
 );
 alter table public.user_blocks enable row level security;
 drop policy if exists "users read own blocks" on public.user_blocks;
+drop policy if exists "users read own blocks" on public.user_blocks;
 create policy "users read own blocks" on public.user_blocks for select to authenticated using(blocker_id=auth.uid());
 drop policy if exists "users add own blocks" on public.user_blocks;
+drop policy if exists "users add own blocks" on public.user_blocks;
 create policy "users add own blocks" on public.user_blocks for insert to authenticated with check(blocker_id=auth.uid() and blocked_id<>auth.uid());
+drop policy if exists "users remove own blocks" on public.user_blocks;
 drop policy if exists "users remove own blocks" on public.user_blocks;
 create policy "users remove own blocks" on public.user_blocks for delete to authenticated using(blocker_id=auth.uid());
 grant select,insert,delete on public.user_blocks to authenticated;
@@ -34,12 +37,15 @@ insert into storage.buckets(id,name,public,file_size_limit,allowed_mime_types)
 values('chat-attachments','chat-attachments',true,5242880,array['image/png','image/jpeg','image/webp','image/gif'])
 on conflict(id) do update set public=true,file_size_limit=5242880,allowed_mime_types=array['image/png','image/jpeg','image/webp','image/gif'];
 drop policy if exists "Morrow chat images upload own" on storage.objects;
+drop policy if exists "Morrow chat images upload own" on storage.objects;
 create policy "Morrow chat images upload own" on storage.objects for insert to authenticated
 with check(bucket_id='chat-attachments' and (storage.foldername(name))[1]=auth.uid()::text);
+drop policy if exists "Morrow chat images update own" on storage.objects;
 drop policy if exists "Morrow chat images update own" on storage.objects;
 create policy "Morrow chat images update own" on storage.objects for update to authenticated
 using(bucket_id='chat-attachments' and (storage.foldername(name))[1]=auth.uid()::text)
 with check(bucket_id='chat-attachments' and (storage.foldername(name))[1]=auth.uid()::text);
+drop policy if exists "Morrow chat images delete own" on storage.objects;
 drop policy if exists "Morrow chat images delete own" on storage.objects;
 create policy "Morrow chat images delete own" on storage.objects for delete to authenticated
 using(bucket_id='chat-attachments' and (storage.foldername(name))[1]=auth.uid()::text);
@@ -59,11 +65,13 @@ grant execute on function public.morrow_admin_set_ban(uuid,boolean,text) to auth
 -- Replace earlier permissive policies so blocks and bans are enforced by the database.
 drop policy if exists "members read messages" on public.messages;
 drop policy if exists "members send as themselves" on public.messages;
+drop policy if exists "Morrow members read visible messages" on public.messages;
 create policy "Morrow members read visible messages" on public.messages for select to authenticated using(
  (not exists(select 1 from public.user_blocks b where b.blocker_id=auth.uid() and b.blocked_id=messages.user_id))
  and (exists(select 1 from public.chat_rooms r where r.id=messages.room_id and r.is_public=true)
       or exists(select 1 from public.group_members gm where gm.room_id=messages.room_id and gm.user_id=auth.uid()))
 );
+drop policy if exists "Morrow members send allowed messages" on public.messages;
 create policy "Morrow members send allowed messages" on public.messages for insert to authenticated with check(
  user_id=auth.uid() and deleted_at is null
  and exists(select 1 from public.profiles p where p.id=auth.uid() and not p.is_banned)
@@ -73,10 +81,12 @@ create policy "Morrow members send allowed messages" on public.messages for inse
 
 drop policy if exists "participants read dm conversations" on public.dm_conversations;
 drop policy if exists "participants create dm conversations" on public.dm_conversations;
+drop policy if exists "Morrow participants read unblocked dms" on public.dm_conversations;
 create policy "Morrow participants read unblocked dms" on public.dm_conversations for select to authenticated using(
  auth.uid() in (user_a,user_b)
  and not exists(select 1 from public.user_blocks b where (b.blocker_id=user_a and b.blocked_id=user_b) or (b.blocker_id=user_b and b.blocked_id=user_a))
 );
+drop policy if exists "Morrow participants create unblocked dms" on public.dm_conversations;
 create policy "Morrow participants create unblocked dms" on public.dm_conversations for insert to authenticated with check(
  auth.uid() in (user_a,user_b)
  and exists(select 1 from public.profiles p where p.id=auth.uid() and not p.is_banned)
@@ -84,11 +94,13 @@ create policy "Morrow participants create unblocked dms" on public.dm_conversati
 );
 drop policy if exists "participants read dm messages" on public.dm_messages;
 drop policy if exists "participants send dm messages" on public.dm_messages;
+drop policy if exists "Morrow participants read dm messages" on public.dm_messages;
 create policy "Morrow participants read dm messages" on public.dm_messages for select to authenticated using(
  exists(select 1 from public.dm_conversations c where c.id=conversation_id and auth.uid() in (c.user_a,c.user_b))
  and not exists(select 1 from public.user_blocks b join public.dm_conversations c on c.id=dm_messages.conversation_id
  where (b.blocker_id=c.user_a and b.blocked_id=c.user_b) or (b.blocker_id=c.user_b and b.blocked_id=c.user_a))
 );
+drop policy if exists "Morrow participants send dm messages" on public.dm_messages;
 create policy "Morrow participants send dm messages" on public.dm_messages for insert to authenticated with check(
  sender_id=auth.uid()
  and exists(select 1 from public.profiles p where p.id=auth.uid() and not p.is_banned)
@@ -110,9 +122,11 @@ create table if not exists public.group_members(
 );
 alter table public.group_members enable row level security;
 drop policy if exists "group members can see own memberships" on public.group_members;
+drop policy if exists "group members can see own memberships" on public.group_members;
 create policy "group members can see own memberships" on public.group_members for select to authenticated using(user_id=auth.uid());
 grant select on public.group_members to authenticated;
 drop policy if exists "members read rooms" on public.chat_rooms;
+drop policy if exists "Morrow members read rooms" on public.chat_rooms;
 create policy "Morrow members read rooms" on public.chat_rooms for select to authenticated using(
  is_public=true or exists(select 1 from public.group_members gm where gm.room_id=chat_rooms.id and gm.user_id=auth.uid())
 );
@@ -158,9 +172,12 @@ update public.gift_catalog set active=false;
 insert into public.gift_catalog(slug,name,description,icon,rarity,price,sort_order,collectible,art_key,model_name) values('emerald-steed','Emerald Steed','A spectral emerald horse with a living flame mane.','♞','legendary',100,1,true,'emerald-steed','Emerald Steed') on conflict(slug) do update set name=excluded.name,description=excluded.description,icon=excluded.icon,rarity=excluded.rarity,price=excluded.price,active=true,collectible=true,art_key=excluded.art_key,model_name=excluded.model_name;
 insert into public.star_wallets(user_id,balance) select id,case when role='admin' then 0 else 100 end from public.profiles on conflict(user_id) do nothing;
 alter table public.star_wallets enable row level security;alter table public.gift_catalog enable row level security;alter table public.user_gifts enable row level security;
-drop policy if exists "read own wallet" on public.star_wallets;create policy "read own wallet" on public.star_wallets for select to authenticated using(user_id=auth.uid());
-drop policy if exists "read active gift catalog" on public.gift_catalog;create policy "read active gift catalog" on public.gift_catalog for select to authenticated using(active=true);
-drop policy if exists "members view gift collections" on public.user_gifts;create policy "members view gift collections" on public.user_gifts for select to authenticated using(true);
+drop policy if exists "read own wallet" on public.star_wallets;drop policy if exists "read own wallet" on public.star_wallets;
+create policy "read own wallet" on public.star_wallets for select to authenticated using(user_id=auth.uid());
+drop policy if exists "read active gift catalog" on public.gift_catalog;drop policy if exists "read active gift catalog" on public.gift_catalog;
+create policy "read active gift catalog" on public.gift_catalog for select to authenticated using(active=true);
+drop policy if exists "members view gift collections" on public.user_gifts;drop policy if exists "members view gift collections" on public.user_gifts;
+create policy "members view gift collections" on public.user_gifts for select to authenticated using(true);
 grant select on public.star_wallets,public.gift_catalog,public.user_gifts to authenticated;
 create or replace function public.morrow_stars_balance() returns bigint language plpgsql stable security definer set search_path=public as $$
 declare b bigint;begin if auth.uid() is null then raise exception 'Authentication required';end if;if exists(select 1 from public.profiles where id=auth.uid() and role='admin') then return 9223372036854775807;end if;select balance into b from public.star_wallets where user_id=auth.uid();return coalesce(b,0);end;$$;
