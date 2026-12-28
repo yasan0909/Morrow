@@ -137,7 +137,7 @@ async function send(e){
  input.value="";clearReply();
  const mentionsJarvis=/(^|[^a-z0-9_])@?jarvis(?:$|[^a-z0-9_])/i.test(body);
  const repliesToJarvis=!!(pendingReply&&String(pendingReply.username||"").toLowerCase()==="jarvis");
- if(mentionsJarvis||repliesToJarvis)await requestJarvisAutoReply("general",data.id);
+ if(mentionsJarvis||repliesToJarvis)await requestJarvisAutoReply("general",data.id,S.room.id);
 }
 async function editMessage(id){const m=S.messages.find(x=>x.id===id),body=prompt("Edit message",m.body);if(body===null||!body.trim())return;const {error}=await db.from("messages").update({body:body.trim(),edited_at:new Date().toISOString()}).eq("id",id);if(error)toast(error.message);else loadMessages()}
 async function deleteMessage(id){if(!confirm("Delete this message?"))return;const {error}=await db.rpc("admin_delete_message",{target_message:id});if(error)toast(error.message);else loadMessages()}
@@ -337,19 +337,22 @@ async function loadDmMessages(){
 }
 
 const jarvisAutoReplyPending=new Set();
-async function requestJarvisAutoReply(scope,sourceMessageId){
+async function requestJarvisAutoReply(scope,sourceMessageId,contextId){
  if(jarvisAutoReplyPending.has(sourceMessageId))return;
  jarvisAutoReplyPending.add(sourceMessageId);
+ const chatId=contextId||(scope==="general"?S.room?.id:activeDm);
  try{
-  const {data:jarvis,error:jarvisError}=await db.from("profiles").select("id,username,is_ai").eq("username","Jarvis").eq("is_ai",true).maybeSingle();
-  if(jarvisError||!jarvis)throw new Error("Jarvis AI profile is not configured.");
+  if(!chatId)throw new Error("The conversation is no longer available. Reopen it and try again.");
+  const {data:jarvis,error:jarvisError}=await db.from("profiles").select("id,username,is_ai").ilike("username","jarvis").eq("is_ai",true).maybeSingle();
+  if(jarvisError)throw jarvisError;
+  if(!jarvis)throw new Error("Jarvis AI profile is not configured.");
   let history=[];
   if(scope==="general"){
-   const {data,error}=await db.from("messages").select("id,user_id,body,created_at").eq("room_id",S.room.id).in("user_id",[S.session.user.id,jarvis.id]).order("created_at",{ascending:true}).limit(12);
+   const {data,error}=await db.from("messages").select("id,user_id,body,created_at").eq("room_id",chatId).in("user_id",[S.session.user.id,jarvis.id]).order("created_at",{ascending:true}).limit(12);
    if(error)throw error;
    history=(data||[]).map(m=>({role:m.user_id===jarvis.id?"assistant":"user",content:m.body}));
   }else{
-   const {data,error}=await db.from("dm_messages").select("id,sender_id,body,created_at").eq("conversation_id",activeDm).in("sender_id",[S.session.user.id,jarvis.id]).order("created_at",{ascending:true}).limit(12);
+   const {data,error}=await db.from("dm_messages").select("id,sender_id,body,created_at").eq("conversation_id",chatId).in("sender_id",[S.session.user.id,jarvis.id]).order("created_at",{ascending:true}).limit(12);
    if(error)throw error;
    history=(data||[]).map(m=>({role:m.sender_id===jarvis.id?"assistant":"user",content:m.body}));
   }
@@ -360,24 +363,25 @@ async function requestJarvisAutoReply(scope,sourceMessageId){
    method:"POST",headers:{"content-type":"application/json","authorization":"Bearer "+token},body:JSON.stringify({messages:history})
   });
   const result=await response.json().catch(()=>({}));
-  if(!response.ok)throw new Error(result.error||"Jarvis could not respond.");
+  if(!response.ok)throw new Error(result.error||("Jarvis request failed ("+response.status+")."));
   const reply=String(result.reply||"").trim();if(!reply)throw new Error("Jarvis returned an empty reply.");
   const saved=await db.rpc("morrow_jarvis_post_message",{p_scope:scope,p_source_message:sourceMessageId,p_content:reply});
   if(saved.error)throw saved.error;
-  if(scope==="general"&&S.room)await loadMessages();
-  if(scope==="dm"&&activeDm)await loadDmMessages();
- }catch(error){console.error("Jarvis auto-reply failed:",error);toast(error.message||"Jarvis is temporarily unavailable.");}
+  if(scope==="general"&&S.room?.id===chatId)await loadMessages();
+  if(scope==="dm"&&activeDm===chatId)await loadDmMessages();
+ }catch(error){console.error("Jarvis auto-reply failed:",{scope,sourceMessageId,error});toast("Jarvis: "+(error.message||"temporarily unavailable."));}
  finally{jarvisAutoReplyPending.delete(sourceMessageId)}
 }
 async function sendDm(e){
  e.preventDefault();
- const input=$("#body"),body=input.value.trim();if(!body||!activeDm)return;
- const row={conversation_id:activeDm,sender_id:S.session.user.id,body};
+ const input=$("#body"),body=input.value.trim(),conversationId=activeDm,peer=activeDmPeer;
+ if(!body||!conversationId)return;
+ const row={conversation_id:conversationId,sender_id:S.session.user.id,body};
  if(replyTarget?.id)row.reply_to=replyTarget.id;
  const {data,error}=await db.from("dm_messages").insert(row).select("id").single();
  if(error)return toast(error.message);
  input.value="";clearReply();
- if(activeDmPeer?.is_ai||String(activeDmPeer?.username||"").toLowerCase()==="jarvis")await requestJarvisAutoReply("dm",data.id);
+ if(peer?.is_ai||String(peer?.username||"").toLowerCase()==="jarvis")await requestJarvisAutoReply("dm",data.id,conversationId);
 }
 
 async function openJarvis(){
@@ -410,10 +414,11 @@ async function sendJarvis(e){
  if(content.length>2500)return toast("Message is too long.");
  const sendButton=$("#composer .send");if(sendButton)sendButton.disabled=true;
  input.value="";
- const inserted=await db.from("jarvis_messages").insert({user_id:S.session.user.id,role:"user",content}).select("id,role,content,created_at").single();
- if(inserted.error){if(sendButton)sendButton.disabled=false;input.value=content;return toast(inserted.error.message)}
- jarvisMessages.push(inserted.data);jarvisThinking=true;renderJarvisMessages();
+ jarvisThinking=true;renderJarvisMessages();
  try{
+  const inserted=await db.from("jarvis_messages").insert({user_id:S.session.user.id,role:"user",content}).select("id,role,content,created_at").single();
+  if(inserted.error)throw inserted.error;
+  jarvisMessages.push(inserted.data);renderJarvisMessages();
   const sessionResult=await db.auth.getSession();
   const token=sessionResult.data?.session?.access_token;
   if(!token)throw new Error("Your Morrow session expired. Sign in again.");
@@ -422,13 +427,16 @@ async function sendJarvis(e){
    method:"POST",headers:{"content-type":"application/json","authorization":"Bearer "+token},body:JSON.stringify({messages:history})
   });
   const result=await response.json().catch(()=>({}));
-  if(!response.ok)throw new Error(result.error||"Jarvis could not respond.");
+  if(!response.ok)throw new Error(result.error||("Jarvis request failed ("+response.status+")."));
   const reply=String(result.reply||"").trim();if(!reply)throw new Error("Jarvis returned an empty reply.");
   const saved=await db.rpc("morrow_jarvis_save_reply",{p_content:reply});
-  if(saved.error){jarvisMessages.push({role:"assistant",content:reply,created_at:new Date().toISOString()});toast("Reply received, but it could not be saved.");}
-  else await loadJarvisMessages();
- }catch(error){toast(error.message||"Jarvis is temporarily unavailable.");}
- finally{jarvisThinking=false;if(sendButton)sendButton.disabled=false;renderJarvisMessages();input.focus();}
+  if(saved.error)throw saved.error;
+  await loadJarvisMessages();
+ }catch(error){
+  console.error("Jarvis dedicated chat failed:",error);
+  toast("Jarvis: "+(error.message||"temporarily unavailable."));
+  await loadJarvisMessages();
+ }finally{jarvisThinking=false;if(sendButton)sendButton.disabled=false;renderJarvisMessages();input.focus();}
 }
 
 function joinGroupModal(){modal('<small class="eyebrow">JOIN A PRIVATE GROUP</small><h2>Enter invite code</h2><form id="join-group-form"><label>Invite code<input id="group-invite-input" maxlength="24" required></label><button class="primary">Join group</button></form>');$("#join-group-form").onsubmit=async e=>{e.preventDefault();const {data:id,error}=await db.rpc("morrow_join_private_group",{p_code:$("#group-invite-input").value.trim()});if(error)return toast(error.message);const {data:r,error:re}=await db.from("chat_rooms").select("*").eq("id",id).single();if(re)return toast(re.message);$("#modal").innerHTML="";await loadSocialNav();openGroup(r)}}
