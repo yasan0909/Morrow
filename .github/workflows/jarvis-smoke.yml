@@ -31,3 +31,4 @@ jobs:
           }
           check "Jarvis" "https://morrow-jarvis.breezy-haven-a557.workers.dev/health"
           check "Minimal probe" "https://morrow-jarvis-probe.breezy-haven-a557.workers.dev/health"
+          check "Existing bot Worker control" "https://siko-botmaker.breezy-haven-a557.workers.dev/"
