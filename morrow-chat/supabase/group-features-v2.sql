@@ -162,7 +162,7 @@ returns void language plpgsql security definer set search_path=public as $$
 declare r public.chat_rooms%rowtype;
 begin
  if auth.uid() is null then raise exception 'Authentication required'; end if;
- select * into r from public.chat_rooms c join public.messages m on m.room_id=c.id where m.id=p_message_id;
+ select c.* into r from public.chat_rooms c join public.messages m on m.room_id=c.id where m.id=p_message_id;
  if not found then raise exception 'Message not found'; end if;
  if r.slug='general' then
   if not exists(select 1 from public.profiles where id=auth.uid() and role='admin') then raise exception 'Only Morrow can pin General messages'; end if;
