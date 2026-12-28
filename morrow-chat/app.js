@@ -359,7 +359,7 @@ async function requestJarvisAutoReply(scope,sourceMessageId,contextId){
   if(!history.length||history[history.length-1].role!=="user")throw new Error("Could not prepare the conversation for Jarvis.");
   const sessionResult=await db.auth.getSession(),token=sessionResult.data?.session?.access_token;
   if(!token)throw new Error("Your Morrow session expired. Sign in again.");
-  const response=await fetch(cfg.jarvisApiUrl||"https://morrow-jarvis.breezy-haven-a557.workers.dev/chat",{
+  const response=await fetch(cfg.jarvisApiUrl||"https://morrow-jarvis.morrow-chat.workers.dev/chat",{
    method:"POST",headers:{"content-type":"application/json","authorization":"Bearer "+token},body:JSON.stringify({messages:history})
   });
   const result=await response.json().catch(()=>({}));
@@ -423,7 +423,7 @@ async function sendJarvis(e){
   const token=sessionResult.data?.session?.access_token;
   if(!token)throw new Error("Your Morrow session expired. Sign in again.");
   const history=jarvisMessages.slice(-12).map(m=>({role:m.role,content:m.content}));
-  const response=await fetch(cfg.jarvisApiUrl||"https://morrow-jarvis.breezy-haven-a557.workers.dev/chat",{
+  const response=await fetch(cfg.jarvisApiUrl||"https://morrow-jarvis.morrow-chat.workers.dev/chat",{
    method:"POST",headers:{"content-type":"application/json","authorization":"Bearer "+token},body:JSON.stringify({messages:history})
   });
   const result=await response.json().catch(()=>({}));
