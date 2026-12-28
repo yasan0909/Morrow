@@ -63,7 +63,7 @@ function authView(){ $("#app").innerHTML='<main class="auth"><div class="auth-ca
   }
  };
 }
-function baseShell(){const p=S.me;$("#app").innerHTML='<div class="layout"><aside class="rail"><div class="mark">M</div><i></i><button class="server" id="server-home" type="button" aria-label="Open Morrow chats">MC</button></aside><aside class="channels"><div class="workspace"><b>Morrow</b><small>COMMUNITY SPACE</small><button id="close-chat-sidebar" type="button" aria-label="Close chats">×</button></div><p class="section">CHATS</p><button class="channel general-channel active" id="general-nav"><span class="general-avatar">M<span>✦</span></span><span class="general-label"><b>General</b><small>Public community</small></span></button><button class="channel treasury-channel" id="treasury-nav"><span class="treasury-star">✦</span><span class="general-label"><b>Stars & Gifts</b><small>Your collection</small></span></button><div id="social-nav"><div class="social-nav-head"><span>DIRECT MESSAGES</span></div><div id="dm-nav-list"><p class="nav-empty">Your private chats will appear here</p></div><div class="social-nav-head"><span>GROUPS</span><button id="create-group-short" type="button">+</button><button id="join-group-short" type="button">↗</button></div><div id="group-nav-list"><p class="nav-empty">No groups yet</p></div></div><p class="section online-title">ONLINE NOW <span id="online-count">0</span></p><div id="online-list"></div><div class="dock">'+avatar(p)+'<div><b>'+esc(displayName(p))+'</b><small>'+(p.role==="admin"?"Community owner":"Online")+'</small></div>'+badges(p)+'<button id="profile">⚙</button></div></aside><main class="main"><header><button id="mobile-chat-menu" class="mobile-chat-menu" type="button" aria-label="Open chats">☰</button><div><b><span>#</span> general</b><small>Where the community comes together</small></div><div class="head-actions"><span id="online-head">0 online</span><button id="profile-head" class="profile-head" type="button">My profile</button>'+(p.role==="admin"?'<button id="admin">⚡ Manage</button>':"")+'</div></header><section class="feed" id="feed"><div class="welcome"><div>✦</div><section><small>THE BEGINNING OF SOMETHING GOOD</small><h2>Welcome to Morrow.</h2><p>This is the start of <b>#general</b>. Say hello and make yourself at home.</p></section></div><div id="messages"></div></section><footer><div id="reply-preview" hidden></div><form id="composer"><button type="button" class="add" id="add-menu" aria-label="More message options">＋</button><input id="body" maxlength="2000" placeholder="Message #general" autocomplete="off"><button class="send" aria-label="Send message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-5 16-3.5-6.5L4 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m11.5 13.5 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></form><small>Be kind. Keep it Morrow.</small></footer></main><aside class="members" id="members"><b>MEMBERS <span id="member-count">0</span></b><div id="member-list"></div></aside><div id="modal"></div></div>';$("#composer").onsubmit=send;$("#profile").onclick=profileModal;$("#profile-head").onclick=profileModal;$("#add-menu").onclick=attachmentMenu;$("#admin")?.addEventListener("click",adminModal);$("#general-nav").onclick=openGeneral;$("#treasury-nav")?.addEventListener("click",()=>window.treasuryModal?.());$("#create-group-short")?.addEventListener("click",createGroupModal);$("#join-group-short")?.addEventListener("click",joinGroupModal);}
+function baseShell(){const p=S.me;$("#app").innerHTML='<div class="layout"><aside class="rail"><div class="mark">M</div><i></i><button class="server" id="server-home" type="button" aria-label="Open Morrow chats">MC</button></aside><aside class="channels"><div class="workspace"><b>Morrow</b><small>COMMUNITY SPACE</small><button id="close-chat-sidebar" type="button" aria-label="Close chats">×</button></div><p class="section">CHATS</p><button class="channel general-channel active" id="general-nav"><span class="general-avatar">M<span>✦</span></span><span class="general-label"><b>General</b><small>Public community</small></span></button><button class="channel treasury-channel" id="treasury-nav"><span class="treasury-star">✦</span><span class="general-label"><b>Stars & Gifts</b><small>Your collection</small></span></button><button class="channel jarvis-channel" id="jarvis-nav"><span class="jarvis-nav-orb">AI</span><span class="general-label"><b>Jarvis AI</b><small>Official Morrow AI · Online</small></span><i class="jarvis-online-dot"></i></button><div id="social-nav"><div class="social-nav-head"><span>DIRECT MESSAGES</span></div><div id="dm-nav-list"><p class="nav-empty">Your private chats will appear here</p></div><div class="social-nav-head"><span>GROUPS</span><button id="create-group-short" type="button">+</button><button id="join-group-short" type="button">↗</button></div><div id="group-nav-list"><p class="nav-empty">No groups yet</p></div></div><p class="section online-title">ONLINE NOW <span id="online-count">0</span></p><div id="online-list"></div><div class="dock">'+avatar(p)+'<div><b>'+esc(displayName(p))+'</b><small>'+(p.role==="admin"?"Community owner":"Online")+'</small></div>'+badges(p)+'<button id="profile">⚙</button></div></aside><main class="main"><header><button id="mobile-chat-menu" class="mobile-chat-menu" type="button" aria-label="Open chats">☰</button><div><b><span>#</span> general</b><small>Where the community comes together</small></div><div class="head-actions"><span id="online-head">0 online</span><button id="profile-head" class="profile-head" type="button">My profile</button>'+(p.role==="admin"?'<button id="admin">⚡ Manage</button>':"")+'</div></header><section class="feed" id="feed"><div class="welcome"><div>✦</div><section><small>THE BEGINNING OF SOMETHING GOOD</small><h2>Welcome to Morrow.</h2><p>This is the start of <b>#general</b>. Say hello and make yourself at home.</p></section></div><div id="messages"></div></section><footer><div id="reply-preview" hidden></div><form id="composer"><button type="button" class="add" id="add-menu" aria-label="More message options">＋</button><input id="body" maxlength="2000" placeholder="Message #general" autocomplete="off"><button class="send" aria-label="Send message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-5 16-3.5-6.5L4 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m11.5 13.5 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></form><small>Be kind. Keep it Morrow.</small></footer></main><aside class="members" id="members"><b>MEMBERS <span id="member-count">0</span></b><div id="member-list"></div></aside><div id="modal"></div></div>';$("#composer").onsubmit=send;$("#profile").onclick=profileModal;$("#profile-head").onclick=profileModal;$("#add-menu").onclick=attachmentMenu;$("#admin")?.addEventListener("click",adminModal);$("#general-nav").onclick=openGeneral;$("#treasury-nav")?.addEventListener("click",()=>window.treasuryModal?.());$("#jarvis-nav")?.addEventListener("click",openJarvis);$("#create-group-short")?.addEventListener("click",createGroupModal);$("#join-group-short")?.addEventListener("click",joinGroupModal);}
 async function boot(sessionOverride=null){
  setBootStage("Connecting to Morrow…");
  await withTimeout(initClient(),"Supabase connection");
@@ -178,7 +178,7 @@ async function adminModal(){
  document.querySelectorAll(".admin-row").forEach(row=>row.querySelectorAll("button").forEach(b=>b.onclick=async()=>{b.disabled=true;const p=S.people.find(x=>x.id===row.dataset.id),kind=b.dataset.kind;if(kind==="ban"){const {error}=await db.rpc("morrow_admin_set_ban",{p_target_user:p.id,p_banned:!p.is_banned,p_reason:"Suspended by Morrow administrator"});if(error){toast(error.message);b.disabled=false}else{await loadPeople();adminModal()}return}const args={p_target_user:p.id,p_verified:kind==="verify"?!p.is_verified:p.is_verified,p_vip_days:kind==="vip"?(p.vip_until&&new Date(p.vip_until)>new Date()?0:30):-1};const {error}=await db.rpc("morrow_admin_set_badges",args);if(error){toast(error.message);b.disabled=false}else{await loadPeople();adminModal()}}));
 }
 /* MORROW SOCIAL + COLLECTIBLE UI */
-let activeDm=null,activeDmPeer=null,activeGroup=null;
+let activeDm=null,activeDmPeer=null,activeGroup=null,activeJarvis=false,jarvisMessages=[],jarvisThinking=false;
 function closeChatSidebar(){const panel=$(".channels");if(panel){panel.classList.remove("mobile-nav-open");panel.setAttribute("aria-hidden","true")}}
 function openChatSidebar(){const panel=$(".channels");if(!panel||$("#modal .backdrop"))return;panel.classList.add("mobile-nav-open");panel.setAttribute("aria-hidden","false")}
 function shell(){
@@ -227,6 +227,7 @@ async function loadSocialNav(){
 
 }
 async function openGeneral(){
+ activeJarvis=false;
  closeChatSidebar();
  $(".channels")?.classList.remove("mobile-nav-open");
  $("#general-nav")?.classList.add("active");
@@ -240,11 +241,16 @@ async function openGeneral(){
 function showChatHeader(title,sub,kind){
  document.body.classList.toggle("morrow-chat-subpage",kind!=="community");
  const h=$(".main header");if(!h)return;
- h.innerHTML='<div class="current-chat-title"><b><span>'+(kind==="dm"?"↗":"#")+'</span> '+esc(title)+'</b><small>'+esc(sub)+'</small></div><div class="head-actions"><button id="profile-head" class="profile-head" type="button">My profile</button><button id="back-community" class="profile-head">Community</button>'+(S.me?.role==="admin"?'<button id="admin">⚡ Manage</button>':'')+'</div>';
+ h.innerHTML='<div class="current-chat-title"><b><span>'+(kind==="dm"?"↗":kind==="ai"?"✦":"#")+'</span> '+esc(title)+'</b><small>'+esc(sub)+'</small></div><div class="head-actions"><button id="profile-head" class="profile-head" type="button">My profile</button><button id="back-community" class="profile-head">Community</button>'+(S.me?.role==="admin"?'<button id="admin">⚡ Manage</button>':'')+'</div>';
  $("#profile-head").onclick=profileModal;$("#admin")?.addEventListener("click",adminModal);
- $("#back-community").onclick=()=>{activeDm=null;activeDmPeer=null;activeGroup=null;S.room=window.__morrowGeneralRoom||S.room;shell();loadMessages();loadSocialNav()};
+ $("#back-community").onclick=()=>{activeDm=null;activeDmPeer=null;activeGroup=null;activeJarvis=false;S.room=window.__morrowGeneralRoom||S.room;shell();loadMessages();loadSocialNav()};
 }
-function showChatBody(placeholder){const feed=$("#feed");if(feed)feed.innerHTML='<div id="messages"></div>';const form=$("#composer");if(form){const input=$("#body");input.placeholder=placeholder;}}
+function showChatBody(placeholder,mode=null){
+ const feed=$("#feed");
+ if(feed)feed.innerHTML=mode==="ai"?'<section class="jarvis-hero"><div class="jarvis-hero-orb"><span>AI</span><i></i><i></i></div><div class="jarvis-hero-copy"><small>MORROW INTELLIGENCE</small><h2>Jarvis AI</h2><p>Official Morrow AI <span>·</span> <i></i> Always online</p></div></section><div id="messages" class="jarvis-messages"></div>':'<div id="messages"></div>';
+ const form=$("#composer");
+ if(form){const input=$("#body");input.placeholder=placeholder;const add=$("#add-menu");if(add)add.hidden=mode==="ai";const preview=$("#reply-preview");if(preview)preview.hidden=true;}
+}
 async function giftBackdrop(gift){
  const start=gift.backdrop_start_color||gift.background_hex||"#253b70";
  const end=gift.backdrop_edge_color||"#111a35";
@@ -294,6 +300,7 @@ async function publicProfile(userId){
 
 async function openDm(peer,knownId=null){
  if(!peer||peer.id===S.me.id)return;
+ activeJarvis=false;$("#jarvis-nav")?.classList.remove("active");
  const a=[S.session.user.id,peer.id].sort();let conv;
  if(knownId){const q=await db.from("dm_conversations").select("*").eq("id",knownId).single();if(q.error)return toast(q.error.message);conv=q.data}
  else{let q=await db.from("dm_conversations").select("*").eq("user_a",a[0]).eq("user_b",a[1]).maybeSingle();if(q.error)return toast(q.error.message);if(!q.data)q=await db.from("dm_conversations").insert({user_a:a[0],user_b:a[1]}).select().single();if(q.error)return toast(q.error.message);conv=q.data}
@@ -317,12 +324,65 @@ async function loadDmMessages(){
  bindMessageActions(box,messages,true);$("#feed").scrollTop=$("#feed").scrollHeight;
 }
 async function sendDm(e){e.preventDefault();const input=$("#body"),body=input.value.trim();if(!body||!activeDm)return;const row={conversation_id:activeDm,sender_id:S.session.user.id,body};if(replyTarget?.id)row.reply_to=replyTarget.id;const {error}=await db.from("dm_messages").insert(row);if(error)toast(error.message);else{input.value="";clearReply()}}
+
+async function openJarvis(){
+ activeJarvis=true;activeDm=null;activeDmPeer=null;activeGroup=null;S.room=null;
+ closeChatSidebar();$(".channels")?.classList.remove("mobile-nav-open");
+ $("#general-nav")?.classList.remove("active");
+ document.querySelectorAll("#dm-nav-list .social-nav-item").forEach(x=>x.classList.remove("selected"));
+ $("#jarvis-nav")?.classList.add("active");
+ if(window.__morrowDmChannel){db.removeChannel(window.__morrowDmChannel);window.__morrowDmChannel=null}
+ if(window.__morrowGroupChannel){db.removeChannel(window.__morrowGroupChannel);window.__morrowGroupChannel=null}
+ showChatHeader("Jarvis AI","Official Morrow AI · Always online","ai");
+ showChatBody("Message Jarvis…","ai");clearReply();
+ $("#composer").onsubmit=sendJarvis;
+ await loadJarvisMessages();
+}
+async function loadJarvisMessages(){
+ const {data,error}=await db.from("jarvis_messages").select("id,role,content,created_at").eq("user_id",S.session.user.id).order("created_at",{ascending:true}).limit(100);
+ if(error){toast("Jarvis chat database is not ready. Run the Jarvis SQL setup in Supabase.");console.error("Jarvis history:",error.message);return}
+ jarvisMessages=data||[];renderJarvisMessages();
+}
+function renderJarvisMessages(){
+ const box=$("#messages");if(!box||!activeJarvis)return;
+ box.innerHTML=(jarvisMessages.length?jarvisMessages.map(m=>'<article class="jarvis-row '+(m.role==="assistant"?"assistant":"user")+'">'+(m.role==="assistant"?'<div class="jarvis-message-mark">AI</div>':"")+'<div class="jarvis-bubble"><small>'+(m.role==="assistant"?"JARVIS AI":"YOU")+'</small><p>'+esc(m.content)+'</p><time>'+new Date(m.created_at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})+'</time></div></article>').join(""):'<div class="jarvis-empty"><span>✦</span><b>Start a conversation</b><p>Ask Jarvis about Morrow, coding, ideas, or anything you want to learn.</p></div>')+(jarvisThinking?'<div class="jarvis-row assistant"><div class="jarvis-message-mark">AI</div><div class="jarvis-bubble jarvis-typing"><small>JARVIS AI</small><span></span><span></span><span></span></div></div>':"");
+ const feed=$("#feed");if(feed)feed.scrollTop=feed.scrollHeight;
+}
+async function sendJarvis(e){
+ e.preventDefault();
+ if(jarvisThinking||!activeJarvis)return;
+ const input=$("#body"),content=input.value.trim();if(!content)return;
+ if(content.length>2500)return toast("Message is too long.");
+ const sendButton=$("#composer .send");if(sendButton)sendButton.disabled=true;
+ input.value="";
+ const inserted=await db.from("jarvis_messages").insert({user_id:S.session.user.id,role:"user",content}).select("id,role,content,created_at").single();
+ if(inserted.error){if(sendButton)sendButton.disabled=false;input.value=content;return toast(inserted.error.message)}
+ jarvisMessages.push(inserted.data);jarvisThinking=true;renderJarvisMessages();
+ try{
+  const sessionResult=await db.auth.getSession();
+  const token=sessionResult.data?.session?.access_token;
+  if(!token)throw new Error("Your Morrow session expired. Sign in again.");
+  const history=jarvisMessages.slice(-12).map(m=>({role:m.role,content:m.content}));
+  const response=await fetch(cfg.jarvisApiUrl||"https://morrow-jarvis.breezy-haven-a557.workers.dev/chat",{
+   method:"POST",headers:{"content-type":"application/json","authorization":"Bearer "+token},body:JSON.stringify({messages:history})
+  });
+  const result=await response.json().catch(()=>({}));
+  if(!response.ok)throw new Error(result.error||"Jarvis could not respond.");
+  const reply=String(result.reply||"").trim();if(!reply)throw new Error("Jarvis returned an empty reply.");
+  const saved=await db.rpc("morrow_jarvis_save_reply",{p_content:reply});
+  if(saved.error){jarvisMessages.push({role:"assistant",content:reply,created_at:new Date().toISOString()});toast("Reply received, but it could not be saved.");}
+  else await loadJarvisMessages();
+ }catch(error){toast(error.message||"Jarvis is temporarily unavailable.");}
+ finally{jarvisThinking=false;if(sendButton)sendButton.disabled=false;renderJarvisMessages();input.focus();}
+}
+
 function joinGroupModal(){modal('<small class="eyebrow">JOIN A PRIVATE GROUP</small><h2>Enter invite code</h2><form id="join-group-form"><label>Invite code<input id="group-invite-input" maxlength="24" required></label><button class="primary">Join group</button></form>');$("#join-group-form").onsubmit=async e=>{e.preventDefault();const {data:id,error}=await db.rpc("morrow_join_private_group",{p_code:$("#group-invite-input").value.trim()});if(error)return toast(error.message);const {data:r,error:re}=await db.from("chat_rooms").select("*").eq("id",id).single();if(re)return toast(re.message);$("#modal").innerHTML="";await loadSocialNav();openGroup(r)}}
 function createGroupModal(){
  modal('<small class="eyebrow">PRIVATE COMMUNITY</small><h2>Create a private group</h2><p class="muted">Only people with your invite code can join.</p><form id="create-group-form"><label>Group name<input id="private-group-name" maxlength="48" minlength="2" required placeholder="The inner circle"></label><label>Description<input id="private-group-description" maxlength="180" placeholder="A private place for your people"></label><button class="primary">Create group</button></form>');
  $("#create-group-form").onsubmit=async e=>{e.preventDefault();const {data,error}=await db.rpc("morrow_create_private_group",{p_name:$("#private-group-name").value.trim(),p_description:$("#private-group-description").value.trim()});if(error)return toast(error.message);$("#modal").innerHTML="";await loadSocialNav();const {data:room}=await db.from("chat_rooms").select("*").eq("id",data[0].room_id).single();if(room){modal('<small class="eyebrow">GROUP CREATED</small><h2>'+esc(room.name)+'</h2><p class="muted">Share this private invite code with people you want to add.</p><div class="group-invite-code">'+esc(data[0].invite_code)+'</div><button id="copy-group-code" class="primary">Copy invite code</button><button id="open-new-group" class="plain">Open group</button>');$("#copy-group-code").onclick=()=>navigator.clipboard.writeText(data[0].invite_code).then(()=>toast("Invite code copied."));$("#open-new-group").onclick=()=>{ $("#modal").innerHTML="";openGroup(room)}}}
 }
 function openGroup(room){
+ activeJarvis=false;$("#jarvis-nav")?.classList.remove("active");
  activeGroup=room.id;activeDm=null;activeDmPeer=null;S.room=room;closeChatSidebar();$("#general-nav")?.classList.remove("active");clearReply();
  if(window.__morrowGroupChannel)db.removeChannel(window.__morrowGroupChannel);
  window.__morrowGroupChannel=db.channel("group-"+room.id).on("postgres_changes",{event:"*",schema:"public",table:"messages",filter:"room_id=eq."+room.id},loadMessages).subscribe();
