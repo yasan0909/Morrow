@@ -150,15 +150,25 @@ export default {async fetch(request,env){
   if(!body||!Array.isArray(body.messages)||body.messages.length<1||body.messages.length>16)return json({error:"Send between 1 and 16 recent messages."},400,origin);
   const messages=[];let total=0;for(const item of body.messages){if(!item||(item.role!=="user"&&item.role!=="assistant")||typeof item.content!=="string")continue;const content=item.content.trim();if(!content||content.length>2500)return json({error:"Each message must be 1–2500 characters."},400,origin);total+=content.length;messages.push({role:item.role,content});}
   if(!messages.length||total>10000||messages[messages.length-1].role!=="user")return json({error:"Conversation is too long or invalid."},400,origin);
-  try{
-   let answer="";
-   for(let attempt=0;attempt<2&&!answer;attempt++){
-    const result=await env.AI.run("@cf/meta/llama-3.1-8b-instruct",{messages:[{role:"system",content:SYSTEM_PROMPT},...messages],max_tokens:1200,temperature:attempt===0?0.65:0.4});
+  const modelChain=["@cf/meta/llama-3.3-70b-instruct-fp8-fast","@cf/meta/llama-4-scout-17b-16e-instruct"];
+  let answer="";
+  let lastModelError=null;
+  for(const model of modelChain){
+   try{
+    const result=await env.AI.run(model,{messages:[{role:"system",content:SYSTEM_PROMPT},...messages],max_tokens:1000,temperature:0.55});
     answer=stripLinks(extractText(result));
-    if(!answer)console.error("Jarvis empty model output",{attempt,keys:Object.keys(result||{}),choiceKeys:Object.keys(result?.choices?.[0]?.message||{})});
+    if(answer){console.log("Jarvis inference succeeded",{model});break;}
+    lastModelError="empty model response";
+    console.error("Jarvis model returned no text",{model,keys:Object.keys(result||{}),choiceKeys:Object.keys(result?.choices?.[0]?.message||{})});
+   }catch(modelError){
+    lastModelError=String(modelError);
+    console.error("Jarvis model attempt failed",{model,error:lastModelError});
    }
-   if(!answer)return json({error:"مدل این بار پاسخ متنی تولید نکرد. دوباره امتحان کن."},502,origin);
-   return json({reply:answer},200,origin);
-  }catch(e){console.error("Jarvis AI call failed",String(e));return json({error:"موتور هوش مصنوعی موقتاً خطا داد. دوباره امتحان کن."},503,origin);}
+  }
+  if(!answer){
+   console.error("All Jarvis models failed",{lastError:lastModelError});
+   return json({error:"موتور هوش مصنوعی فعلاً پاسخ نداد. چند لحظه بعد دوباره امتحان کن."},503,origin);
+  }
+  return json({reply:answer},200,origin);
  }catch(e){console.error("Jarvis handler exception",String(e));return new Response("Jarvis internal error",{status:500,headers:{"content-type":"text/plain; charset=utf-8"}});}
 }};
