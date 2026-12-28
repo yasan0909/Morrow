@@ -13,18 +13,31 @@ alter table public.profiles add column if not exists display_name text;
 alter table public.profiles add column if not exists is_ai boolean not null default false;
 alter table public.profiles add column if not exists is_moderator boolean not null default false;
 
--- Create a non-login service identity that appears as a normal Morrow member.
-insert into auth.users(instance_id,id,aud,role,email,encrypted_password,email_confirmed_at,raw_app_meta_data,raw_user_meta_data,created_at,updated_at)
-select '00000000-0000-0000-0000-000000000000'::uuid,gen_random_uuid(),'authenticated','authenticated',
-       'morrow-sentinel@morrow.internal',crypt(gen_random_uuid()::text,gen_salt('bf')),now(),
-       '{"provider":"email","providers":["email"]}'::jsonb,
-       '{"username":"MorrowSentinel"}'::jsonb,now(),now()
-where not exists(select 1 from auth.users where lower(email)='morrow-sentinel@morrow.internal');
+-- Reuse the existing MorrowSentinel profile.
+-- Do not create an auth.users row here: handle_new_user() may try to insert
+-- the same username again and violate profiles_username_key.
+do $$
+declare
+  sentinel_id uuid;
+begin
+  select id into sentinel_id
+  from public.profiles
+  where lower(username) = lower('MorrowSentinel')
+  limit 1;
 
-insert into public.profiles(id,username,display_name,bio,is_ai,is_moderator,is_verified)
-select id,'MorrowSentinel','Morrow Sentinel','AI COMMUNITY MODERATOR',true,true,true
-from auth.users where lower(email)='morrow-sentinel@morrow.internal'
-on conflict(id) do update set display_name=excluded.display_name,bio=excluded.bio,is_ai=true,is_moderator=true,is_verified=true;
+  if sentinel_id is null then
+    raise exception 'MorrowSentinel profile was not found. Create the Sentinel account first, then rerun this migration.';
+  end if;
+
+  update public.profiles
+  set display_name = 'Morrow Sentinel',
+      bio = 'AI COMMUNITY MODERATOR',
+      is_ai = true,
+      is_moderator = true,
+      is_verified = true
+  where id = sentinel_id;
+end;
+$$;
 
 create schema if not exists private;
 revoke all on schema private from public,anon,authenticated;
