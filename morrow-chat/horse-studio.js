@@ -118,7 +118,7 @@ function build(el,slug){
    }
   });
   const box=new THREE.Box3().setFromObject(horse),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());
-  horse.position.sub(center);horse.scale.setScalar(1.75/Math.max(size.x,size.y,size.z));horse.position.y=.14;
+  const scale=1.75/Math.max(size.x,size.y,size.z);horse.scale.setScalar(scale);horse.position.set(-center.x*scale,-box.min.y*scale+.07,-center.z*scale);
   stage.add(horse);
   if(slug==="horse-bat")wings=addBatWings(stage,theme.glow);
   fallback.remove();
