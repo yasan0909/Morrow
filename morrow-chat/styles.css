@@ -563,3 +563,32 @@ body{font-family:var(--morrow-ui-font,"DM Sans",sans-serif)}
 .font-settings label{display:grid;gap:7px;color:#aab1bf;font-size:10px}
 .font-settings select{width:100%;padding:11px 12px;border:1px solid #303440;border-radius:10px;background:#171a21;color:#f5f6fa;font:inherit;font-size:12px}
 .font-settings small{color:#7e8797;font-size:9px}
+
+
+/* Morrow private group management and pinned messages */
+.morrow-pinned-panel{margin:8px 0 18px;padding:12px;border:1px solid #d5ad5b44;border-radius:12px;background:linear-gradient(120deg,#4a391c33,#1b2029)}
+.morrow-pinned-title{display:flex;justify-content:space-between;align-items:center;color:#e8c77d;font-size:9px;font-weight:900;letter-spacing:.14em;margin-bottom:8px}
+.morrow-pinned-title span{color:#aab5c2}
+.morrow-pinned-item{display:flex;flex-direction:column;gap:3px;width:100%;padding:8px 9px;margin-top:5px;border:1px solid #ffffff0d;border-radius:8px;background:#ffffff08;color:#e8edf5;text-align:left}
+.morrow-pinned-item b{font-size:10px;color:#e8c77d}.morrow-pinned-item span{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.morrow-is-pinned>div:not(.avatar){border-color:#c49b4c66!important}
+.morrow-pin-label{display:inline-flex;padding:2px 6px;border-radius:5px;background:#66501f55;color:#f1d38b;font-size:8px;font-weight:900}
+#group-settings-button{border-color:#62d9c355;color:#a8f3dc}
+.group-nav-photo{width:29px;height:29px;object-fit:cover;border-radius:9px;flex:none}
+.group-settings-form{display:grid;gap:10px;margin:12px 0}
+.group-settings-form label{display:grid;gap:6px;color:#aab5c2;font-size:10px}
+.group-settings-form input,.group-settings-form textarea{width:100%;padding:10px 11px;border:1px solid #ffffff20;border-radius:9px;background:#111722;color:#edf1f8;font:inherit}
+.group-settings-form textarea{min-height:65px;resize:vertical}
+.group-settings-section{margin-top:17px;padding-top:13px;border-top:1px solid #ffffff12}
+.group-settings-section h3{margin:0 0 9px;color:#9daabd;font-size:9px;letter-spacing:.15em}
+.group-settings-section>small{display:block;color:#8793a4;font-size:9px;line-height:1.6;margin-top:7px}
+.group-code-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.group-code-row code{flex:1;min-width:110px;padding:10px;border:1px solid #55d9b955;border-radius:8px;background:#0d2824;color:#9af2d4;font-size:15px;letter-spacing:.16em;text-align:center}
+.group-code-row button,.group-member-row button{padding:8px 10px;border:1px solid #ffffff20;border-radius:8px;background:#ffffff0b;color:#e8edf5;font-size:9px}
+.group-toggle{display:flex;align-items:center;gap:9px;color:#e1e8f0;font-size:11px}
+.group-member-manage{display:grid;gap:7px;max-height:230px;overflow:auto}
+.group-member-row{display:flex;align-items:center;gap:9px;padding:7px;border-radius:9px;background:#ffffff07}
+.group-member-row img,.group-member-initial{width:29px;height:29px;object-fit:cover;border-radius:9px;display:grid;place-items:center;background:#263142;color:#d9e7f5;font-size:9px}
+.group-member-row b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:10px}
+.group-owner-label{color:#8de9ca;font-size:8px;font-weight:900;letter-spacing:.12em}
+.group-member-row button{color:#ffb6bf;border-color:#ff748044}
