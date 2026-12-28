@@ -135,7 +135,7 @@ async function send(e){
  const {data,error}=await db.from("messages").insert(row).select("id").single();
  if(error)return toast(error.message);
  input.value="";clearReply();
- const mentionsJarvis=/(^|[^a-z0-9_])@?jarvis(?:$|[^a-z0-9_])/i.test(body);
+ const mentionsJarvis=/(?:@jarvis|(?:^|[\\s،.!؟])(?:jarvis|جارویس|جرویس)(?=$|[\\s،.!؟]))/i.test(body);
  const repliesToJarvis=!!(pendingReply&&String(pendingReply.username||"").toLowerCase()==="jarvis");
  if(mentionsJarvis||repliesToJarvis)await requestJarvisAutoReply("general",data.id,S.room.id);
 }
@@ -369,7 +369,7 @@ async function requestJarvisAutoReply(scope,sourceMessageId,contextId){
   if(saved.error)throw saved.error;
   if(scope==="general"&&S.room?.id===chatId)await loadMessages();
   if(scope==="dm"&&activeDm===chatId)await loadDmMessages();
- }catch(error){console.error("Jarvis auto-reply failed:",{scope,sourceMessageId,error});toast("Jarvis: "+(error.message||"temporarily unavailable."));}
+ }catch(error){console.error("Jarvis auto-reply failed:",{scope,sourceMessageId,error});toast("Jarvis: "+(error instanceof TypeError&&/fetch/i.test(error.message)?"Connection to Jarvis server failed. Check your connection and retry.":(error.message||"temporarily unavailable.")));}
  finally{jarvisAutoReplyPending.delete(sourceMessageId)}
 }
 async function sendDm(e){
@@ -434,7 +434,7 @@ async function sendJarvis(e){
   await loadJarvisMessages();
  }catch(error){
   console.error("Jarvis dedicated chat failed:",error);
-  toast("Jarvis: "+(error.message||"temporarily unavailable."));
+  toast("Jarvis: "+(error instanceof TypeError&&/fetch/i.test(error.message)?"Connection to Jarvis server failed. Check your connection and retry.":(error.message||"temporarily unavailable.")));
   await loadJarvisMessages();
  }finally{jarvisThinking=false;if(sendButton)sendButton.disabled=false;renderJarvisMessages();input.focus();}
 }
