@@ -53,7 +53,7 @@ async function classify(env,item){
  const sexual=score(result?.answers?.sexual_content),violence=score(result?.answers?.violent_content);
  const threshold=0.92;
  let reason=null;
- if(sexual>=threshold||violence>=threshold)reason=sexual>=violence?"Pornography":"Violent content";
+ if(sexual>=threshold||violence>=threshold)reason=sexual>=violence?(media?.dataUrl?"Pornography":"Sexual content"):"Violent content";
  return {status:"processed",reason,sexual,violence};
 }
 async function processQueueId(env,queueId){
