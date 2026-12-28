@@ -32,10 +32,11 @@ function json(data,status,origin){return new Response(JSON.stringify(data),{stat
 function textValue(value){if(typeof value==="string")return value;if(Array.isArray(value))return value.map(part=>typeof part==="string"?part:(typeof part?.text==="string"?part.text:"")).join("");return "";}
 function stripLinks(value){
  return value
-  .replace(/\[[^\]]*\]\(\s*https?:\/\/[^)]+\)/gi,"")
-  .replace(/<https?:\/\/[^>]+>/gi,"")
-  .replace(/(?:https?:\/\/|www\.)[^\s<>()]+/gi,"")
-  .replace(/\b[a-z0-9][a-z0-9-]*\.(?:com|net|org|io|app|dev|gg|me|co|ir|info|xyz)(?:\/[^\s<>()]*)?/gi,"")
+  .replace(/<a\b[^>]*>[\s\S]*?<\/a>/gi,"")
+  .replace(/!?\[[^\]]*\]\([^)]*\)/g,"")
+  .replace(/<(?:https?|mailto:)[^>]+>/gi,"")
+  .replace(/(?:https?:\/\/|www\.|mailto:|tg:\/\/)[^\s<>()]+/gi,"")
+  .replace(/\b(?:[a-z0-9-]+\.)+[a-z]{2,}\b(?:\/[^\s<>()]*)?/gi,"")
   .trim();
 }
 function extractText(result){
