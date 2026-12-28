@@ -144,7 +144,7 @@ export default {async fetch(request,env){
   try{
    let answer="";
    for(let attempt=0;attempt<2&&!answer;attempt++){
-    const result=await env.AI.run("@cf/qwen/qwen3.8-27b",{messages:[{role:"system",content:SYSTEM_PROMPT},...messages],max_completion_tokens:1200,temperature:attempt===0?0.65:0.4,reasoning_effort:"low",chat_template_kwargs:{enable_thinking:false}});
+    const result=await env.AI.run("@cf/meta/llama-3.1-8b-instruct",{messages:[{role:"system",content:SYSTEM_PROMPT},...messages],max_completion_tokens:1200,temperature:attempt===0?0.65:0.4,reasoning_effort:"low",chat_template_kwargs:{enable_thinking:false}});
     answer=stripLinks(extractText(result));
     if(!answer)console.error("Jarvis empty model output",{attempt,keys:Object.keys(result||{}),choiceKeys:Object.keys(result?.choices?.[0]?.message||{})});
    }
