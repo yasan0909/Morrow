@@ -23,6 +23,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Check JavaScript syntax
+        working-directory: morrow-chat
+        run: node --check app.js
       - name: Install dependencies
         working-directory: morrow-chat
         run: npm install
