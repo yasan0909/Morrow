@@ -26,7 +26,7 @@ begin
    ('Midnight','#7188d8','#20284f','#dce5ff','constellation')
   ) as palettes(name,start_color,edge_color,pattern_color,pattern)
   order by random() limit 1;
-  new.background_name:=coalesce(new.background_name,b.name);
+  new.background_name:=b.name;
   new.backdrop_start_color:=b.start_color;
   new.backdrop_edge_color:=b.edge_color;
   new.backdrop_pattern_color:=b.pattern_color;
