@@ -52,7 +52,7 @@ begin
  update public.profiles set is_banned=p_banned,ban_reason=case when p_banned then left(coalesce(p_reason,''),240) else '' end,banned_at=case when p_banned then now() else null end
  where id=p_target_user;
  if not found then raise exception 'Member not found'; end if;
- insert into public.moderation_actions(actor_id,target_user,action) values(auth.uid(),p_target_user,case when p_banned then 'ban' else 'unban' end);
+ -- Ban status is stored directly on the member profile.
 end; $$;
 grant execute on function public.morrow_admin_set_ban(uuid,boolean,text) to authenticated;
 
@@ -143,3 +143,25 @@ begin
 end; $$;
 grant execute on function public.morrow_create_private_group(text,text) to authenticated;
 grant execute on function public.morrow_join_private_group(text) to authenticated;
+
+create table if not exists public.star_wallets(user_id uuid primary key references public.profiles(id) on delete cascade,balance bigint not null default 100 check(balance>=0),updated_at timestamptz not null default now());
+create table if not exists public.gift_catalog(id uuid primary key default gen_random_uuid(),slug text not null unique,name text not null,description text not null default '',icon text not null,rarity text not null default 'common',price bigint not null check(price>0),active boolean not null default true,sort_order integer not null default 0);
+create table if not exists public.user_gifts(id uuid primary key default gen_random_uuid(),catalog_id uuid not null references public.gift_catalog(id),owner_id uuid not null references public.profiles(id) on delete cascade,sender_id uuid references public.profiles(id),acquired_at timestamptz not null default now(),transferred_at timestamptz);
+alter table public.gift_catalog add column if not exists collectible boolean not null default false;
+alter table public.gift_catalog add column if not exists art_key text not null default 'relic';
+alter table public.gift_catalog add column if not exists model_name text not null default 'Signature';
+alter table public.user_gifts add column if not exists level integer not null default 1;
+update public.gift_catalog set active=false;
+insert into public.gift_catalog(slug,name,description,icon,rarity,price,sort_order,collectible,art_key,model_name) values('emerald-steed','Emerald Steed','A spectral emerald horse with a living flame mane.','♞','legendary',500,1,true,'emerald-steed','Emerald Steed') on conflict(slug) do update set name=excluded.name,description=excluded.description,icon=excluded.icon,rarity=excluded.rarity,price=excluded.price,active=true,collectible=true,art_key=excluded.art_key,model_name=excluded.model_name;
+insert into public.star_wallets(user_id,balance) select id,case when role='admin' then 0 else 100 end from public.profiles on conflict(user_id) do nothing;
+alter table public.star_wallets enable row level security;alter table public.gift_catalog enable row level security;alter table public.user_gifts enable row level security;
+drop policy if exists "read own wallet" on public.star_wallets;create policy "read own wallet" on public.star_wallets for select to authenticated using(user_id=auth.uid());
+drop policy if exists "read active gift catalog" on public.gift_catalog;create policy "read active gift catalog" on public.gift_catalog for select to authenticated using(active=true);
+drop policy if exists "members view gift collections" on public.user_gifts;create policy "members view gift collections" on public.user_gifts for select to authenticated using(true);
+grant select on public.star_wallets,public.gift_catalog,public.user_gifts to authenticated;
+create or replace function public.morrow_stars_balance() returns bigint language plpgsql stable security definer set search_path=public as $$
+declare b bigint;begin if auth.uid() is null then raise exception 'Authentication required';end if;if exists(select 1 from public.profiles where id=auth.uid() and role='admin') then return 9223372036854775807;end if;select balance into b from public.star_wallets where user_id=auth.uid();return coalesce(b,0);end;$$;
+create or replace function public.morrow_buy_gift(p_slug text) returns uuid language plpgsql security definer set search_path=public as $$
+declare g public.gift_catalog%rowtype; owner_admin boolean;b bigint;new_id uuid;
+begin if auth.uid() is null then raise exception 'Authentication required';end if;select * into g from public.gift_catalog where slug=p_slug and active=true;if not found then raise exception 'Gift not found';end if;select role='admin' into owner_admin from public.profiles where id=auth.uid();insert into public.star_wallets(user_id,balance) values(auth.uid(),100) on conflict(user_id) do nothing;if not coalesce(owner_admin,false) then select balance into b from public.star_wallets where user_id=auth.uid() for update;if coalesce(b,0)<g.price then raise exception 'Not enough Stars';end if;update public.star_wallets set balance=balance-g.price,updated_at=now() where user_id=auth.uid();end if;insert into public.user_gifts(catalog_id,owner_id) values(g.id,auth.uid()) returning id into new_id;return new_id;end;$$;
+grant execute on function public.morrow_stars_balance() to authenticated;grant execute on function public.morrow_buy_gift(text) to authenticated;
