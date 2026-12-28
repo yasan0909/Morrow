@@ -50,11 +50,12 @@ grant select on public.group_members to authenticated;
 -- Invite codes are seven uppercase alphanumeric characters; the owner alone can retrieve them.
 create or replace function private.morrow_new_group_code() returns text
 language plpgsql volatile security definer set search_path=public,private as $$
-declare alphabet text:='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; result text; i integer; attempts integer:=0;
+declare alphabet text:='ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; result text; i integer; attempts integer:=0; seed bytea;
 begin
  loop
   result:='';
-  for i in 1..7 loop result:=result||substr(alphabet,(get_byte(gen_random_bytes(1),0)%32)+1,1); end loop;
+  seed:=decode(md5(gen_random_uuid()::text),'hex');
+  for i in 0..6 loop result:=result||substr(alphabet,(get_byte(seed,i)%32)+1,1); end loop;
   perform pg_advisory_xact_lock(hashtext(result)::bigint);
   if not exists(select 1 from public.chat_rooms where invite_code=result) then return result; end if;
   attempts:=attempts+1;
