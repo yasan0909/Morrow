@@ -451,3 +451,34 @@ button,.message{ -webkit-tap-highlight-color:transparent}
 
 .banned-label{display:inline-flex;align-items:center;margin-left:6px;padding:3px 7px;border-radius:5px;background:#682b36;color:#ffb4bd;font-size:8px;font-weight:900;letter-spacing:.1em;vertical-align:middle}
 .profile-gifts{margin:18px 0 12px;padding:15px;border:1px solid #ffffff12;border-radius:14px;background:#ffffff05}.profile-gifts-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;color:#aab5c2;font-size:10px;letter-spacing:.14em}.profile-gifts-heading span{color:#69e8c5}.profile-gifts-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}.profile-gift-item{min-width:0;padding:9px;border:1px solid #2bbd9a30;border-radius:11px;background:radial-gradient(ellipse at 50% 20%,#087e692c,transparent 70%),#151c20;display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px}.profile-gift-item img{width:100%;max-width:118px;height:104px;object-fit:contain;animation:steed-float 3.4s ease-in-out infinite}.profile-gift-item b{font-size:11px}.profile-gift-item small{font-size:8px;color:#8be8ca}.profile-gifts-empty{padding:16px;text-align:center;color:#8b96a5;font-size:11px}
+
+/* Morrow collectible backdrops and gift details */
+.profile-gift-item{cursor:pointer;color:inherit;font:inherit}
+.profile-gift-thumb{position:relative;width:100%;height:112px;display:grid;place-items:center;overflow:hidden;border-radius:9px}
+.profile-gift-thumb>img{position:relative;z-index:1;width:100%;height:100%;max-width:118px;object-fit:contain;filter:drop-shadow(0 8px 14px #0008)}
+.collectible-backdrop{position:absolute;inset:0;overflow:hidden;border-radius:inherit;background:radial-gradient(circle at 50% 25%,var(--gift-start),var(--gift-end) 82%);isolation:isolate}
+.collectible-backdrop:before,.collectible-backdrop:after{content:"";position:absolute;inset:-25%;opacity:.48;pointer-events:none}
+.collectible-backdrop.stars:before{background-image:radial-gradient(circle,var(--gift-pattern) 1px,transparent 1.8px);background-size:19px 19px;transform:rotate(18deg)}
+.collectible-backdrop.diamond:before{background:repeating-linear-gradient(45deg,transparent 0 15px,var(--gift-pattern) 16px 17px,transparent 18px 31px),repeating-linear-gradient(-45deg,transparent 0 15px,var(--gift-pattern) 16px 17px,transparent 18px 31px);opacity:.2}
+.collectible-backdrop.petals:before{background:radial-gradient(ellipse at 20% 30%,var(--gift-pattern) 0 5%,transparent 6%),radial-gradient(ellipse at 70% 65%,var(--gift-pattern) 0 4%,transparent 5%);background-size:40px 42px;opacity:.3}
+.collectible-backdrop.sun:before{background:repeating-conic-gradient(from 0deg at 50% 50%,transparent 0 12deg,var(--gift-pattern) 13deg 14deg,transparent 15deg 30deg);mask-image:radial-gradient(circle,black,transparent 72%);opacity:.2}
+.collectible-backdrop.leaf:before{background:repeating-radial-gradient(ellipse at 0 50%,transparent 0 12px,var(--gift-pattern) 13px 14px,transparent 15px 25px);opacity:.22}
+.collectible-backdrop.snow:before{background-image:radial-gradient(circle,var(--gift-pattern) 1px,transparent 2px),radial-gradient(circle,var(--gift-pattern) 2px,transparent 3px);background-size:17px 17px,31px 31px;opacity:.4}
+.collectible-backdrop.waves:before{background:repeating-radial-gradient(ellipse at 50% 100%,transparent 0 9px,var(--gift-pattern) 10px 11px,transparent 12px 21px);opacity:.2}
+.collectible-backdrop.constellation:before{background-image:radial-gradient(circle,var(--gift-pattern) 1.5px,transparent 2px),linear-gradient(35deg,transparent 48%,var(--gift-pattern) 49%,transparent 50%);background-size:31px 29px,70px 60px;opacity:.3}
+.collectible-backdrop.aurora:before{background:linear-gradient(125deg,transparent 15%,var(--gift-pattern) 36%,transparent 53%),linear-gradient(65deg,transparent 25%,#ffffff44 48%,transparent 65%);filter:blur(13px);opacity:.3}
+.collectible-backdrop>span{position:absolute;width:70%;height:70%;left:15%;top:15%;border:1px solid color-mix(in srgb,var(--gift-pattern) 30%,transparent);border-radius:50%;transform:rotate(-25deg) scaleY(.55)}
+.collectible-backdrop>span:nth-child(2){transform:rotate(35deg) scaleY(.65);inset:8%}
+.collectible-backdrop>span:nth-child(3){width:7px;height:7px;left:72%;top:20%;border:0;background:var(--gift-pattern);box-shadow:-90px 70px 0 -2px var(--gift-pattern),42px 60px 0 -2px var(--gift-pattern)}
+.gift-detail-art{position:relative;height:240px;margin:15px 0;border-radius:16px;overflow:hidden;display:grid;place-items:center;background:#101522}
+.gift-detail-art .collectible-backdrop{border-radius:16px}
+.gift-detail-art .gift-detail-3d{position:relative;z-index:1;width:100%;height:100%;max-height:230px;object-fit:contain}
+.gift-sender-line{display:flex;align-items:center;gap:9px;margin:12px 0 0;padding:9px 11px;border-radius:10px;background:#ffffff08}
+.gift-sender-line .avatar{width:30px;height:30px;flex:none}
+.gift-sender-line>div{display:grid;gap:3px}.gift-sender-line small,.gift-detail-facts small,.gift-message-note small{font-size:8px;letter-spacing:.13em;color:#8995a8}.gift-sender-line b{font-size:11px}
+.gift-detail-facts{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:12px;border:1px solid #ffffff12;border-radius:12px;background:#ffffff05}
+.gift-detail-facts>div{display:grid;gap:4px;min-width:0}.gift-detail-facts b{font-size:11px;overflow-wrap:anywhere}
+.gift-message-note{margin-top:12px;padding:12px;border-radius:11px;background:#1a2030;border:1px solid #b7c8ff22}.gift-message-note p{font-size:12px;line-height:1.6;margin:8px 0 0;color:#e3e8f4;white-space:pre-wrap}
+.send-gift-modal form{display:grid;gap:13px;margin-top:16px}.send-gift-modal label{display:grid;gap:7px;font-size:11px;color:#aab5c2}.send-gift-modal select,.send-gift-modal textarea{width:100%;padding:11px;border:1px solid #ffffff20;border-radius:10px;background:#111722;color:#edf1f8;font:inherit}.send-gift-modal textarea{min-height:90px;resize:vertical}
+.tg-profile-actions #profile-send-gift{border-color:#6b5caa55;background:linear-gradient(135deg,#312650,#1b2032);color:#e1d5ff}
+@media(max-width:480px){.gift-detail-art{height:205px}.gift-detail-facts{gap:8px}.profile-gift-thumb{height:96px}}
