@@ -63,7 +63,7 @@ declare sentinel_id uuid; rev text;
 begin
  select sentinel_user_id into sentinel_id from private.morrow_sentinel_config where id=1;
  if new.user_id=sentinel_id or new.deleted_at is not null then return new; end if;
- if not exists(select 1 from public.chat_rooms r where r.id=new.room_id and r.slug='general') then return new; end if;
+ if not exists(select 1 from public.chat_rooms r where r.id=new.room_id and (r.slug='general' or (r.room_type='private' and exists(select 1 from public.group_moderation_settings s where s.room_id=r.id and s.enabled=true)))) then return new; end if;
  if tg_op='UPDATE' and new.body is not distinct from old.body
     and new.attachment_url is not distinct from old.attachment_url
     and new.attachment_type is not distinct from old.attachment_type then return new; end if;
