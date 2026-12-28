@@ -135,7 +135,7 @@ async function send(e){
  const {data,error}=await db.from("messages").insert(row).select("id").single();
  if(error)return toast(error.message);
  input.value="";clearReply();
- const mentionsJarvis=/(?:@jarvis|(?:^|[\\s،.!؟])(?:jarvis|جارویس|جرویس)(?=$|[\\s،.!؟]))/i.test(body);
+ const mentionsJarvis=/(?:@jarvis|(?:^|[\s،.!؟])(?:jarvis|جارویس|جرویس)(?=$|[\s،.!؟]))/i.test(body);
  const repliesToJarvis=!!(pendingReply&&String(pendingReply.username||"").toLowerCase()==="jarvis");
  if(mentionsJarvis||repliesToJarvis)await requestJarvisAutoReply("general",data.id,S.room.id);
 }
