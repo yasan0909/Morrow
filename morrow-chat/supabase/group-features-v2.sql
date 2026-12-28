@@ -14,6 +14,10 @@ alter table public.messages add column if not exists is_pinned boolean not null 
 alter table public.messages add column if not exists pinned_at timestamptz;
 alter table public.messages add column if not exists pinned_by uuid references public.profiles(id) on delete set null;
 
+-- Prevent ordinary members from changing pin metadata directly. Authors may only edit message text.
+revoke update on public.messages from authenticated;
+grant update(body,edited_at) on public.messages to authenticated;
+
 create table if not exists public.group_bans(
  room_id uuid not null references public.chat_rooms(id) on delete cascade,
  user_id uuid not null references public.profiles(id) on delete cascade,
