@@ -144,6 +144,9 @@ begin
  if not exists(select 1 from private.morrow_sentinel_config where id=1 and shared_secret=p_secret) then raise exception 'Unauthorized'; end if;
  select * into q from private.morrow_sentinel_queue where id=p_queue_id for update;
  if not found or q.status<>'processing' then return false; end if;
+ if not exists(select 1 from public.chat_rooms r where r.id=q.room_id and (r.slug='general' or (r.room_type='private' and exists(select 1 from public.group_moderation_settings gs where gs.room_id=r.id and gs.enabled=true)))) then
+   update private.morrow_sentinel_queue set status='skipped',processed_at=now() where id=p_queue_id; return true;
+ end if;
  if p_status='skipped' then update private.morrow_sentinel_queue set status='skipped',processed_at=now() where id=p_queue_id; return true; end if;
  if p_reason is not null and p_reason not in ('Pornography','Sexual content','Violent content') then raise exception 'Invalid moderation reason'; end if;
  select * into m from public.messages where id=q.message_id for update;
