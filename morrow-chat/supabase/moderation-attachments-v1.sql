@@ -161,7 +161,6 @@ grant execute on function public.morrow_join_private_group(text) to authenticate
 create table if not exists public.star_wallets(user_id uuid primary key references public.profiles(id) on delete cascade,balance bigint not null default 100 check(balance>=0),updated_at timestamptz not null default now());
 create table if not exists public.gift_catalog(id uuid primary key default gen_random_uuid(),slug text not null unique,name text not null,description text not null default '',icon text not null,rarity text not null default 'common',price bigint not null check(price>0),active boolean not null default true,sort_order integer not null default 0);
 create table if not exists public.user_gifts(id uuid primary key default gen_random_uuid(),catalog_id uuid not null references public.gift_catalog(id),owner_id uuid not null references public.profiles(id) on delete cascade,sender_id uuid references public.profiles(id),acquired_at timestamptz not null default now(),transferred_at timestamptz);
-delete from public.user_gifts;
 update public.gift_catalog set active=false;
 alter table public.gift_catalog add column if not exists collectible boolean not null default false;
 alter table public.gift_catalog add column if not exists art_key text not null default 'relic';
@@ -170,6 +169,7 @@ alter table public.user_gifts add column if not exists level integer not null de
 alter table public.user_gifts add column if not exists model_name text not null default 'Emerald Steed';
 update public.gift_catalog set active=false;
 insert into public.gift_catalog(slug,name,description,icon,rarity,price,sort_order,collectible,art_key,model_name) values('emerald-steed','Emerald Steed','A spectral emerald horse with a living flame mane.','♞','legendary',100,1,true,'emerald-steed','Emerald Steed') on conflict(slug) do update set name=excluded.name,description=excluded.description,icon=excluded.icon,rarity=excluded.rarity,price=excluded.price,active=true,collectible=true,art_key=excluded.art_key,model_name=excluded.model_name;
+delete from public.user_gifts where catalog_id in (select id from public.gift_catalog where slug <> 'emerald-steed');
 insert into public.star_wallets(user_id,balance) select id,case when role='admin' then 0 else 100 end from public.profiles on conflict(user_id) do nothing;
 alter table public.star_wallets enable row level security;alter table public.gift_catalog enable row level security;alter table public.user_gifts enable row level security;
 drop policy if exists "read own wallet" on public.star_wallets;drop policy if exists "read own wallet" on public.star_wallets;
