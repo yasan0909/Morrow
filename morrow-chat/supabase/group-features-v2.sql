@@ -26,9 +26,15 @@ create table if not exists public.group_bans(
  primary key(room_id,user_id)
 );
 alter table public.group_bans enable row level security;
+create or replace function public.morrow_is_group_owner(p_room_id uuid)
+returns boolean language sql stable security definer set search_path=public as $
+ select exists(select 1 from public.chat_rooms r where r.id=p_room_id and r.owner_id=auth.uid() and r.room_type='private');
+$;
+revoke all on function public.morrow_is_group_owner(uuid) from public,anon;
+grant execute on function public.morrow_is_group_owner(uuid) to authenticated;
 drop policy if exists "group owner reads group bans" on public.group_bans;
 create policy "group owner reads group bans" on public.group_bans for select to authenticated
-using(exists(select 1 from public.chat_rooms r where r.id=room_id and r.owner_id=auth.uid()));
+using(public.morrow_is_group_owner(room_id));
 grant select on public.group_bans to authenticated;
 
 drop policy if exists "group members can see own memberships" on public.group_members;
@@ -142,7 +148,7 @@ create table if not exists public.group_moderation_settings(
 alter table public.group_moderation_settings enable row level security;
 drop policy if exists "group owner reads moderation setting" on public.group_moderation_settings;
 create policy "group owner reads moderation setting" on public.group_moderation_settings for select to authenticated
-using(exists(select 1 from public.chat_rooms r where r.id=room_id and r.owner_id=auth.uid()));
+using(public.morrow_is_group_owner(room_id));
 grant select on public.group_moderation_settings to authenticated;
 
 create or replace function public.morrow_group_set_sentinel(p_room_id uuid,p_enabled boolean)
@@ -191,13 +197,13 @@ values('group-avatars','group-avatars',true,5242880,array['image/png','image/jpe
 on conflict(id) do update set public=true,file_size_limit=5242880,allowed_mime_types=array['image/png','image/jpeg','image/webp','image/gif'];
 drop policy if exists "Morrow group avatar upload by owner" on storage.objects;
 create policy "Morrow group avatar upload by owner" on storage.objects for insert to authenticated
-with check(bucket_id='group-avatars' and exists(select 1 from public.chat_rooms r where r.id=((storage.foldername(name))[1])::uuid and r.owner_id=auth.uid()));
+with check(bucket_id='group-avatars' and public.morrow_is_group_owner(((storage.foldername(name))[1])::uuid));
 drop policy if exists "Morrow group avatar update by owner" on storage.objects;
 create policy "Morrow group avatar update by owner" on storage.objects for update to authenticated
-using(bucket_id='group-avatars' and exists(select 1 from public.chat_rooms r where r.id=((storage.foldername(name))[1])::uuid and r.owner_id=auth.uid()))
-with check(bucket_id='group-avatars' and exists(select 1 from public.chat_rooms r where r.id=((storage.foldername(name))[1])::uuid and r.owner_id=auth.uid()));
+using(bucket_id='group-avatars' and public.morrow_is_group_owner(((storage.foldername(name))[1])::uuid))
+with check(bucket_id='group-avatars' and public.morrow_is_group_owner(((storage.foldername(name))[1])::uuid));
 drop policy if exists "Morrow group avatar delete by owner" on storage.objects;
 create policy "Morrow group avatar delete by owner" on storage.objects for delete to authenticated
-using(bucket_id='group-avatars' and exists(select 1 from public.chat_rooms r where r.id=((storage.foldername(name))[1])::uuid and r.owner_id=auth.uid()));
+using(bucket_id='group-avatars' and public.morrow_is_group_owner(((storage.foldername(name))[1])::uuid));
 
 commit;
