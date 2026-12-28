@@ -1,3 +1,4 @@
+window.__morrowAppLoaded=true;
 const cfg=window.MORROW_CONFIG||{};
 let db=null,clientInit=null;
 async function initClient(){
@@ -92,7 +93,7 @@ async function boot(sessionOverride=null){
  if(!r)throw new Error("Community room general is missing. Run the room seed from schema.sql in Supabase.");
  if(!r.is_public)throw new Error("Community room general exists but is not public.");
  S.room=r;window.__morrowGeneralRoom=r;shell();
- await loadMessages();await loadPeople();await heartbeat();
+ await withTimeout(Promise.all([loadMessages(),heartbeat()]),"Opening your space",18000);
  db.channel("morrow-messages").on("postgres_changes",{event:"*",schema:"public",table:"messages",filter:"room_id=eq."+r.id},async()=>{if(S.room?.id===r.id&&!activeDm)loadMessages()}).subscribe();
  db.channel("morrow-profiles").on("postgres_changes",{event:"*",schema:"public",table:"profiles"},loadPeople).subscribe();
  db.channel("morrow-presence").on("postgres_changes",{event:"*",schema:"public",table:"online_presence"},loadPeople).subscribe();
@@ -200,7 +201,7 @@ function shell(){
  $("#server-home")?.addEventListener("click",e=>{e.stopPropagation();if($("#modal .backdrop"))return;const panel=$(".channels");if(panel?.classList.contains("mobile-nav-open"))closeChatSidebar();else openChatSidebar()});
  $("#close-chat-sidebar")?.addEventListener("click",closeChatSidebar);
  document.querySelectorAll(".language-toggle").forEach(x=>x.remove());
- loadSocialNav();
+ loadSocialNav().catch(e=>console.warn("Morrow navigation load:",e));
 }
 document.addEventListener("click",e=>{
  if(!window.matchMedia("(max-width:650px)").matches)return;
@@ -233,9 +234,10 @@ async function loadSocialNav(){
  $("#dm-nav-list").querySelectorAll("[data-dm]").forEach(b=>b.onclick=()=>openDm(peerMap[b.dataset.peer],b.dataset.dm));
  const {data:memberships}=await db.from("group_members").select("room_id").eq("user_id",S.session.user.id);
  const ids=(memberships||[]).map(x=>x.room_id);
- const {data:rooms}=ids.length?await db.from("chat_rooms").select("id,name,description,invite_code").in("id",ids):{data:[]};
+ const {data:rooms,error:roomsError}=ids.length?await db.from("chat_rooms").select(groupSafeRoomColumns()).in("id",ids):{data:[],error:null};
+  if(roomsError){console.warn("Group navigation:",roomsError.message);$("#group-nav-list").innerHTML='<p class="nav-empty">Groups could not be loaded</p>';return}
  $("#group-nav-list").innerHTML=(rooms||[]).map(r=>'<button class="social-nav-item" data-group="'+r.id+'"><span class="group-nav-icon">#</span><span class="dm-nav-copy"><b>'+esc(r.name)+'</b><small>Private group</small></span></button>').join("")||'<p class="nav-empty">No groups yet</p>';
- $("#group-nav-list").querySelectorAll("[data-group]").forEach(b=>b.onclick=async()=>{const {data:r,error}=await db.from("chat_rooms").select("*").eq("id",b.dataset.group).single();if(error)return toast(error.message);openGroup(r)});
+ $("#group-nav-list").querySelectorAll("[data-group]").forEach(b=>b.onclick=async()=>{const {data:r,error}=await db.from("chat_rooms").select(groupSafeRoomColumns()).eq("id",b.dataset.group).single();if(error)return toast(error.message);openGroup(r)});
 
 }
 async function openGeneral(){
