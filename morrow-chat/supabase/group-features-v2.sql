@@ -27,9 +27,9 @@ create table if not exists public.group_bans(
 );
 alter table public.group_bans enable row level security;
 create or replace function public.morrow_is_group_owner(p_room_id uuid)
-returns boolean language sql stable security definer set search_path=public as $
+returns boolean language sql stable security definer set search_path=public as $$
  select exists(select 1 from public.chat_rooms r where r.id=p_room_id and r.owner_id=auth.uid() and r.room_type='private');
-$;
+$$;
 revoke all on function public.morrow_is_group_owner(uuid) from public,anon;
 grant execute on function public.morrow_is_group_owner(uuid) to authenticated;
 drop policy if exists "group owner reads group bans" on public.group_bans;
@@ -39,7 +39,7 @@ grant select on public.group_bans to authenticated;
 
 drop policy if exists "group members can see own memberships" on public.group_members;
 create policy "group members can see own memberships" on public.group_members for select to authenticated
-using(user_id=auth.uid() or exists(select 1 from public.chat_rooms r where r.id=room_id and r.owner_id=auth.uid()));
+using(user_id=auth.uid() or public.morrow_is_group_owner(room_id));
 grant select on public.group_members to authenticated;
 
 -- Invite codes are seven uppercase alphanumeric characters; the owner alone can retrieve them.
