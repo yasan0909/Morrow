@@ -592,3 +592,11 @@ body{font-family:var(--morrow-ui-font,"DM Sans",sans-serif)}
 .group-member-row b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;font-size:10px}
 .group-owner-label{color:#8de9ca;font-size:8px;font-weight:900;letter-spacing:.12em}
 .group-member-row button{color:#ffb6bf;border-color:#ff748044}
+
+/* Always-visible pinned-message strip above the chat timeline */
+.morrow-pinned-banner{position:relative;z-index:3;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 18px;border-bottom:1px solid #d5ad5b35;background:linear-gradient(100deg,#302719,#171b23);max-height:112px;overflow:auto;}
+.morrow-pinned-banner[hidden]{display:none!important}
+.morrow-pinned-banner .morrow-pinned-title{margin:0;white-space:nowrap;}
+.morrow-pinned-banner .morrow-pinned-item{display:flex;flex-direction:row;align-items:center;gap:8px;width:auto;max-width:min(420px,100%);margin:0;padding:7px 10px;}
+.morrow-pinned-banner .morrow-pinned-item b{flex:none;max-width:95px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.morrow-pinned-banner .morrow-pinned-item span{min-width:0;max-width:260px;}
