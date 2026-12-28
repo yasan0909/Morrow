@@ -555,3 +555,11 @@ button,.message{ -webkit-tap-highlight-color:transparent}
 .message.sentinel-message p{color:#ffe8eb}
 @keyframes sentinelFrameGlow{50%{box-shadow:inset 0 0 24px #ff284015,0 0 24px #ff24352b}}
 @media(prefers-reduced-motion:no-preference){.message.sentinel-message>div:not(.avatar){animation:sentinelFrameGlow 3.8s ease-in-out infinite}}
+
+/* Morrow device-level typography preferences */
+body{font-family:var(--morrow-ui-font,"DM Sans",sans-serif)}
+.message p{font-family:var(--morrow-chat-font,Tahoma,Arial,sans-serif)}
+.font-settings{display:grid;gap:11px;padding:13px;border:1px solid #ffffff14;border-radius:12px;background:#ffffff05}
+.font-settings label{display:grid;gap:7px;color:#aab1bf;font-size:10px}
+.font-settings select{width:100%;padding:11px 12px;border:1px solid #303440;border-radius:10px;background:#171a21;color:#f5f6fa;font:inherit;font-size:12px}
+.font-settings small{color:#7e8797;font-size:9px}
