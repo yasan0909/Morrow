@@ -96,3 +96,50 @@ create policy "Morrow participants send dm messages" on public.dm_messages for i
  and not exists(select 1 from public.user_blocks b join public.dm_conversations c on c.id=dm_messages.conversation_id
  where (b.blocker_id=c.user_a and b.blocked_id=c.user_b) or (b.blocker_id=c.user_b and b.blocked_id=c.user_a))
 );
+
+-- Ensure private-group support is present even on installations that skipped the earlier social migration.
+alter table public.chat_rooms add column if not exists owner_id uuid references public.profiles(id) on delete set null;
+alter table public.chat_rooms add column if not exists invite_code text unique;
+alter table public.chat_rooms add column if not exists room_type text not null default 'community';
+create table if not exists public.group_members(
+ room_id uuid not null references public.chat_rooms(id) on delete cascade,
+ user_id uuid not null references public.profiles(id) on delete cascade,
+ joined_at timestamptz not null default now(),
+ role text not null default 'member' check(role in ('owner','member')),
+ primary key(room_id,user_id)
+);
+alter table public.group_members enable row level security;
+drop policy if exists "group members can see own memberships" on public.group_members;
+create policy "group members can see own memberships" on public.group_members for select to authenticated using(user_id=auth.uid());
+grant select on public.group_members to authenticated;
+drop policy if exists "members read rooms" on public.chat_rooms;
+create policy "Morrow members read rooms" on public.chat_rooms for select to authenticated using(
+ is_public=true or exists(select 1 from public.group_members gm where gm.room_id=chat_rooms.id and gm.user_id=auth.uid())
+);
+create or replace function public.morrow_create_private_group(p_name text,p_description text default '')
+returns table(room_id uuid,invite_code text) language plpgsql security definer set search_path=public as $$
+declare rid uuid; code text;
+begin
+ if auth.uid() is null then raise exception 'Authentication required'; end if;
+ if exists(select 1 from public.profiles where id=auth.uid() and is_banned) then raise exception 'Account suspended'; end if;
+ if length(trim(p_name)) not between 2 and 48 then raise exception 'Group name must be 2–48 characters'; end if;
+ code:=upper(encode(gen_random_bytes(6),'hex'));
+ insert into public.chat_rooms(name,slug,description,is_public,owner_id,invite_code,room_type)
+ values(trim(p_name),'private-'||replace(gen_random_uuid()::text,'-',''),left(coalesce(p_description,''),180),false,auth.uid(),code,'private')
+ returning id into rid;
+ insert into public.group_members(room_id,user_id,role) values(rid,auth.uid(),'owner');
+ return query select rid,code;
+end; $$;
+create or replace function public.morrow_join_private_group(p_code text)
+returns uuid language plpgsql security definer set search_path=public as $$
+declare rid uuid;
+begin
+ if auth.uid() is null then raise exception 'Authentication required'; end if;
+ if exists(select 1 from public.profiles where id=auth.uid() and is_banned) then raise exception 'Account suspended'; end if;
+ select id into rid from public.chat_rooms where invite_code=upper(trim(p_code)) and room_type='private';
+ if rid is null then raise exception 'Invalid invite code'; end if;
+ insert into public.group_members(room_id,user_id) values(rid,auth.uid()) on conflict do nothing;
+ return rid;
+end; $$;
+grant execute on function public.morrow_create_private_group(text,text) to authenticated;
+grant execute on function public.morrow_join_private_group(text) to authenticated;
