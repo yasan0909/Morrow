@@ -484,3 +484,5 @@ button,.message{ -webkit-tap-highlight-color:transparent}
 @media(max-width:480px){.gift-detail-art{height:205px}.gift-detail-facts{gap:8px}.profile-gift-thumb{height:96px}}
 
 .ai-badge{display:inline-flex;align-items:center;justify-content:center;position:relative;isolation:isolate;min-width:27px;height:17px;padding:0 6px;border-radius:5px;border:1px solid #65e7ff99;background:linear-gradient(115deg,#102b40,#17204b 55%,#24204c);color:#a7f3ff;font:900 8px/1 Manrope,sans-serif;letter-spacing:.13em;text-shadow:0 0 7px #65e7ff;box-shadow:0 0 9px #26c9ff33,inset 0 0 8px #42caff1c;vertical-align:middle;overflow:hidden;animation:aiPulse 2.8s ease-in-out infinite}.ai-badge:before{content:"";position:absolute;inset:-1px;background:linear-gradient(110deg,transparent 15%,#9af6ff77 48%,transparent 75%);transform:translateX(-130%);animation:aiScan 2.6s ease-in-out infinite;z-index:-1}@keyframes aiPulse{50%{box-shadow:0 0 15px #26c9ff66,inset 0 0 11px #42caff33}}@keyframes aiScan{60%,100%{transform:translateX(130%)}}
+
+@media(prefers-reduced-motion:reduce){.ai-badge,.ai-badge:before{animation:none}}
