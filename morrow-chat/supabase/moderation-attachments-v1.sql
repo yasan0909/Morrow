@@ -151,6 +151,7 @@ alter table public.gift_catalog add column if not exists collectible boolean not
 alter table public.gift_catalog add column if not exists art_key text not null default 'relic';
 alter table public.gift_catalog add column if not exists model_name text not null default 'Signature';
 alter table public.user_gifts add column if not exists level integer not null default 1;
+alter table public.user_gifts add column if not exists model_name text not null default 'Emerald Steed';
 update public.gift_catalog set active=false;
 insert into public.gift_catalog(slug,name,description,icon,rarity,price,sort_order,collectible,art_key,model_name) values('emerald-steed','Emerald Steed','A spectral emerald horse with a living flame mane.','♞','legendary',500,1,true,'emerald-steed','Emerald Steed') on conflict(slug) do update set name=excluded.name,description=excluded.description,icon=excluded.icon,rarity=excluded.rarity,price=excluded.price,active=true,collectible=true,art_key=excluded.art_key,model_name=excluded.model_name;
 insert into public.star_wallets(user_id,balance) select id,case when role='admin' then 0 else 100 end from public.profiles on conflict(user_id) do nothing;
