@@ -504,7 +504,7 @@ async function loadMessages(){
   });
  }
  const canPin=canPinCurrentRoom();
- box.innerHTML=pinnedHtml+(S.messages.length?S.messages.map(m=>{
+ box.innerHTML=(S.messages.length?S.messages.map(m=>{
   const p=m.profile||{},owner=p.role==="admin",vip=p.vip_until&&new Date(p.vip_until)>new Date();
   return '<article class="message '+(p.is_ai?"ai-message ":"")+(p.is_moderator?"sentinel-message ":"")+(owner?"owner-message":vip?"vip-message":"")+(m.is_pinned?" morrow-is-pinned":"")+'" data-message-id="'+m.id+'">'+avatar(p).replace('class="avatar"','class="avatar" data-profile-id="'+m.user_id+'"')+'<div><div class="meta"><b data-profile-id="'+m.user_id+'" class="message-author">'+esc(displayName(p))+'</b>'+badges(p)+(m.is_pinned?'<span class="morrow-pin-label">📌 PINNED</span>':"")+'<time>'+new Date(m.created_at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})+'</time>'+(m.edited_at?'<time>edited</time>':"")+'</div>'+(m.reply?'<button class="message-reply-context" data-jump="'+m.reply_to+'"><b>↪ '+esc(m.reply.username)+'</b><span>'+esc(m.reply.body.slice(0,120))+'</span></button>':"")+'<p>'+esc(m.body)+'</p>'+(m.attachment_url?'<img class="message-image" src="'+esc(m.attachment_url)+'" alt="'+esc(m.attachment_name||"Shared image")+'">':"")+'<div class="actions"><button data-reply="'+m.id+'">Reply</button>'+(m.user_id===S.session.user.id?'<button data-edit="'+m.id+'">Edit</button>':"")+(canPin?'<button data-pin="'+m.id+'" data-pinned="'+(m.is_pinned?"1":"0")+'">'+(m.is_pinned?"Unpin":"Pin")+'</button>':"")+(S.me.role==="admin"?'<button data-delete="'+m.id+'">Delete</button>':"")+'</div></div></article>'
  }).join(""):'<p class="empty">No messages yet. Start the conversation.</p>');
