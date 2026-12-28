@@ -544,3 +544,15 @@ button,.message{ -webkit-tap-highlight-color:transparent}
 @keyframes jarvisFrameScan{0%,20%{transform:translateX(-110%)}65%,100%{transform:translateX(110%)}}
 @keyframes jarvisFrameGlow{50%{box-shadow:0 0 0 1px #43dfff22,0 8px 28px #0005,0 0 27px #247dba35}}
 @media(prefers-reduced-motion:reduce){.jarvis-row.assistant .jarvis-bubble,.jarvis-row.assistant .jarvis-bubble:before{animation:none}}
+
+/* Morrow original animated premium emoji test pack */
+.premium-emoji-trigger{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:10px;background:linear-gradient(145deg,#28234b,#1d2b45);border:1px solid #9a83ff66;color:#c9b8ff;font-size:19px;box-shadow:0 0 14px #806cff20}
+.premium-emoji-trigger:active{transform:scale(.94)}
+.morrow-inline-emoji{display:inline-block;width:1.55em;height:1.55em;object-fit:contain;vertical-align:-.38em;margin:0 .06em;filter:drop-shadow(0 2px 5px #0005)}
+.morrow-emoji-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:16px}
+.morrow-emoji-choice{min-width:0;display:grid;justify-items:center;gap:6px;padding:10px 4px;border:1px solid #ffffff13;border-radius:12px;background:#ffffff08;color:#dce5f2}
+.morrow-emoji-choice img{width:48px;height:48px;object-fit:contain}
+.morrow-emoji-choice span{font-size:9px}
+.morrow-emoji-choice:disabled{opacity:.42;filter:grayscale(1)}
+.morrow-emoji-lock{font-size:10px;color:#d7b978;text-align:center;margin-top:12px}
+@media(max-width:420px){.morrow-emoji-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.morrow-emoji-choice img{width:40px;height:40px}}
