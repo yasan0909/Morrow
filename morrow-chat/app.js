@@ -348,13 +348,13 @@ async function requestJarvisAutoReply(scope,sourceMessageId,contextId){
   if(!jarvis)throw new Error("Jarvis AI profile is not configured.");
   let history=[];
   if(scope==="general"){
-   const {data,error}=await db.from("messages").select("id,user_id,body,created_at").eq("room_id",chatId).in("user_id",[S.session.user.id,jarvis.id]).order("created_at",{ascending:true}).limit(12);
+   const {data,error}=await db.from("messages").select("id,user_id,body,created_at").eq("room_id",chatId).in("user_id",[S.session.user.id,jarvis.id]).order("created_at",{ascending:false}).limit(12);
    if(error)throw error;
-   history=(data||[]).map(m=>({role:m.user_id===jarvis.id?"assistant":"user",content:m.body}));
+   history=(data||[]).reverse().map(m=>({role:m.user_id===jarvis.id?"assistant":"user",content:m.body}));
   }else{
-   const {data,error}=await db.from("dm_messages").select("id,sender_id,body,created_at").eq("conversation_id",chatId).in("sender_id",[S.session.user.id,jarvis.id]).order("created_at",{ascending:true}).limit(12);
+   const {data,error}=await db.from("dm_messages").select("id,sender_id,body,created_at").eq("conversation_id",chatId).in("sender_id",[S.session.user.id,jarvis.id]).order("created_at",{ascending:false}).limit(12);
    if(error)throw error;
-   history=(data||[]).map(m=>({role:m.sender_id===jarvis.id?"assistant":"user",content:m.body}));
+   history=(data||[]).reverse().map(m=>({role:m.sender_id===jarvis.id?"assistant":"user",content:m.body}));
   }
   if(!history.length||history[history.length-1].role!=="user")throw new Error("Could not prepare the conversation for Jarvis.");
   const sessionResult=await db.auth.getSession(),token=sessionResult.data?.session?.access_token;
@@ -398,9 +398,9 @@ async function openJarvis(){
  await loadJarvisMessages();
 }
 async function loadJarvisMessages(){
- const {data,error}=await db.from("jarvis_messages").select("id,role,content,created_at").eq("user_id",S.session.user.id).order("created_at",{ascending:true}).limit(100);
+ const {data,error}=await db.from("jarvis_messages").select("id,role,content,created_at").eq("user_id",S.session.user.id).order("created_at",{ascending:false}).limit(100);
  if(error){toast("Jarvis chat database is not ready. Run the Jarvis SQL setup in Supabase.");console.error("Jarvis history:",error.message);return}
- jarvisMessages=data||[];renderJarvisMessages();
+ jarvisMessages=(data||[]).reverse();renderJarvisMessages();
 }
 function renderJarvisMessages(){
  const box=$("#messages");if(!box||!activeJarvis)return;
