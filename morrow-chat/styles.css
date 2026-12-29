@@ -784,3 +784,6 @@ body{font-family:var(--morrow-ui-font,"DM Sans",sans-serif)}
 .morrow-gift-preview b{font-size:14px}.morrow-gift-preview small{color:var(--muted,#929aaa);font-size:11px}
 .morrow-gift-fallback{font-size:56px;padding:35px}
 .morrow-gift-animation{width:min(230px,70vw);height:auto;max-height:280px;object-fit:contain;border-radius:14px;background:#101116!important}
+
+.profile-gift-thumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#101116;border-radius:inherit}
+.profile-gift-thumb:has(video){background:#101116!important}
