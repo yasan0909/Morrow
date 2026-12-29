@@ -672,3 +672,5 @@ body{font-family:var(--morrow-ui-font,"DM Sans",sans-serif)}
  .short-title{font-size:11px}.short-caption p{font-size:9px}
  .short-profile-stats,.morrow-profile-social-stats{gap:2px;padding:10px 2px}.short-profile-stats b,.morrow-profile-social-stats b{font-size:12px}.short-profile-stats small,.morrow-profile-social-stats small{font-size:7px}
 }
+
+.message-video{display:block;width:min(100%,320px);max-height:360px;object-fit:contain;margin:8px 0;border-radius:12px;background:#050505}
