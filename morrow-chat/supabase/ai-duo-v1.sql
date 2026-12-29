@@ -1,6 +1,6 @@
 -- MORROW AI DUO V1
 -- Adds a controlled, admin-started conversation between Jarvis AI and Morrow Sentinel.
--- Requires the existing reply_to migration and both AI profiles to be configured.
+-- Requires the Jarvis and Morrow Sentinel AI profiles to be configured.
 
 alter table public.messages
  add column if not exists reply_to uuid references public.messages(id) on delete set null;
