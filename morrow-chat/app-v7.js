@@ -567,12 +567,11 @@ document.addEventListener("contextmenu",e=>{if(!e.target.closest("input,textarea
  const fmt=n=>Number(n||0).toLocaleString();
  const safeTag=t=>String(t||"").replace(/^#/,"").toLowerCase().replace(/[^a-z0-9_\u0600-\u06ff]/g,"").slice(0,30);
  function shortsNav(){
-  const rail=document.querySelector(".rail");if(!rail||document.getElementById("morrow-shorts-nav"))return;
-  const s=document.createElement("button");s.id="morrow-shorts-nav";s.className="morrow-rail-action";s.type="button";s.innerHTML='<span class="shorts-brand-icon">▶</span><small>Morrow Shorts</small>';s.onclick=openShorts;
-  const c=document.createElement("button");c.id="morrow-chats-nav";c.className="morrow-rail-action";c.type="button";c.innerHTML='<span class="chats-brand-icon">▤</span><small>Chats</small>';c.onclick=closeShorts;
-  const home=document.getElementById("server-home");rail.insertBefore(s,home||null);if(home)home.after(c);else rail.append(c);
+  const layout=document.querySelector(".layout");if(!layout||document.getElementById("morrow-bottom-nav"))return;
+  const railShort=document.getElementById("morrow-shorts-nav"),railChats=document.getElementById("morrow-chats-nav");railShort?.remove();railChats?.remove();
+  const nav=document.createElement("nav");nav.id="morrow-bottom-nav";nav.className="morrow-bottom-nav";nav.innerHTML='<button id="morrow-shorts-nav" class="morrow-bottom-action" type="button"><span class="shorts-brand-icon">▶</span><b>Morrow Shorts</b></button><button id="morrow-chats-nav" class="morrow-bottom-action" type="button"><span class="chats-brand-icon">▤</span><b>Chats</b></button>';layout.append(nav);
+  document.getElementById("morrow-shorts-nav").onclick=openShorts;document.getElementById("morrow-chats-nav").onclick=closeShorts;
  }
- const navWatch=new MutationObserver(shortsNav);navWatch.observe(document.getElementById("app"),{childList:true,subtree:true});shortsNav();
  function shortsView(){
   let v=document.getElementById("morrow-shorts-view");if(v)return v;
   v=document.createElement("section");v.id="morrow-shorts-view";v.className="morrow-shorts-view";
@@ -631,7 +630,7 @@ document.addEventListener("contextmenu",e=>{if(!e.target.closest("input,textarea
   box.querySelectorAll("[data-short-share]").forEach(b=>b.onclick=()=>shortsShare(b.dataset.shortShare));
   box.querySelectorAll("[data-short-follow]").forEach(b=>b.onclick=()=>toggleShortFollow(b.dataset.shortFollow,b));
   box.querySelectorAll("[data-short-profile]").forEach(b=>b.onclick=()=>shortsProfile(b.dataset.shortProfile));
-  box.querySelectorAll("[data-short-tag]").forEach(b=>b.onclick=()=>{shortsMode="Trending";loadShorts()});
+  box.querySelectorAll("[data-short-tag]").forEach(b=>b.onclick=()=>{shortsMode="Trending";activeShortTag=b.dataset.shortTag;loadShorts()});
   box.querySelectorAll(".short-sound").forEach(b=>b.onclick=()=>{const video=b.closest(".short-card").querySelector("video");video.muted=!video.muted;b.textContent=video.muted?"Sound off":"Sound on"});
   if(shortsObserver)shortsObserver.disconnect();
   shortsObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{const video=entry.target.querySelector("video");if(entry.isIntersecting&&entry.intersectionRatio>.65){video.play().catch(()=>{});db.rpc("morrow_shorts_record_view",{p_video_id:entry.target.dataset.shortId}).then(({data,error})=>{if(error)console.warn(error);else if(data){const item=shortsRows.find(x=>x.id===entry.target.dataset.shortId);if(item)item.viewCount++}})}else video.pause()}),{threshold:[.25,.65,.9]});
