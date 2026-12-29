@@ -674,3 +674,8 @@ body{font-family:var(--morrow-ui-font,"DM Sans",sans-serif)}
 }
 
 .message-video{display:block;width:min(100%,320px);max-height:360px;object-fit:contain;margin:8px 0;border-radius:12px;background:#050505}
+
+.shorts-tagbar{display:flex;align-items:center;gap:7px;min-height:36px;padding:5px 13px;overflow-x:auto;scrollbar-width:none;border-bottom:1px solid #ffffff0a;background:#0d0e15}
+.shorts-tagbar button{flex:0 0 auto;padding:6px 10px;border:1px solid #ffffff14;border-radius:20px;background:#ffffff08;color:#aab1bf;font-size:8px;font-weight:800}
+.shorts-tagbar button.active{border-color:#9c8fff77;background:#8b7bff24;color:#d9d2ff}
+.profile-follow-action{width:100%;margin-top:9px;padding:10px;border-radius:10px}
