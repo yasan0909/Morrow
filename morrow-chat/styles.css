@@ -777,3 +777,10 @@ body{font-family:var(--morrow-ui-font,"DM Sans",sans-serif)}
 
 .morrow-shorts-view{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
 .shorts-feed{flex:1;min-height:0;overflow-y:auto}
+
+/* Morrow signature gift presentation */
+.morrow-gift-preview{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;min-height:180px;margin:12px 0;padding:12px;border:1px solid #ffffff14;border-radius:18px;background:#101116}
+.morrow-gift-preview video{width:min(100%,210px);max-height:210px;aspect-ratio:1;object-fit:contain;border-radius:12px;background:#101116}
+.morrow-gift-preview b{font-size:14px}.morrow-gift-preview small{color:var(--muted,#929aaa);font-size:11px}
+.morrow-gift-fallback{font-size:56px;padding:35px}
+.morrow-gift-animation{width:min(230px,70vw);height:auto;max-height:280px;object-fit:contain;border-radius:14px;background:#101116!important}
