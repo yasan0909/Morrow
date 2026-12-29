@@ -805,3 +805,8 @@ body{font-family:var(--morrow-ui-font,"DM Sans",sans-serif)}
 .short-video::-webkit-media-controls,.short-video::-webkit-media-controls-enclosure{display:none!important}
 .message-video,.morrow-gift-animation{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 @media(max-width:650px){.morrow-shop-grid{grid-template-columns:1fr 1fr}.morrow-shop-art{height:118px}}
+
+/* Signature gift detail artwork */
+.gift-detail-art.signature-gift-detail{background:#000!important;isolation:isolate}
+.signature-gift-detail-backdrop{position:absolute;inset:0;background:#000;z-index:0}
+.gift-detail-art .signature-gift-detail-video{position:relative;z-index:1;display:block;width:100%;height:100%;max-height:230px;object-fit:contain;background:#000;animation:none;filter:none}
