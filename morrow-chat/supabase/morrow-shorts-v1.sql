@@ -125,3 +125,6 @@ do $$ begin
  if not exists(select 1 from pg_publication_tables where pubname='supabase_realtime' and schemaname='public' and tablename='shorts_likes') then alter publication supabase_realtime add table public.shorts_likes; end if;
  if not exists(select 1 from pg_publication_tables where pubname='supabase_realtime' and schemaname='public' and tablename='shorts_comments') then alter publication supabase_realtime add table public.shorts_comments; end if;
 end $$;
+
+-- Allow members to change only the two Shorts privacy preferences.
+grant update(hide_followers,hide_following) on public.profiles to authenticated;
