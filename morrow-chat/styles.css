@@ -774,3 +774,6 @@ body{font-family:var(--morrow-ui-font,"DM Sans",sans-serif)}
 .morrow-light #short-comment-form input{color:#202737}
 .morrow-light .admin-stars-panel{background:#f8f7ff;border-color:#ded9ff}
 .morrow-light .admin-stars-panel input,.morrow-light .admin-stars-panel select{background:#fff;color:#202737;border-color:#dce1ea}
+
+.morrow-shorts-view{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+.shorts-feed{flex:1;min-height:0;overflow-y:auto}
