@@ -679,3 +679,11 @@ body{font-family:var(--morrow-ui-font,"DM Sans",sans-serif)}
 .shorts-tagbar button{flex:0 0 auto;padding:6px 10px;border:1px solid #ffffff14;border-radius:20px;background:#ffffff08;color:#aab1bf;font-size:8px;font-weight:800}
 .shorts-tagbar button.active{border-color:#9c8fff77;background:#8b7bff24;color:#d9d2ff}
 .profile-follow-action{width:100%;margin-top:9px;padding:10px;border-radius:10px}
+
+.morrow-bottom-nav{position:fixed;z-index:90;left:50%;bottom:max(9px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:7px;padding:6px;border:1px solid #ffffff24;border-radius:17px;background:#11131bea;box-shadow:0 12px 35px #0009;backdrop-filter:blur(18px)}
+.morrow-bottom-action{min-width:125px;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 13px;border-radius:12px;background:transparent;color:#9da6b6}
+.morrow-bottom-action b{font-size:9px;white-space:nowrap}.morrow-bottom-action.active{background:#8375ff26;color:#e3ddff}
+.morrow-bottom-action .shorts-brand-icon,.morrow-bottom-action .chats-brand-icon{width:24px;height:24px;font-size:12px}
+.main.shorts-open .short-card{padding-bottom:68px}
+.main.shorts-open .short-caption{padding-bottom:12px}
+@media(max-width:650px){.morrow-bottom-nav{bottom:max(7px,env(safe-area-inset-bottom));gap:4px;padding:5px;border-radius:15px}.morrow-bottom-action{min-width:118px;padding:7px 10px}.morrow-bottom-action b{font-size:9px}.main.shorts-open .short-card{padding-bottom:63px}}
