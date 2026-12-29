@@ -718,4 +718,14 @@ document.addEventListener("contextmenu",e=>{if(!e.target.closest("input,textarea
  async function shortsEdit(id){const {data:v,error}=await db.from("shorts_videos").select("*").eq("id",id).eq("user_id",S.session.user.id).single();if(error)return toast(error.message);modal('<small class="eyebrow">EDIT SHORT</small><h2>Edit details</h2><form id="short-edit-form"><label>Title<input id="short-edit-title" maxlength="90" value="'+esc(v.title)+'"></label><label>Description<textarea id="short-edit-description" maxlength="500">'+esc(v.description)+'</textarea></label><label>Hashtags<input id="short-edit-tags" value="'+esc((v.hashtags||[]).map(t=>"#"+t).join(" "))+'"></label><button class="primary">Save changes</button></form>');$("#short-edit-form").onsubmit=async e=>{e.preventDefault();const tags=[...new Set($("#short-edit-tags").value.split(/[\s,]+/).map(safeTag).filter(Boolean))].slice(0,5),r=await db.from("shorts_videos").update({title:$("#short-edit-title").value.trim(),description:$("#short-edit-description").value.trim(),hashtags:tags}).eq("id",id).eq("user_id",S.session.user.id);if(r.error)return toast(r.error.message);toast("Short updated.");publicProfile(S.me.id)}}
  async function shortsDelete(id){if(!confirm("Delete this Short permanently?"))return;const {data:v,error}=await db.from("shorts_videos").select("storage_path").eq("id",id).eq("user_id",S.session.user.id).single();if(error)return toast(error.message);const del=await db.storage.from("morrow-shorts").remove([v.storage_path]);if(del.error)return toast(del.error.message);const r=await db.from("shorts_videos").delete().eq("id",id).eq("user_id",S.session.user.id);if(r.error)return toast(r.error.message);toast("Short deleted.");publicProfile(S.me.id)}
  applyDisplayPrefs();
+ // Mount the Shorts navigation whenever the authenticated app shell is created.
+ // The app shell is rendered asynchronously after Supabase session/profile loading.
+ const shortsMountObserver=new MutationObserver(()=>{
+  if(document.querySelector(".layout")){
+   shortsNav();
+   if(document.getElementById("morrow-bottom-nav"))shortsMountObserver.disconnect();
+  }
+ });
+ shortsMountObserver.observe(document.getElementById("app")||document.body,{childList:true,subtree:true});
+ if(document.querySelector(".layout"))shortsNav();
 })();
