@@ -64,7 +64,7 @@ function authView(){ $("#app").innerHTML='<main class="auth"><div class="auth-ca
   }
  };
 }
-function baseShell(){const p=S.me;$("#app").innerHTML='<div class="layout"><aside class="rail"><div class="mark">M</div><i></i><button class="server" id="server-home" type="button" aria-label="Open Morrow chats">MC</button></aside><aside class="channels"><div class="workspace"><b>Morrow</b><small>COMMUNITY SPACE</small><button id="close-chat-sidebar" type="button" aria-label="Close chats">×</button></div><p class="section">CHATS</p><button class="channel general-channel active" id="general-nav"><span class="general-avatar">M<span>✦</span></span><span class="general-label"><b>General</b><small>Public community</small></span></button><button class="channel treasury-channel" id="treasury-nav"><span class="treasury-star">✦</span><span class="general-label"><b>Stars & Gifts</b><small>Your collection</small></span></button><button class="channel jarvis-channel" id="jarvis-nav"><span class="jarvis-nav-orb">AI</span><span class="general-label"><b>Jarvis AI</b><small>Official Morrow AI · Online</small></span><i class="jarvis-online-dot"></i></button><div id="social-nav"><div class="social-nav-head"><span>DIRECT MESSAGES</span></div><div id="dm-nav-list"><p class="nav-empty">Your private chats will appear here</p></div><div class="social-nav-head"><span>GROUPS</span><button id="create-group-short" type="button">+</button><button id="join-group-short" type="button">↗</button></div><div id="group-nav-list"><p class="nav-empty">No groups yet</p></div></div><p class="section online-title">ONLINE NOW <span id="online-count">0</span></p><div id="online-list"></div><div class="dock">'+avatar(p)+'<div><b>'+esc(displayName(p))+'</b><small>'+(p.role==="admin"?"Community owner":"Online")+'</small></div>'+badges(p)+'<button id="profile">⚙</button></div></aside><main class="main"><header><button id="mobile-chat-menu" class="mobile-chat-menu" type="button" aria-label="Open chats">☰</button><div><b><span>#</span> general</b><small>Where the community comes together</small></div><div class="head-actions"><span id="online-head">0 online</span><button id="profile-head" class="profile-head" type="button">My profile</button>'+(p.role==="admin"?'<button id="ai-duo-start" class="profile-head" type="button">AI Duo</button><button id="admin">⚡ Manage</button>':"")+'</div></header><section id="pinned-banner" class="morrow-pinned-banner" hidden></section><section class="feed" id="feed"><div class="welcome"><div>✦</div><section><small>THE BEGINNING OF SOMETHING GOOD</small><h2>Welcome to Morrow.</h2><p>This is the start of <b>#general</b>. Say hello and make yourself at home.</p></section></div><div id="messages"></div></section><footer><div id="reply-preview" hidden></div><form id="composer"><button type="button" class="add" id="add-menu" aria-label="More message options">＋</button><input id="body" maxlength="2000" placeholder="Message #general" autocomplete="off"><button class="send" aria-label="Send message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-5 16-3.5-6.5L4 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m11.5 13.5 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></form><small>Be kind. Keep it Morrow.</small></footer></main><aside class="members" id="members"><b>MEMBERS <span id="member-count">0</span></b><div id="member-list"></div></aside><div id="modal"></div></div>';$("#composer").onsubmit=send;$("#profile").onclick=profileModal;$("#profile-head").onclick=profileModal;$("#add-menu").onclick=attachmentMenu;$("#admin")?.addEventListener("click",adminModal);$("#ai-duo-start")?.addEventListener("click",startMorrowAiDuo);$("#general-nav").onclick=openGeneral;$("#treasury-nav")?.addEventListener("click",()=>window.treasuryModal?.());$("#jarvis-nav")?.addEventListener("click",openJarvis);$("#create-group-short")?.addEventListener("click",createGroupModal);$("#join-group-short")?.addEventListener("click",joinGroupModal);}
+function baseShell(){const p=S.me;$("#app").innerHTML='<div class="layout"><aside class="rail"><div class="mark">M</div><i></i><button class="server" id="server-home" type="button" aria-label="Open Morrow chats">MC</button></aside><aside class="channels"><div class="workspace"><b>Morrow</b><small>COMMUNITY SPACE</small><button id="close-chat-sidebar" type="button" aria-label="Close chats">×</button></div><p class="section">CHATS</p><button class="channel general-channel active" id="general-nav"><span class="general-avatar">M<span>✦</span></span><span class="general-label"><b>General</b><small>Public community</small></span></button><button class="channel treasury-channel" id="treasury-nav"><span class="treasury-star">✦</span><span class="general-label"><b>Stars & Gifts</b><small>Your collection</small></span></button><button class="channel jarvis-channel" id="jarvis-nav"><span class="jarvis-nav-orb">AI</span><span class="general-label"><b>Jarvis AI</b><small>Official Morrow AI · Online</small></span><i class="jarvis-online-dot"></i></button><div id="social-nav"><div class="social-nav-head"><span>DIRECT MESSAGES</span></div><div id="dm-nav-list"><p class="nav-empty">Your private chats will appear here</p></div><div class="social-nav-head"><span>GROUPS</span><button id="create-group-short" type="button">+</button><button id="join-group-short" type="button">↗</button></div><div id="group-nav-list"><p class="nav-empty">No groups yet</p></div></div><p class="section online-title">ONLINE NOW <span id="online-count">0</span></p><div id="online-list"></div><div class="dock">'+avatar(p)+'<div><b>'+esc(displayName(p))+'</b><small>'+(p.role==="admin"?"Community owner":"Online")+'</small></div>'+badges(p)+'<button id="profile">⚙</button></div></aside><main class="main"><header><button id="mobile-chat-menu" class="mobile-chat-menu" type="button" aria-label="Open chats">☰</button><div><b><span>#</span> general</b><small>Where the community comes together</small></div><div class="head-actions"><span id="online-head">0 online</span><button id="profile-head" class="profile-head" type="button">My profile</button>'+(p.role==="admin"?'<button id="admin">⚡ Manage</button>':"")+'</div></header><section id="pinned-banner" class="morrow-pinned-banner" hidden></section><section class="feed" id="feed"><div class="welcome"><div>✦</div><section><small>THE BEGINNING OF SOMETHING GOOD</small><h2>Welcome to Morrow.</h2><p>This is the start of <b>#general</b>. Say hello and make yourself at home.</p></section></div><div id="messages"></div></section><footer><div id="reply-preview" hidden></div><form id="composer"><button type="button" class="add" id="add-menu" aria-label="More message options">＋</button><input id="body" maxlength="2000" placeholder="Message #general" autocomplete="off"><button class="send" aria-label="Send message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-5 16-3.5-6.5L4 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m11.5 13.5 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></form><small>Be kind. Keep it Morrow.</small></footer></main><aside class="members" id="members"><b>MEMBERS <span id="member-count">0</span></b><div id="member-list"></div></aside><div id="modal"></div></div>';$("#composer").onsubmit=send;$("#profile").onclick=profileModal;$("#profile-head").onclick=profileModal;$("#add-menu").onclick=attachmentMenu;$("#admin")?.addEventListener("click",adminModal);$("#general-nav").onclick=openGeneral;$("#treasury-nav")?.addEventListener("click",()=>window.treasuryModal?.());$("#jarvis-nav")?.addEventListener("click",openJarvis);$("#create-group-short")?.addEventListener("click",createGroupModal);$("#join-group-short")?.addEventListener("click",joinGroupModal);}
 async function boot(sessionOverride=null){
  setBootStage("Connecting to Morrow…");
  await withTimeout(initClient(),"Supabase connection");
@@ -255,61 +255,9 @@ async function openGeneral(){
 function showChatHeader(title,sub,kind){
  document.body.classList.toggle("morrow-chat-subpage",kind!=="community");
  const h=$(".main header");if(!h)return;
- h.innerHTML='<div class="current-chat-title"><b><span>'+(kind==="dm"?"↗":kind==="ai"?"✦":"#")+'</span> '+esc(title)+'</b><small>'+esc(sub)+'</small></div><div class="head-actions"><button id="profile-head" class="profile-head" type="button">My profile</button><button id="back-community" class="profile-head">Community</button>'+(kind==="community"&&S.me?.role==="admin"?'<button id="ai-duo-start" class="profile-head" type="button">AI Duo</button>':'')+(S.me?.role==="admin"?'<button id="admin">⚡ Manage</button>':'')+'</div>';
- $("#profile-head").onclick=profileModal;$("#admin")?.addEventListener("click",adminModal);$("#ai-duo-start")?.addEventListener("click",startMorrowAiDuo);
+ h.innerHTML='<div class="current-chat-title"><b><span>'+(kind==="dm"?"↗":kind==="ai"?"✦":"#")+'</span> '+esc(title)+'</b><small>'+esc(sub)+'</small></div><div class="head-actions"><button id="profile-head" class="profile-head" type="button">My profile</button><button id="back-community" class="profile-head">Community</button>'+(S.me?.role==="admin"?'<button id="admin">⚡ Manage</button>':'')+'</div>';
+ $("#profile-head").onclick=profileModal;$("#admin")?.addEventListener("click",adminModal);
  $("#back-community").onclick=()=>{activeDm=null;activeDmPeer=null;activeGroup=null;activeJarvis=false;S.room=window.__morrowGeneralRoom||S.room;shell();loadMessages();loadSocialNav()};
-}
-async function startMorrowAiDuo(){
- if(S.me?.role!=="admin"||!S.room)return toast("Only the Morrow owner can start this conversation in General.");
- const button=$("#ai-duo-start");
- if(button?.disabled)return;
- if(!confirm("Start a public conversation between Jarvis AI and Morrow Sentinel? They will exchange 8 messages in General."))return;
- if(button){button.disabled=true;button.textContent="Starting…";}
- const sessionId=crypto.randomUUID();
- try{
-  const {data:bots,error:botError}=await db.from("profiles").select("id,username,is_ai").in("username",["jarvis","MorrowSentinel"]).eq("is_ai",true);
-  if(botError)throw botError;
-  const jarvis=(bots||[]).find(p=>p.username.toLowerCase()==="jarvis");
-  const sentinel=(bots||[]).find(p=>p.username.toLowerCase()==="morrowsentinel");
-  if(!jarvis||!sentinel)throw new Error("Both Jarvis and Morrow Sentinel AI profiles must exist and be marked as AI.");
-  const sessionResult=await db.auth.getSession(),token=sessionResult.data?.session?.access_token;
-  if(!token)throw new Error("Your Morrow session expired. Sign in again.");
-  const endpoint=(cfg.jarvisApiUrl||"https://morrow-jarvis.morrow-chat.workers.dev/chat").replace(/\/chat(?:\?.*)?$/,"/duo");
-  const ask=async(speaker,messages)=>{
-   const response=await fetch(endpoint,{method:"POST",headers:{"content-type":"application/json","authorization":"Bearer "+token},body:JSON.stringify({speaker,messages})});
-   const result=await response.json().catch(()=>({}));
-   if(!response.ok)throw new Error(result.error||("AI request failed ("+response.status+")."));
-   const reply=String(result.reply||"").trim();
-   if(!reply)throw new Error("An AI model returned an empty reply.");
-   return reply;
-  };
-  let reply=await ask("jarvis",[{role:"user",content:"یک گفت‌وگوی واقعی و جذاب با موضوعی جالب و بی‌خطر شروع کن. یک موضوع مشخص انتخاب کن، نظرت را کوتاه بگو و در پایان از Morrow Sentinel یک سؤال روشن بپرس. فقط متن پیام را بنویس."}]);
-  let posted=await db.rpc("morrow_ai_duo_post",{p_session_id:sessionId,p_speaker_username:"jarvis",p_content:reply,p_reply_to:null,p_start:true});
-  if(posted.error)throw posted.error;
-  let previousId=posted.data;
-  await loadMessages();
-  for(let turn=1;turn<8;turn++){
-   const speaker=turn%2===1?"morrowSentinel":"jarvis";
-   const speakerId=speaker==="jarvis"?jarvis.id:sentinel.id;
-   const {data:historyRows,error:historyError}=await db.from("messages").select("id,user_id,body").eq("ai_duo_session_id",sessionId).order("created_at",{ascending:true}).limit(16);
-   if(historyError)throw historyError;
-   const history=(historyRows||[]).slice(-12).map(m=>({role:m.user_id===speakerId?"assistant":"user",content:m.body}));
-   if(!history.length||history[history.length-1].role!=="user")throw new Error("The AI conversation history is out of sequence.");
-   reply=await ask(speaker,history);
-   posted=await db.rpc("morrow_ai_duo_post",{p_session_id:sessionId,p_speaker_username:speaker,p_content:reply,p_reply_to:previousId,p_start:false});
-   if(posted.error)throw posted.error;
-   previousId=posted.data;
-  }
-  await loadMessages();
-  toast("گفت‌وگوی Jarvis و Morrow Sentinel در General ثبت شد.");
- }catch(error){
-  console.error("Morrow AI duo failed:",error);
-  toast("AI Duo: "+(error.message||"Conversation failed."));
-  await loadMessages();
- }finally{
-  const current=$("#ai-duo-start");
-  if(current){current.disabled=false;current.textContent="AI Duo";}
- }
 }
 function showChatBody(placeholder,mode=null){
  const feed=$("#feed");
