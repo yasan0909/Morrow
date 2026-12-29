@@ -600,3 +600,75 @@ body{font-family:var(--morrow-ui-font,"DM Sans",sans-serif)}
 .morrow-pinned-banner .morrow-pinned-item{display:flex;flex-direction:row;align-items:center;gap:8px;width:auto;max-width:min(420px,100%);margin:0;padding:7px 10px;}
 .morrow-pinned-banner .morrow-pinned-item b{flex:none;max-width:95px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .morrow-pinned-banner .morrow-pinned-item span{min-width:0;max-width:260px;}
+
+/* MORROW SHORTS — full-height vertical video experience */
+.morrow-rail-action{width:100%;min-height:62px;display:grid;place-items:center;align-content:center;gap:4px;padding:7px 2px;background:transparent;color:#9da5b3;border-radius:12px;cursor:pointer}
+.morrow-rail-action small{font-size:7px;font-weight:800;letter-spacing:-.02em;white-space:nowrap}
+.morrow-rail-action.active{background:#8275ff20;color:#d4ceff}
+.shorts-brand-icon{width:27px;height:27px;display:grid;place-items:center;border:1px solid #9a8cff66;border-radius:9px;background:linear-gradient(145deg,#8c7bff,#5545b6);color:#fff;font-size:12px;box-shadow:0 5px 16px #806fff33}
+.chats-brand-icon{width:27px;height:27px;display:grid;place-items:center;border:1px solid #ffffff20;border-radius:9px;background:#232631;color:#d8deea;font-size:17px}
+.main.shorts-open{display:flex;flex-direction:column;min-width:0;background:#090a0f}
+.main.shorts-open #morrow-shorts-view{display:flex;flex:1;min-height:0}
+.morrow-shorts-view{height:100%;min-height:0;flex-direction:column;color:#f5f6fb;background:radial-gradient(ellipse at 50% 0%,#1d1b32 0,#0b0c12 50%);overflow:hidden}
+.morrow-shorts-view[hidden]{display:none!important}
+.shorts-topbar{height:66px;flex:0 0 66px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;border-bottom:1px solid #ffffff12;background:#101116eF}
+.shorts-topbar>div:first-child{display:grid;gap:3px}.shorts-topbar b{font:900 15px Manrope;letter-spacing:.08em}.shorts-topbar b span{color:#a99bff}.shorts-topbar small{font-size:9px;color:#8e96a4}
+.shorts-top-actions{display:flex;align-items:center;gap:8px}.shorts-top-actions button{padding:9px 13px;border:1px solid #ffffff1b;border-radius:10px;background:#ffffff0a;color:#e8eaf3;font-size:10px;font-weight:800}.shorts-top-actions .shorts-upload-button{background:linear-gradient(120deg,#8b7bff,#6654d9);border-color:#a89cff;color:white}
+.shorts-tabs{height:45px;flex:0 0 45px;display:flex;align-items:center;justify-content:center;gap:8px;border-bottom:1px solid #ffffff0b}
+.shorts-tabs button{padding:8px 14px;border-radius:20px;background:transparent;color:#858d9d;font-size:10px;font-weight:800}
+.shorts-tabs button.active{background:#8c7cff22;color:#d5ceff}
+.shorts-feed{flex:1;min-height:0;overflow-y:auto;scroll-snap-type:y mandatory;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#514b70 transparent}
+.short-card{position:relative;min-height:calc(100% - 1px);height:calc(100% - 1px);max-height:900px;display:grid;grid-template-columns:minmax(0,1fr) 58px;grid-template-rows:minmax(0,1fr) auto;gap:0;align-items:end;scroll-snap-align:start;scroll-snap-stop:always;padding:12px 16px 15px}
+.short-video-wrap{position:relative;grid-column:1;grid-row:1 / 3;align-self:stretch;justify-self:center;width:min(100%,520px);height:100%;min-height:0;overflow:hidden;border:1px solid #ffffff12;border-radius:20px;background:#020307;box-shadow:0 20px 70px #0008}
+.short-video{display:block;width:100%;height:100%;object-fit:contain;background:#030407}
+.short-video-overlay{position:absolute;inset:10px 10px auto;display:flex;justify-content:space-between;pointer-events:none}
+.short-video-index,.short-sound{padding:6px 9px;border-radius:20px;background:#0009;color:#fff;font-size:9px;backdrop-filter:blur(8px)}
+.short-sound{pointer-events:auto;border:1px solid #ffffff22}
+.short-actions{grid-column:2;grid-row:1;align-self:end;display:flex;flex-direction:column;align-items:center;gap:16px;padding:0 0 18px 8px;z-index:2}
+.short-actions button{display:grid;justify-items:center;gap:4px;min-width:45px;background:transparent;color:white;text-shadow:0 2px 6px #000}
+.short-actions button b{width:42px;height:42px;display:grid;place-items:center;border:1px solid #ffffff38;border-radius:50%;background:#101116aa;font-size:21px}
+.short-actions button.liked b{color:#ff628d;border-color:#ff628d77;background:#ff477d24}
+.short-actions button span{font-size:9px;font-weight:800}.short-actions>small{font-size:8px;color:#d9dce6;text-align:center;text-shadow:0 1px 5px #000}
+.short-caption{grid-column:1;grid-row:2;z-index:2;justify-self:center;width:min(100%,520px);padding:12px 13px 10px;border-radius:0 0 18px 18px;background:linear-gradient(0deg,#06070bea,#06070b88 75%,transparent);pointer-events:auto}
+.short-creator{display:flex;align-items:center;gap:8px;margin-bottom:8px}.short-creator .avatar{width:30px;height:30px;flex:0 0 30px;border:1px solid #ffffff66}
+.short-creator-name{display:flex;align-items:center;gap:5px;background:transparent;color:white;font-size:11px;font-weight:900}
+.short-creator-name .verified{width:13px;height:13px}
+.short-follow{padding:6px 12px;border:1px solid #b2a7ff;border-radius:7px;background:#8b7bff;color:white;font-size:9px;font-weight:900}
+.short-follow.following{background:#242631;border-color:#ffffff30;color:#d6d9e3}
+.short-title{display:block;margin:0 0 4px;color:#fff;font-size:12px}.short-caption p{margin:0;color:#e1e4ec;font-size:10px;line-height:1.45;max-height:48px;overflow:auto}
+.short-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.short-tags button{padding:3px 7px;border-radius:5px;background:#8d7cff26;color:#cfc7ff;font-size:9px}
+.shorts-loading,.shorts-empty{height:100%;min-height:250px;display:grid;place-content:center;justify-items:center;gap:12px;color:#aab1bf;font-size:12px;text-align:center}.shorts-empty b{font-size:17px;color:#fff}.shorts-empty button{padding:10px 14px;border-radius:9px;background:#8274ef;color:white;font-size:10px}
+.short-upload{display:grid;gap:12px}.short-upload form{display:grid;gap:12px}.short-upload label{display:grid;gap:7px;color:#aab1bf;font-size:10px}.short-upload input,.short-upload textarea,.short-comments input,.short-edit-form input,.short-edit-form textarea{width:100%;padding:11px;border:1px solid #303440;border-radius:10px;background:#171a21;color:#f5f6fa;font:inherit;font-size:11px}.short-upload textarea{min-height:75px;resize:vertical}.short-upload input[type=file]{padding:9px}.short-upload-progress{padding:10px;border:1px solid #ffffff16;border-radius:11px;background:#ffffff07}.short-upload-progress>div{display:flex;justify-content:space-between;gap:10px;font-size:10px}.short-upload-progress span{color:#aab1bf}.short-upload-progress progress{width:100%;height:8px;margin-top:9px;accent-color:#8b7bff}
+.short-comments{display:grid;gap:12px}.short-comment-list{display:grid;gap:10px;max-height:48dvh;overflow:auto}.short-comment-list article{padding:10px;border:1px solid #ffffff12;border-radius:10px;background:#ffffff06}.short-comment-list b{font-size:10px;color:#d9d1ff}.short-comment-list p{margin:5px 0;font-size:11px;overflow-wrap:anywhere}.short-comment-list small{color:#7f899a;font-size:8px}.short-comment-list button{float:right;color:#ff9aab;font-size:9px}.short-comments form{display:flex;gap:7px}.short-comments form input{flex:1;min-width:0}.short-comments form button{padding:0 13px}
+.short-share-list{display:grid;gap:7px;max-height:50dvh;overflow:auto}.short-share-list button,.short-follow-list>button{padding:11px;text-align:left;border:1px solid #ffffff13;border-radius:10px;background:#ffffff08;color:#edf0f7;font-size:11px}
+.short-profile{display:grid;gap:14px}.short-profile-head{display:flex;align-items:center;gap:12px}.short-profile-head .avatar{width:58px;height:58px}.short-profile-head h2{display:flex;align-items:center;gap:6px;margin:0 0 4px;font-size:17px}.short-profile-head small{color:#929aaa;font-size:9px}
+.short-profile-stats,.morrow-profile-social-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;padding:12px 4px;border:1px solid #ffffff10;border-radius:13px;background:#ffffff06}
+.short-profile-stats>*,.morrow-profile-social-stats>*{display:grid;justify-items:center;gap:4px;min-width:0;background:transparent;color:#f4f5f9}.short-profile-stats b,.morrow-profile-social-stats b{font-size:14px}.short-profile-stats small,.morrow-profile-social-stats small{font-size:8px;color:#939baa;text-align:center}
+.short-profile-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.short-profile-grid>button{min-width:0;display:grid;gap:5px;padding:5px;border:1px solid #ffffff12;border-radius:9px;background:#ffffff08;color:#eee;text-align:left}.short-profile-grid video{width:100%;aspect-ratio:9/13;object-fit:cover;border-radius:6px;background:#050505}.short-profile-grid b{font-size:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.short-post-controls{display:flex;gap:5px}.short-post-controls button{padding:5px 7px;border-radius:5px;background:#292b34;color:#ddd;font-size:8px}
+.short-follow-list{display:grid;gap:8px}.short-follow-list>button{display:flex;justify-content:space-between;align-items:center}.short-follow-list>button small{color:#929aaa;font-size:9px}
+.short-privacy-option{display:flex!important;align-items:center;gap:9px;margin:9px 0;color:#c5cad4;font-size:10px}.short-privacy-option input[type=checkbox]{width:15px;height:15px;accent-color:#8b7bff}.short-privacy-option input[type=range]{flex:1;accent-color:#8b7bff}.short-privacy-option select{margin-left:auto;padding:7px;border:1px solid #ffffff20;border-radius:8px;background:#1a1d25;color:#fff}
+.message p{font-size:calc(13px * var(--morrow-message-scale,1))}
+.morrow-light{color-scheme:light;background:#eef0f5;color:#1b2230}
+.morrow-light .layout,.morrow-light .main,.morrow-light .channels,.morrow-light .members{background:#f4f6fa;color:#1d2634}
+.morrow-light .main header,.morrow-light .channels .workspace,.morrow-light .tg-profile-info{background:#fff;color:#1d2634;border-color:#dfe3eb}
+.morrow-light .message p,.morrow-light .tg-info-row p{color:#283345}
+.morrow-light .message{background:#fff;border-color:#e3e7ef}
+.morrow-light .message .meta b,.morrow-light .message-author{color:#27364a}
+.morrow-light .main footer{background:#fff;border-color:#dfe3eb}
+.morrow-light .main footer input{background:#f1f3f7;color:#1d2634}
+.morrow-light .morrow-shorts-view{background:#f0f1f6;color:#202737}
+.morrow-light .shorts-topbar{background:#fff;border-color:#dce1ea;color:#202737}
+.morrow-light .shorts-topbar b,.morrow-light .shorts-top-actions button{color:#202737}
+.morrow-light .shorts-topbar small{color:#687386}
+@media(max-width:650px){
+ .morrow-rail-action{min-height:55px}.morrow-rail-action small{font-size:6px}
+ .shorts-topbar{height:58px;flex-basis:58px;padding:8px 10px}.shorts-topbar b{font-size:12px}.shorts-topbar small{font-size:7px}.shorts-top-actions{gap:5px}.shorts-top-actions button{padding:8px 9px;font-size:9px}
+ .shorts-tabs{height:39px;flex-basis:39px}.shorts-tabs button{padding:7px 12px;font-size:9px}
+ .short-card{padding:5px 4px 8px;grid-template-columns:minmax(0,1fr) 48px}
+ .short-video-wrap{width:100%;border-radius:13px}
+ .short-actions{gap:13px;padding-left:2px}.short-actions button b{width:37px;height:37px;font-size:18px}
+ .short-caption{width:100%;padding:10px 9px 8px;border-radius:0 0 12px 12px}
+ .short-creator .avatar{width:27px;height:27px;flex-basis:27px}.short-creator-name{font-size:10px}.short-follow{padding:5px 9px}
+ .short-title{font-size:11px}.short-caption p{font-size:9px}
+ .short-profile-stats,.morrow-profile-social-stats{gap:2px;padding:10px 2px}.short-profile-stats b,.morrow-profile-social-stats b{font-size:12px}.short-profile-stats small,.morrow-profile-social-stats small{font-size:7px}
+}
