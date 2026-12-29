@@ -168,7 +168,10 @@ export default {async fetch(request,env){
   if(!body||!Array.isArray(body.messages)||body.messages.length<1||body.messages.length>16)return json({error:"Send between 1 and 16 recent messages."},400,origin);
   const messages=[];let total=0;for(const item of body.messages){if(!item||(item.role!=="user"&&item.role!=="assistant")||typeof item.content!=="string")continue;const content=item.content.trim();if(!content||content.length>2500)return json({error:"Each message must be 1–2500 characters."},400,origin);total+=content.length;messages.push({role:item.role,content});}
   if(!messages.length||total>10000||messages[messages.length-1].role!=="user")return json({error:"Conversation is too long or invalid."},400,origin);
-  const speaker=duoMode?String(body.speaker||"").toLowerCase():"jarvis";\n  if(duoMode&&speaker!=="jarvis"&&speaker!=="morrowsentinel")return json({error:"Unknown AI speaker."},400,origin);\n  const systemPrompt=duoMode?DUO_PROMPTS[speaker==="jarvis"?"jarvis":"sentinel"]:SYSTEM_PROMPT;\n  const modelChain=duoMode?(speaker==="jarvis"?["@cf/google/gemma-4-26b-a4b-it"]:["@cf/meta/llama-3.3-70b-instruct-fp8-fast"]):["@cf/google/gemma-4-26b-a4b-it","@cf/meta/llama-3.3-70b-instruct-fp8-fast"];
+  const speaker=duoMode?String(body.speaker||"").toLowerCase():"jarvis";
+  if(duoMode&&speaker!=="jarvis"&&speaker!=="morrowsentinel")return json({error:"Unknown AI speaker."},400,origin);
+  const systemPrompt=duoMode?DUO_PROMPTS[speaker==="jarvis"?"jarvis":"sentinel"]:SYSTEM_PROMPT;
+  const modelChain=duoMode?(speaker==="jarvis"?["@cf/google/gemma-4-26b-a4b-it"]:["@cf/meta/llama-3.3-70b-instruct-fp8-fast"]):["@cf/google/gemma-4-26b-a4b-it","@cf/meta/llama-3.3-70b-instruct-fp8-fast"];
   let answer="";
   let lastModelError=null;
   for(const model of modelChain){
