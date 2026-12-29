@@ -577,7 +577,7 @@ document.addEventListener("contextmenu",e=>{if(!e.target.closest("input,textarea
  function shortsView(){
   let v=document.getElementById("morrow-shorts-view");if(v)return v;
   v=document.createElement("section");v.id="morrow-shorts-view";v.className="morrow-shorts-view";
-  const main=document.querySelector(".main");if(!main)return null;main.append(v);return v;
+  const main=document.querySelector(".main");if(!main)return null;const nav=document.getElementById("morrow-bottom-nav");if(nav)main.insertBefore(v,nav);else main.append(v);return v;
  }
  function closeShorts(){
   const v=document.getElementById("morrow-shorts-view");if(v)v.hidden=true;
