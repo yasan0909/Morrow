@@ -558,3 +558,157 @@ boot().catch(bootError);
 document.documentElement.lang="en";document.documentElement.dir="ltr";
 
 document.addEventListener("contextmenu",e=>{if(!e.target.closest("input,textarea,[contenteditable=true]"))e.preventDefault()});document.addEventListener("selectstart",e=>{if(!e.target.closest("input,textarea,[contenteditable=true]"))e.preventDefault()});
+
+
+// ================= MORROW SHORTS v1 =================
+(function installMorrowShorts(){
+ if(window.__morrowShortsInstalled)return;window.__morrowShortsInstalled=true;
+ let shortsRows=[],shortsIndex=0,shortsObserver=null,shortsMode="For you";
+ const fmt=n=>Number(n||0).toLocaleString();
+ const safeTag=t=>String(t||"").replace(/^#/,"").toLowerCase().replace(/[^a-z0-9_\u0600-\u06ff]/g,"").slice(0,30);
+ function shortsNav(){
+  const rail=document.querySelector(".rail");if(!rail||document.getElementById("morrow-shorts-nav"))return;
+  const s=document.createElement("button");s.id="morrow-shorts-nav";s.className="morrow-rail-action";s.type="button";s.innerHTML='<span class="shorts-brand-icon">▶</span><small>Morrow Shorts</small>';s.onclick=openShorts;
+  const c=document.createElement("button");c.id="morrow-chats-nav";c.className="morrow-rail-action";c.type="button";c.innerHTML='<span class="chats-brand-icon">▤</span><small>Chats</small>';c.onclick=closeShorts;
+  const home=document.getElementById("server-home");rail.insertBefore(s,home||null);if(home)home.after(c);else rail.append(c);
+ }
+ const navWatch=new MutationObserver(shortsNav);navWatch.observe(document.getElementById("app"),{childList:true,subtree:true});shortsNav();
+ function shortsView(){
+  let v=document.getElementById("morrow-shorts-view");if(v)return v;
+  v=document.createElement("section");v.id="morrow-shorts-view";v.className="morrow-shorts-view";
+  const main=document.querySelector(".main");if(!main)return null;main.append(v);return v;
+ }
+ function closeShorts(){
+  const v=document.getElementById("morrow-shorts-view");if(v)v.hidden=true;
+  const main=document.querySelector(".main");if(main){main.classList.remove("shorts-open");main.querySelector("header")?.removeAttribute("hidden");document.getElementById("pinned-banner")?.removeAttribute("hidden");document.getElementById("feed")?.removeAttribute("hidden");main.querySelector("footer")?.removeAttribute("hidden");}
+  document.getElementById("morrow-chats-nav")?.classList.add("active");document.getElementById("morrow-shorts-nav")?.classList.remove("active");
+ }
+ async function openShorts(){
+  if(!db||!S.session)return toast("Sign in to open Morrow Shorts.");
+  const main=document.querySelector(".main"),v=shortsView();if(!main||!v)return;
+  main.classList.add("shorts-open");main.querySelector("header")?.setAttribute("hidden","");document.getElementById("pinned-banner")?.setAttribute("hidden","");document.getElementById("feed")?.setAttribute("hidden","");main.querySelector("footer")?.setAttribute("hidden","");
+  v.hidden=false;document.getElementById("morrow-shorts-nav")?.classList.add("active");document.getElementById("morrow-chats-nav")?.classList.remove("active");
+  v.innerHTML='<div class="shorts-topbar"><div><b>MORROW <span>SHORTS</span></b><small>Discover videos from the community</small></div><div class="shorts-top-actions"><button id="shorts-my-profile">My Shorts</button><button id="shorts-upload-open" class="shorts-upload-button">＋ Upload</button></div></div><div class="shorts-tabs"><button data-shorts-mode="For you" class="active">For you</button><button data-shorts-mode="Following">Following</button><button data-shorts-mode="Trending">Trending</button></div><div id="shorts-feed" class="shorts-feed"><div class="shorts-loading">Loading your feed…</div></div>';
+  document.getElementById("shorts-upload-open").onclick=shortsUploadModal;
+  document.getElementById("shorts-my-profile").onclick=()=>shortsProfile(S.me.id);
+  v.querySelectorAll("[data-shorts-mode]").forEach(b=>b.onclick=()=>{shortsMode=b.dataset.shortsMode;v.querySelectorAll("[data-shorts-mode]").forEach(x=>x.classList.toggle("active",x===b));loadShorts()});
+  await loadShorts();
+ }
+ async function loadShorts(){
+  const box=document.getElementById("shorts-feed");if(!box)return;box.innerHTML='<div class="shorts-loading">Loading videos…</div>';
+  let q=db.from("shorts_videos").select("id,user_id,title,description,hashtags,storage_path,video_url,created_at").order("created_at",{ascending:false}).limit(100);
+  if(shortsMode==="Following"){const f=await db.from("shorts_follows").select("following_id").eq("follower_id",S.session.user.id);const ids=(f.data||[]).map(x=>x.following_id);if(!ids.length){box.innerHTML='<div class="shorts-empty">Follow creators to see their videos here.</div>';return}q=q.in("user_id",ids)}
+  const {data,error}=await q;if(error){box.innerHTML='<div class="shorts-empty">Shorts could not load: '+esc(error.message)+'</div>';return}
+  const rows=data||[];if(!rows.length){box.innerHTML='<div class="shorts-empty"><b>No videos yet</b><span>Be the first to publish a Short.</span><button id="shorts-empty-upload">Upload a video</button></div>';document.getElementById("shorts-empty-upload").onclick=shortsUploadModal;return}
+  const ids=rows.map(x=>x.id),uids=[...new Set(rows.map(x=>x.user_id))];
+  const [pr,lr,vr,cr,fr,likedTags]=await Promise.all([
+   db.from("profiles").select("id,username,display_name,avatar_url,is_verified").in("id",uids),
+   db.from("shorts_likes").select("video_id,user_id").in("video_id",ids),
+   db.from("shorts_views").select("video_id").in("video_id",ids),
+   db.from("shorts_comments").select("video_id").in("video_id",ids),
+   db.from("shorts_follows").select("following_id").eq("follower_id",S.session.user.id),
+   db.from("shorts_likes").select("video_id").eq("user_id",S.session.user.id)
+  ]);
+  const profileMap=Object.fromEntries((pr.data||[]).map(x=>[x.id,x])),likedIds=new Set((lr.data||[]).filter(x=>x.user_id===S.session.user.id).map(x=>x.video_id)),following=new Set((fr.data||[]).map(x=>x.following_id));
+  const counts=(arr)=>arr.reduce((m,x)=>(m[x.video_id]=(m[x.video_id]||0)+1,m),{});
+  const likes=counts(lr.data||[]),views=counts(vr.data||[]),comments=counts(cr.data||[]);
+  let interests=[];const ownLiked=(likedTags.data||[]).map(x=>x.video_id);
+  if(ownLiked.length){const lrows=await db.from("shorts_videos").select("hashtags").in("id",ownLiked);interests=(lrows.data||[]).flatMap(x=>x.hashtags||[])}
+  rows.forEach(x=>{x._score=(x.hashtags||[]).reduce((n,t)=>n+(interests.includes(t)?3:0),0)+(following.has(x.user_id)?2:0)+(Math.log1p(views[x.id]||0)*.15)+(new Date(x.created_at).getTime()/1e13);});
+  if(shortsMode==="For you")rows.sort((a,b)=>b._score-a._score);if(shortsMode==="Trending")rows.sort((a,b)=>(views[b.id]||0)+(likes[b.id]||0)*2-(views[a.id]||0)-(likes[a.id]||0)*2);
+  shortsRows=rows.map(x=>({...x,profile:profileMap[x.user_id],liked:likedIds.has(x.id),following:following.has(x.user_id),likeCount:likes[x.id]||0,viewCount:views[x.id]||0,commentCount:comments[x.id]||0}));
+  box.innerHTML=shortsRows.map((x,i)=>'<article class="short-card" data-short-id="'+x.id+'"><div class="short-video-wrap"><video class="short-video" src="'+esc(x.video_url)+'" playsinline muted loop preload="'+(i<2?'auto':'metadata')+'" controls></video><div class="short-video-overlay"><span class="short-video-index">'+(i+1)+' / '+shortsRows.length+'</span><button class="short-sound" type="button" aria-label="Toggle sound">Sound off</button></div></div><div class="short-actions"><button data-short-like="'+x.id+'" class="'+(x.liked?'liked':'')+'"><b>♥</b><span>'+fmt(x.likeCount)+'</span></button><button data-short-comments="'+x.id+'"><b>▢</b><span>'+fmt(x.commentCount)+'</span></button><button data-short-share="'+x.id+'"><b>↗</b><span>Share</span></button><small>◉ '+fmt(x.viewCount)+' views</small></div><div class="short-caption"><div class="short-creator">'+avatar(x.profile||{}).replace('class="avatar"','class="avatar" data-profile-id="'+x.user_id+'"')+'<button class="short-creator-name" data-short-profile="'+x.user_id+'">'+esc(displayName(x.profile||{}))+(x.profile?.is_verified?check:'')+'</button><button class="short-follow '+(x.following?'following':'')+'" data-short-follow="'+x.user_id+'">'+(x.following?'Following':'Follow')+'</button></div><b class="short-title">'+esc(x.title||"Untitled Short")+'</b><p>'+esc(x.description||"")+'</p><div class="short-tags">'+(x.hashtags||[]).map(t=>'<button data-short-tag="'+esc(t)+'">#'+esc(t)+'</button>').join("")+'</div></div></article>').join("");
+  box.querySelectorAll("[data-short-like]").forEach(b=>b.onclick=()=>toggleShortLike(b.dataset.shortLike,b));
+  box.querySelectorAll("[data-short-comments]").forEach(b=>b.onclick=()=>shortsComments(b.dataset.shortComments));
+  box.querySelectorAll("[data-short-share]").forEach(b=>b.onclick=()=>shortsShare(b.dataset.shortShare));
+  box.querySelectorAll("[data-short-follow]").forEach(b=>b.onclick=()=>toggleShortFollow(b.dataset.shortFollow,b));
+  box.querySelectorAll("[data-short-profile]").forEach(b=>b.onclick=()=>shortsProfile(b.dataset.shortProfile));
+  box.querySelectorAll("[data-short-tag]").forEach(b=>b.onclick=()=>{shortsMode="Trending";loadShorts()});
+  box.querySelectorAll(".short-sound").forEach(b=>b.onclick=()=>{const video=b.closest(".short-card").querySelector("video");video.muted=!video.muted;b.textContent=video.muted?"Sound off":"Sound on"});
+  if(shortsObserver)shortsObserver.disconnect();
+  shortsObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{const video=entry.target.querySelector("video");if(entry.isIntersecting&&entry.intersectionRatio>.65){video.play().catch(()=>{});db.rpc("morrow_shorts_record_view",{p_video_id:entry.target.dataset.shortId}).then(({data,error})=>{if(error)console.warn(error);else if(data){const item=shortsRows.find(x=>x.id===entry.target.dataset.shortId);if(item)item.viewCount++}})}else video.pause()}),{threshold:[.25,.65,.9]});
+  box.querySelectorAll(".short-card").forEach(el=>shortsObserver.observe(el));
+ }
+ async function toggleShortLike(id,button){
+  const row=shortsRows.find(x=>x.id===id);if(!row)return;
+  const result=row.liked?await db.from("shorts_likes").delete().eq("video_id",id).eq("user_id",S.session.user.id):await db.from("shorts_likes").insert({video_id:id,user_id:S.session.user.id});
+  if(result.error)return toast(result.error.message);row.liked=!row.liked;row.likeCount+=row.liked?1:-1;button.classList.toggle("liked",row.liked);button.querySelector("span").textContent=fmt(row.likeCount);
+ }
+ async function toggleShortFollow(id,button){
+  if(id===S.session.user.id)return;
+  const {data}=await db.from("shorts_follows").select("follower_id").eq("follower_id",S.session.user.id).eq("following_id",id).maybeSingle();
+  const r=data?await db.from("shorts_follows").delete().eq("follower_id",S.session.user.id).eq("following_id",id):await db.from("shorts_follows").insert({follower_id:S.session.user.id,following_id:id});
+  if(r.error)return toast(r.error.message);button.classList.toggle("following",!data);button.textContent=data?"Follow":"Following";toast(data?"Unfollowed":"Following");
+ }
+ function shortsUploadModal(){
+  modal('<div class="short-upload"><small class="eyebrow">MORROW SHORTS</small><h2>Upload a video</h2><p class="muted">MP4, WebM or MOV · Maximum 15 MB. Videos stay on your profile until you delete them.</p><form id="short-upload-form"><label>Video<input id="short-file" type="file" accept="video/mp4,video/webm,video/quicktime,video/x-m4v" required></label><label>Title<input id="short-title" maxlength="90" placeholder="Give your video a title"></label><label>Description<textarea id="short-description" maxlength="500" placeholder="Tell people about your video"></textarea></label><label>Hashtags <small>(up to 5)</small><input id="short-tags" maxlength="180" placeholder="#football #gaming #morrow"></label><div class="short-upload-progress" hidden><div><b id="short-upload-percent">0%</b><span id="short-upload-size">0 MB / 0 MB</span></div><progress id="short-upload-bar" max="100" value="0"></progress></div><p id="short-upload-status" class="muted"></p><button class="primary" id="short-upload-submit" type="submit">Publish Short</button></form></div>');
+  const form=document.getElementById("short-upload-form");form.onsubmit=async e=>{
+   e.preventDefault();const file=document.getElementById("short-file").files?.[0];if(!file)return;
+   if(file.size>15*1024*1024)return toast("Video must be 15 MB or smaller.");
+   if(!["video/mp4","video/webm","video/quicktime","video/x-m4v"].includes(file.type))return toast("Only MP4, WebM or MOV videos are supported.");
+   const title=document.getElementById("short-title").value.trim(),description=document.getElementById("short-description").value.trim(),tags=[...new Set(document.getElementById("short-tags").value.split(/[\s,]+/).map(safeTag).filter(Boolean))].slice(0,5);
+   const btn=document.getElementById("short-upload-submit"),prog=document.querySelector(".short-upload-progress"),bar=document.getElementById("short-upload-bar"),percent=document.getElementById("short-upload-percent"),size=document.getElementById("short-upload-size"),status=document.getElementById("short-upload-status");
+   btn.disabled=true;prog.hidden=false;status.textContent="Preparing secure upload…";
+   try{
+    const session=(await db.auth.getSession()).data.session;if(!session)throw new Error("Session expired. Sign in again.");
+    const ext=file.type==="video/webm"?"webm":file.type==="video/quicktime"?"mov":"mp4",path=S.session.user.id+"/"+crypto.randomUUID()+"."+ext;
+    await new Promise((resolve,reject)=>{const xhr=new XMLHttpRequest(),url=cfg.supabaseUrl+"/storage/v1/object/morrow-shorts/"+path.split("/").map(encodeURIComponent).join("/");xhr.open("POST",url);xhr.setRequestHeader("apikey",cfg.supabaseAnonKey);xhr.setRequestHeader("Authorization","Bearer "+session.access_token);xhr.setRequestHeader("Content-Type",file.type);xhr.setRequestHeader("x-upsert","false");xhr.upload.onprogress=e=>{if(e.lengthComputable){const n=Math.round(e.loaded/e.total*100);bar.value=n;percent.textContent=n+"%";size.textContent=(e.loaded/1048576).toFixed(2)+" MB / "+(e.total/1048576).toFixed(2)+" MB";status.textContent="Uploading video…"}};xhr.onload=()=>xhr.status>=200&&xhr.status<300?resolve():reject(new Error("Upload failed ("+xhr.status+"): "+xhr.responseText));xhr.onerror=()=>reject(new Error("Network error during upload."));xhr.send(file)});
+    const url=db.storage.from("morrow-shorts").getPublicUrl(path).data.publicUrl;
+    const {error}=await db.from("shorts_videos").insert({user_id:S.session.user.id,title,description,hashtags:tags,storage_path:path,video_url:url});if(error)throw error;
+    $("#modal").innerHTML="";toast("Your Short is published.");await loadShorts();
+   }catch(err){console.error("Short upload:",err);status.textContent=err.message||String(err);btn.disabled=false}
+  };
+ }
+ async function shortsComments(id){
+  const row=shortsRows.find(x=>x.id===id);if(!row)return;
+  const {data,error}=await db.from("shorts_comments").select("id,user_id,body,created_at").eq("video_id",id).order("created_at",{ascending:true}).limit(100);if(error)return toast(error.message);
+  const uids=[...new Set((data||[]).map(x=>x.user_id))],pr=uids.length?await db.from("profiles").select("id,display_name,username").in("id",uids):{data:[]},pm=Object.fromEntries((pr.data||[]).map(x=>[x.id,x]));
+  modal('<div class="short-comments"><small class="eyebrow">MORROW SHORTS</small><h2>Comments</h2><div class="short-comment-list">'+(data||[]).map(x=>'<article><b>'+esc(displayName(pm[x.user_id]||{}))+'</b><p>'+esc(x.body)+'</p><small>'+new Date(x.created_at).toLocaleString()+'</small>'+(x.user_id===S.session.user.id?'<button data-short-comment-delete="'+x.id+'">Delete</button>':"")+'</article>').join("")+'</div><form id="short-comment-form"><input id="short-comment-input" maxlength="500" placeholder="Add a comment…" required><button class="primary">Post</button></form></div>');
+  $("#short-comment-form").onsubmit=async e=>{e.preventDefault();const body=$("#short-comment-input").value.trim();if(!body)return;const r=await db.from("shorts_comments").insert({video_id:id,user_id:S.session.user.id,body});if(r.error)return toast(r.error.message);await shortsComments(id)};
+  document.querySelectorAll("[data-short-comment-delete]").forEach(b=>b.onclick=async()=>{const r=await db.from("shorts_comments").delete().eq("id",b.dataset.shortCommentDelete).eq("user_id",S.session.user.id);if(r.error)return toast(r.error.message);await shortsComments(id)});
+ }
+ async function shortsShare(id){
+  const row=shortsRows.find(x=>x.id===id);if(!row)return;
+  const {data:dms}=await db.from("dm_conversations").select("id,user_a,user_b").or("user_a.eq."+S.session.user.id+",user_b.eq."+S.session.user.id);
+  const ids=[...new Set((dms||[]).map(x=>x.user_a===S.session.user.id?x.user_b:x.user_a))],pr=ids.length?await db.from("profiles").select("id,username,display_name").in("id",ids):{data:[]};
+  modal('<small class="eyebrow">SHARE SHORT</small><h2>Send to</h2><div class="short-share-list"><button id="short-share-general"># General</button>'+ (pr.data||[]).map(p=>'<button data-short-share-user="'+p.id+'">'+esc(displayName(p))+'</button>').join("")+'</div>');
+  $("#short-share-general").onclick=async()=>{const r=await db.from("messages").insert({room_id:S.room?.id||window.__morrowGeneralRoom?.id,user_id:S.session.user.id,body:"Shared a Morrow Short: "+row.video_url});if(r.error)return toast(r.error.message);$("#modal").innerHTML="";toast("Shared to General.")};
+  document.querySelectorAll("[data-short-share-user]").forEach(b=>b.onclick=async()=>{const peer=b.dataset.shortShareUser,conv=(dms||[]).find(x=>[x.user_a,x.user_b].includes(peer));if(!conv)return toast("Open a direct chat with this member first.");const r=await db.from("dm_messages").insert({conversation_id:conv.id,sender_id:S.session.user.id,body:"Shared a Morrow Short: "+row.video_url});if(r.error)return toast(r.error.message);$("#modal").innerHTML="";toast("Shared to direct messages.")});
+ }
+ async function shortsProfile(id){
+  const {data:p,error}=await db.from("profiles").select("*").eq("id",id).single();if(error)return toast(error.message);
+  const [followers,following,posts,likes]=await Promise.all([
+   db.from("shorts_follows").select("follower_id",{count:"exact",head:true}).eq("following_id",id),
+   db.from("shorts_follows").select("following_id",{count:"exact",head:true}).eq("follower_id",id),
+   db.from("shorts_videos").select("id",{count:"exact",head:true}).eq("user_id",id),
+   db.from("shorts_likes").select("video_id,shorts_videos!inner(user_id)").eq("shorts_videos.user_id",id)
+  ]);
+  const fcount=followers.count||0,icount=following.count||0,postCount=posts.count||0,likeCount=(likes.data||[]).length;
+  const {data:follow}=id===S.session.user.id?{data:null}:await db.from("shorts_follows").select("follower_id").eq("follower_id",S.session.user.id).eq("following_id",id).maybeSingle();
+  modal('<div class="short-profile"><div class="short-profile-head">'+avatar(p)+'<div><h2>'+esc(displayName(p))+badges(p)+'</h2><small>@'+esc(p.username)+'</small></div></div><div class="short-profile-stats"><button data-short-list="followers"><b>'+fmt(fcount)+'</b><small>Followers</small></button><button data-short-list="following"><b>'+fmt(icount)+'</b><small>Following</small></button><div><b>'+fmt(likeCount)+'</b><small>Likes received</small></div><div><b>'+fmt(postCount)+'</b><small>Posts</small></div></div>'+(id!==S.session.user.id?'<button id="short-profile-follow" class="short-follow '+(follow?'following':'')+'">'+(follow?'Following':'Follow')+'</button>':'<button id="short-profile-upload" class="primary">＋ Upload video</button>')+'<div class="short-profile-grid" id="short-profile-grid">Loading videos…</div></div>');
+  if(id!==S.session.user.id)$("#short-profile-follow").onclick=async()=>{await toggleShortFollow(id,$("#short-profile-follow"))};else $("#short-profile-upload").onclick=shortsUploadModal;
+  document.querySelectorAll("[data-short-list]").forEach(b=>b.onclick=()=>shortsFollowList(id,b.dataset.shortList,p));
+  const {data:videos}=await db.from("shorts_videos").select("id,title,video_url,created_at").eq("user_id",id).order("created_at",{ascending:false});
+  $("#short-profile-grid").innerHTML=(videos||[]).map(v=>'<button data-short-open="'+v.id+'"><video src="'+esc(v.video_url)+'" muted playsinline preload="metadata"></video><b>'+esc(v.title||"Short")+'</b></button>').join("")||'<p class="muted">No Shorts yet.</p>';
+  document.querySelectorAll("[data-short-open]").forEach(b=>b.onclick=()=>{$("#modal").innerHTML="";openShorts()});
+ }
+ async function shortsFollowList(id,kind,p){
+  const hidden=kind==="followers"?p.hide_followers:p.hide_following;if(hidden&&id!==S.session.user.id)return toast("This list is hidden by the user.");
+  const field=kind==="followers"?"follower_id":"following_id",target=kind==="followers"?"following_id":"follower_id";
+  const {data,error}=await db.from("shorts_follows").select(field).eq(target,id);if(error)return toast(error.message);
+  const ids=(data||[]).map(x=>x[field]),pr=ids.length?await db.from("profiles").select("id,display_name,username,is_verified").in("id",ids):{data:[]};
+  modal('<div class="short-follow-list"><small class="eyebrow">MORROW SHORTS</small><h2>'+(kind==="followers"?"Followers":"Following")+'</h2>'+(pr.data||[]).map(x=>'<button data-short-person="'+x.id+'">'+esc(displayName(x))+(x.is_verified?check:"")+'<small>@'+esc(x.username)+'</small></button>').join("")||'<p class="muted">No members to show.</p>'+'</div>');
+  document.querySelectorAll("[data-short-person]").forEach(b=>b.onclick=()=>shortsProfile(b.dataset.shortPerson));
+ }
+ const originalProfileModal=profileModal;
+ profileModal=function(){originalProfileModal();const host=document.querySelector(".settings-profile");if(!host||document.getElementById("shorts-privacy-settings"))return;const section=document.createElement("section");section.id="shorts-privacy-settings";section.innerHTML='<div class="settings-section-title">MORROW SHORTS PRIVACY</div><label class="short-privacy-option"><input id="short-hide-followers" type="checkbox"> Hide my followers list</label><label class="short-privacy-option"><input id="short-hide-following" type="checkbox"> Hide my following list</label><div class="settings-section-title">DISPLAY</div><label class="short-privacy-option">Message size <input id="morrow-message-scale" type="range" min="0.85" max="1.25" step="0.05"></label><label class="short-privacy-option">Theme <select id="morrow-theme-select"><option value="dark">Dark</option><option value="light">Light</option></select></label>';host.insertBefore(section,host.querySelector("#logout")||null);
+  const a=$("#short-hide-followers"),b=$("#short-hide-following"),scale=$("#morrow-message-scale"),theme=$("#morrow-theme-select");a.checked=!!S.me.hide_followers;b.checked=!!S.me.hide_following;scale.value=localStorage.getItem("morrow-message-scale")||"1";theme.value=localStorage.getItem("morrow-theme")||"dark";applyDisplayPrefs();
+  const savePrivacy=async()=>{const r=await db.from("profiles").update({hide_followers:a.checked,hide_following:b.checked}).eq("id",S.session.user.id);if(r.error)return toast(r.error.message);S.me.hide_followers=a.checked;S.me.hide_following=b.checked;toast("Privacy settings saved.")};a.onchange=savePrivacy;b.onchange=savePrivacy;scale.oninput=()=>{localStorage.setItem("morrow-message-scale",scale.value);applyDisplayPrefs()};theme.onchange=()=>{localStorage.setItem("morrow-theme",theme.value);applyDisplayPrefs()};
+ };
+ function applyDisplayPrefs(){document.documentElement.style.setProperty("--morrow-message-scale",localStorage.getItem("morrow-message-scale")||"1");document.body.classList.toggle("morrow-light",localStorage.getItem("morrow-theme")==="light")}
+ const originalPublicProfile=publicProfile;
+ publicProfile=async function(id){await originalPublicProfile(id);const host=document.querySelector(".tg-profile");if(!host)return;const [f,ing,posts,likes]=await Promise.all([db.from("shorts_follows").select("follower_id",{count:"exact",head:true}).eq("following_id",id),db.from("shorts_follows").select("following_id",{count:"exact",head:true}).eq("follower_id",id),db.from("shorts_videos").select("id",{count:"exact",head:true}).eq("user_id",id),db.from("shorts_likes").select("video_id,shorts_videos!inner(user_id)").eq("shorts_videos.user_id",id)]);const p=await db.from("profiles").select("hide_followers,hide_following").eq("id",id).single();const stats=document.createElement("div");stats.className="morrow-profile-social-stats";stats.innerHTML='<button data-short-list="followers"><b>'+(p.data?.hide_followers&&id!==S.session.user.id?"Hidden":fmt(f.count||0))+'</b><small>Followers</small></button><button data-short-list="following"><b>'+(p.data?.hide_following&&id!==S.session.user.id?"Hidden":fmt(ing.count||0))+'</b><small>Following</small></button><div><b>'+fmt((likes.data||[]).length)+'</b><small>Likes</small></div><div><b>'+fmt(posts.count||0)+'</b><small>Posts</small></div>';host.querySelector(".tg-profile-actions")?.before(stats);stats.querySelectorAll("[data-short-list]").forEach(b=>b.onclick=()=>shortsFollowList(id,b.dataset.shortList,p.data||{}));const postTab=host.querySelector('[data-profile-tab="posts"]');postTab?.addEventListener("click",async()=>{const box=document.getElementById("tg-profile-other");const {data}=await db.from("shorts_videos").select("id,title,video_url,created_at").eq("user_id",id).order("created_at",{ascending:false});box.classList.remove("tg-empty-tab");box.innerHTML='<div class="short-profile-grid">'+(data||[]).map(v=>'<button data-profile-short="'+v.id+'"><video src="'+esc(v.video_url)+'" muted playsinline preload="metadata"></video><b>'+esc(v.title||"Short")+'</b>'+(id===S.session.user.id?'<span class="short-post-controls"><button data-short-edit="'+v.id+'">Edit</button><button data-short-delete="'+v.id+'">Delete</button></span>':"")+'</button>').join("")+'</div>'||'<p class="muted">No Shorts yet.</p>';box.querySelectorAll("[data-profile-short]").forEach(x=>x.onclick=e=>{if(e.target.closest("[data-short-edit],[data-short-delete]"))return;$("#modal").innerHTML="";openShorts()});box.querySelectorAll("[data-short-edit]").forEach(x=>x.onclick=e=>{e.stopPropagation();shortsEdit(x.dataset.shortEdit)});box.querySelectorAll("[data-short-delete]").forEach(x=>x.onclick=e=>{e.stopPropagation();shortsDelete(x.dataset.shortDelete)});});};
+ async function shortsEdit(id){const {data:v,error}=await db.from("shorts_videos").select("*").eq("id",id).eq("user_id",S.session.user.id).single();if(error)return toast(error.message);modal('<small class="eyebrow">EDIT SHORT</small><h2>Edit details</h2><form id="short-edit-form"><label>Title<input id="short-edit-title" maxlength="90" value="'+esc(v.title)+'"></label><label>Description<textarea id="short-edit-description" maxlength="500">'+esc(v.description)+'</textarea></label><label>Hashtags<input id="short-edit-tags" value="'+esc((v.hashtags||[]).map(t=>"#"+t).join(" "))+'"></label><button class="primary">Save changes</button></form>');$("#short-edit-form").onsubmit=async e=>{e.preventDefault();const tags=[...new Set($("#short-edit-tags").value.split(/[\s,]+/).map(safeTag).filter(Boolean))].slice(0,5),r=await db.from("shorts_videos").update({title:$("#short-edit-title").value.trim(),description:$("#short-edit-description").value.trim(),hashtags:tags}).eq("id",id).eq("user_id",S.session.user.id);if(r.error)return toast(r.error.message);toast("Short updated.");publicProfile(S.me.id)}}
+ async function shortsDelete(id){if(!confirm("Delete this Short permanently?"))return;const {data:v,error}=await db.from("shorts_videos").select("storage_path").eq("id",id).eq("user_id",S.session.user.id).single();if(error)return toast(error.message);const del=await db.storage.from("morrow-shorts").remove([v.storage_path]);if(del.error)return toast(del.error.message);const r=await db.from("shorts_videos").delete().eq("id",id).eq("user_id",S.session.user.id);if(r.error)return toast(r.error.message);toast("Short deleted.");publicProfile(S.me.id)}
+ applyDisplayPrefs();
+})();
