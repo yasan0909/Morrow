@@ -157,7 +157,8 @@ export default {async fetch(request,env){
   const origin=request.headers.get("Origin")||"*";const url=new URL(request.url);
   if(request.method==="OPTIONS")return new Response(null,{status:204,headers:cors(origin)});
   if(request.method==="GET"&&(url.pathname==="/"||url.pathname==="/health"))return json({status:"online",service:"Morrow Jarvis",checks:{aiBinding:!!env.AI,supabaseUrl:!!env.SUPABASE_URL,supabaseKey:!!env.SUPABASE_ANON_KEY}},200,origin);
-  if(request.method!=="POST"||(url.pathname!=="/chat"&&url.pathname!=="/duo"))return json({error:"Not found."},404,origin);\n  const duoMode=url.pathname==="/duo";
+  if(request.method!=="POST"||(url.pathname!=="/chat"&&url.pathname!=="/duo"))return json({error:"Not found."},404,origin);
+  const duoMode=url.pathname==="/duo";
   if(!env.AI||!env.SUPABASE_URL||!env.SUPABASE_ANON_KEY)return json({error:"Jarvis service configuration is incomplete."},503,origin);
   const auth=request.headers.get("Authorization")||"";if(!auth.startsWith("Bearer "))return json({error:"Sign in to Morrow first."},401,origin);
   const token=auth.slice(7);if(token.length<20||token.length>4096)return json({error:"Invalid session."},401,origin);
