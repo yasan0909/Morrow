@@ -3,6 +3,9 @@
 -- Requires the existing reply_to migration and both AI profiles to be configured.
 
 alter table public.messages
+ add column if not exists reply_to uuid references public.messages(id) on delete set null;
+
+alter table public.messages
  add column if not exists ai_duo_session_id uuid;
 
 create index if not exists messages_ai_duo_session_idx
