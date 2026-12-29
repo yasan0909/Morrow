@@ -787,3 +787,21 @@ body{font-family:var(--morrow-ui-font,"DM Sans",sans-serif)}
 
 .profile-gift-thumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#101116;border-radius:inherit}
 .profile-gift-thumb:has(video){background:#101116!important}
+
+.morrow-shop-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.morrow-shop-card{overflow:hidden;border:1px solid #ffffff16;border-radius:15px;background:#ffffff06}
+.morrow-shop-art{height:150px;display:grid;place-items:center;background:#101116}
+.morrow-shop-art video{width:100%;height:100%;object-fit:contain;background:#101116;pointer-events:none}
+.morrow-shop-art>span{font-size:58px}
+.morrow-shop-copy{display:grid;gap:6px;padding:12px}
+.morrow-shop-copy small{color:#aa9cff;font-size:9px;font-weight:850;letter-spacing:.1em}.morrow-shop-copy b{font-size:13px}.morrow-shop-copy p{margin:0;color:#9da5b5;font-size:10px;line-height:1.45}.morrow-shop-copy strong{font-size:11px;color:#e8cc7c}.morrow-shop-copy button{width:100%;margin-top:4px}
+.owned-gift-art{width:52px;height:52px;display:grid;place-items:center;overflow:hidden;border-radius:10px;background:#101116}
+.owned-gift-art video{width:100%;height:100%;object-fit:contain;pointer-events:none}.owned-gift-art span{font-size:24px}
+.morrow-system-gift{display:flex;flex-direction:column;align-items:center;gap:7px;width:min(88%,320px);margin:14px auto;padding:10px 12px;color:#b9c0ce;text-align:center}
+.morrow-system-gift>small{font-size:8px;font-weight:900;letter-spacing:.14em;color:#9b8cff}.morrow-system-gift>p{margin:0;font-size:11px;line-height:1.5;color:inherit}
+.morrow-system-gift-art{width:116px;height:116px;display:grid;place-items:center;overflow:hidden;background:#101116;border-radius:50%;pointer-events:none}
+.morrow-system-gift-art video{width:100%;height:100%;object-fit:contain;background:#101116;pointer-events:none}
+.morrow-chat-subpage .morrow-bottom-nav{display:flex!important;visibility:visible!important;opacity:1!important}
+.short-video::-webkit-media-controls,.short-video::-webkit-media-controls-enclosure{display:none!important}
+.message-video,.morrow-gift-animation{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+@media(max-width:650px){.morrow-shop-grid{grid-template-columns:1fr 1fr}.morrow-shop-art{height:118px}}
