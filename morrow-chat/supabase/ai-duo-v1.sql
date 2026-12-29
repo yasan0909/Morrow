@@ -43,14 +43,14 @@ begin
 
  select id into v_room from public.chat_rooms where slug='general' and is_public=true limit 1;
  select id into v_jarvis from public.profiles where lower(username)='jarvis' and is_ai=true limit 1;
- select id into v_sentinel from public.profiles where lower(username)='morrowSentinel' and is_ai=true limit 1;
+ select id into v_sentinel from public.profiles where lower(username)='morrowsentinel' and is_ai=true limit 1;
  if v_room is null then raise exception 'General room is not configured'; end if;
  if v_jarvis is null then raise exception 'Jarvis AI profile is not configured'; end if;
  if v_sentinel is null then raise exception 'Morrow Sentinel AI profile is not configured'; end if;
 
  if lower(p_speaker_username)='jarvis' then
   v_speaker:=v_jarvis; v_expected:=v_sentinel;
- elsif lower(p_speaker_username)='morrowSentinel' then
+ elsif lower(p_speaker_username)='morrowsentinel' then
   v_speaker:=v_sentinel; v_expected:=v_jarvis;
  else
   raise exception 'Unknown AI speaker';
