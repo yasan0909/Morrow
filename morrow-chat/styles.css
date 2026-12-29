@@ -687,3 +687,9 @@ body{font-family:var(--morrow-ui-font,"DM Sans",sans-serif)}
 .main.shorts-open .short-card{padding-bottom:68px}
 .main.shorts-open .short-caption{padding-bottom:12px}
 @media(max-width:650px){.morrow-bottom-nav{bottom:max(7px,env(safe-area-inset-bottom));gap:4px;padding:5px;border-radius:15px}.morrow-bottom-action{min-width:118px;padding:7px 10px}.morrow-bottom-action b{font-size:9px}.main.shorts-open .short-card{padding-bottom:63px}}
+
+.message{padding:calc(10px * var(--morrow-message-scale,1)) calc(12px * var(--morrow-message-scale,1));border-radius:calc(12px * var(--morrow-message-scale,1))}
+.message .meta{font-size:calc(10px * var(--morrow-message-scale,1))}
+.message .actions button{font-size:calc(9px * var(--morrow-message-scale,1));padding:calc(4px * var(--morrow-message-scale,1)) calc(7px * var(--morrow-message-scale,1))}
+.settings-profile .settings-cover{padding:17px;border:1px solid #ffffff13;border-radius:16px;background:linear-gradient(120deg,#25243b,#151923 70%);margin-bottom:18px}
+.settings-profile .settings-section-title{margin-top:19px}
