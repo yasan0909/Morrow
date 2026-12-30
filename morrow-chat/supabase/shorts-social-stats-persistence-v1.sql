@@ -26,8 +26,8 @@ declare
   adjusted_likes bigint := 0;
 begin
   select count(*) into actual_likes from public.shorts_likes where video_id=old.id;
-  select coalesce(likes_delta,0) into adjusted_likes
-    from public.shorts_counter_adjustments where video_id=old.id;
+  select coalesce((select likes_delta from public.shorts_counter_adjustments where video_id=old.id),0)
+    into adjusted_likes;
   insert into public.shorts_profile_counter_adjustments(user_id,likes_delta,updated_at)
     values(old.user_id,greatest(0,actual_likes+adjusted_likes),now())
   on conflict(user_id) do update
