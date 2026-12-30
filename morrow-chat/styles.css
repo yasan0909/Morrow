@@ -827,3 +827,22 @@ body{font-family:var(--morrow-ui-font,"DM Sans",sans-serif)}
 .morrow-confirm-actions button{min-width:92px;padding:10px 14px;border-radius:10px}
 
 .morrow-droid-artwork{mix-blend-mode:screen!important;background:transparent!important}
+
+
+/* Morrow collectible layering: backdrop stays behind the complete artwork. */
+.profile-gift-thumb{isolation:isolate;background:#090b12}
+.profile-gift-thumb>.collectible-backdrop{z-index:0}
+.profile-gift-thumb>img,.profile-gift-thumb>video{position:relative;z-index:2;display:block;width:100%;height:100%;object-fit:contain;background:transparent}
+.profile-gift-thumb>video{position:absolute;inset:0}
+.profile-gift-thumb .morrow-droid-artwork{mix-blend-mode:normal!important;opacity:1!important;filter:none!important}
+.profile-gift-thumb:has(.collectible-backdrop){background:#090b12!important}
+.morrow-shop-art{position:relative;overflow:hidden}
+.morrow-shop-horse-art{display:block;width:100%;height:100%;max-height:150px;object-fit:contain}
+.profile-gifts[hidden],.tg-profile-content[hidden]{display:none!important}
+.profile-short-tile{min-width:0;display:grid;gap:5px}
+.profile-short-open{display:grid;gap:5px;min-width:0;width:100%;padding:5px;border:1px solid #ffffff12;border-radius:9px;background:#ffffff08;color:#eee;text-align:left}
+.profile-short-open video{width:100%;aspect-ratio:9/13;object-fit:cover;border-radius:6px;background:#050505}
+.profile-short-open b{font-size:9px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.profile-short-tile .short-post-controls{display:flex}
+.tg-profile-tabs{position:sticky;top:0;z-index:3;display:flex;gap:5px;overflow-x:auto;background:var(--panel,#151821);scrollbar-width:none}
+.tg-profile-tabs button{flex:0 0 auto;white-space:nowrap}
