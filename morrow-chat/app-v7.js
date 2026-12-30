@@ -193,24 +193,25 @@ async function refreshMentionBadge(){
  const n=count||0;b.hidden=n===0;const badge=b.querySelector("i");if(badge)badge.textContent=n>99?"99+":String(n);
 }
 async function openMentionInbox(){
- const {data,error}=await db.from("chat_mentions").select("id,scope,message_id,room_id,conversation_id,created_at,mentioner_id").eq("recipient_id",S.session.user.id).is("read_at",null).order("created_at",{ascending:false}).limit(100);
+ const {data:item,error}=await db.from("chat_mentions").select("id,scope,message_id,room_id,conversation_id").eq("recipient_id",S.session.user.id).is("read_at",null).order("created_at",{ascending:false}).limit(1).maybeSingle();
  if(error)return toast(error.message);
- const ids=[...new Set((data||[]).map(x=>x.mentioner_id))],pr=ids.length?await db.from("profiles").select("id,username,display_name").in("id",ids):{data:[]},pm=Object.fromEntries((pr.data||[]).map(x=>[x.id,x]));
- if(!data?.length){await refreshMentionBadge();return}
- modal('<div class="morrow-mention-inbox"><small class="eyebrow">MENTIONS</small><h2>You were mentioned</h2>'+data.map(x=>'<button data-mention-id="'+x.id+'"><b>@'+esc(pm[x.mentioner_id]?.username||"member")+'</b><span>'+new Date(x.created_at).toLocaleString()+'</span><small>'+ (x.scope==="dm"?"Direct message":x.room_id?"Group / community":"Message")+'</small></button>').join("")+'</div>');
- document.querySelectorAll("[data-mention-id]").forEach(b=>b.onclick=async()=>{
-  const item=data.find(x=>x.id===b.dataset.mentionId);if(!item)return;
-  const upd=await db.from("chat_mentions").update({read_at:new Date().toISOString()}).eq("id",item.id).eq("recipient_id",S.session.user.id);if(upd.error)return toast(upd.error.message);
-  $("#modal").innerHTML="";
-  if(item.scope==="dm"){
-   const {data:conv}=await db.from("dm_conversations").select("id,user_a,user_b").eq("id",item.conversation_id).maybeSingle();
-   if(conv){const peerId=conv.user_a===S.session.user.id?conv.user_b:conv.user_a,{data:peer}=await db.from("profiles").select("*").eq("id",peerId).single();if(peer)await openDm(peer,conv.id)}
-  }else if(item.room_id){
-   const {data:room}=await db.from("chat_rooms").select("id,name,slug,description,is_public,owner_id,room_type,avatar_url").eq("id",item.room_id).single();if(room){if(room.slug==="general")openGeneral();else openGroup(room)}
-  }else openGeneral();
-  setTimeout(()=>{const target=document.querySelector('[data-message-id="'+item.message_id+'"]');if(target){target.scrollIntoView({behavior:"smooth",block:"center"});target.classList.add("reply-highlight")}},700);
-  await refreshMentionBadge();
- });
+ if(!item){await refreshMentionBadge();return}
+ const upd=await db.from("chat_mentions").update({read_at:new Date().toISOString()}).eq("id",item.id).eq("recipient_id",S.session.user.id);
+ if(upd.error)return toast(upd.error.message);
+ await refreshMentionBadge();
+ if(item.scope==="dm"){
+  const {data:conv,error:ce}=await db.from("dm_conversations").select("id,user_a,user_b").eq("id",item.conversation_id).maybeSingle();
+  if(ce||!conv)return toast(ce?.message||"Conversation not found.");
+  const peerId=conv.user_a===S.session.user.id?conv.user_b:conv.user_a;
+  const {data:peer,error:pe}=await db.from("profiles").select("*").eq("id",peerId).single();
+  if(pe||!peer)return toast(pe?.message||"Member not found.");
+  await openDm(peer,conv.id);
+ }else{
+  const {data:room,error:re}=await db.from("chat_rooms").select("id,name,slug,description,is_public,owner_id,room_type,avatar_url").eq("id",item.room_id).single();
+  if(re||!room)return toast(re?.message||"Chat not found.");
+  if(room.slug==="general")await openGeneral();else openGroup(room);
+ }
+ setTimeout(()=>{const target=document.querySelector('[data-message-id="'+item.message_id+'"]');if(target){target.scrollIntoView({behavior:"smooth",block:"center"});target.classList.add("reply-highlight");setTimeout(()=>target.classList.remove("reply-highlight"),1600)}},650);
 }
 
 function bindMessageActions(box,messages,isDm){
