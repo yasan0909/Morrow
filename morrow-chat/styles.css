@@ -881,3 +881,19 @@ body{font-family:var(--morrow-ui-font,"DM Sans",sans-serif)}
 .morrow-short-share-card small{font-size:11px;line-height:1.45;overflow-wrap:anywhere}
 .morrow-short-share-card i{font-size:9px;font-style:normal;color:#a89cff;font-weight:800}
 .morrow-light .morrow-short-share-card{background:linear-gradient(130deg,#f3f0ff,#f7f8fc);color:#293247;border-color:#dcd5ff}
+
+/* Compact reaction chooser with an explicit close control. */
+.morrow-reaction-picker{position:relative;display:flex;align-items:center;gap:2px;width:max-content;max-width:calc(100% - 18px);margin:5px 0 0;padding:4px 5px;border:1px solid #ffffff20;border-radius:12px;background:#171a24;box-shadow:0 8px 20px #0007}
+.morrow-reaction-picker button[data-pick]{width:31px;height:31px;flex:0 0 31px;border-radius:8px;background:transparent;font-size:17px}
+.morrow-reaction-picker .morrow-reaction-close{width:23px;height:27px;flex:0 0 23px;margin-right:2px;border-right:1px solid #ffffff20;border-radius:0;color:#aab2c2;font-size:19px;line-height:1}
+.morrow-reaction-row{gap:4px;margin-top:6px;min-height:0}
+.morrow-reaction-row:empty{display:none}
+.morrow-react-add{display:none!important}
+/* Keep Shorts actions inside the video card, above the caption. */
+.short-actions{position:absolute;right:9px;bottom:clamp(142px,20vh,190px);z-index:5;display:flex;align-items:center;gap:10px;padding:7px 5px;border:1px solid #ffffff16;border-radius:17px;background:#090b12a8;backdrop-filter:blur(12px)}
+.short-actions button{min-width:40px}
+.short-actions button b{width:40px;height:40px;border-radius:13px}
+.short-actions>small{max-width:45px}
+.short-delete-feed{padding:5px 8px;border:1px solid #ff647b55;border-radius:8px;background:#4b1825d9;color:#ffdce2;font-size:9px;font-weight:800}
+.short-delete-feed:disabled{opacity:.5}
+@media(max-width:650px){.short-actions{right:7px;bottom:clamp(135px,19vh,170px);gap:8px;padding:6px 4px}.short-actions button b{width:37px;height:37px}.morrow-reaction-picker button[data-pick]{width:29px;height:29px;flex-basis:29px}}
