@@ -868,3 +868,7 @@ body{font-family:var(--morrow-ui-font,"DM Sans",sans-serif)}
 .morrow-light .morrow-reaction-chip,.morrow-light .morrow-react-add{background:#f3f4fa;border-color:#dfe3ec;color:#334155}
 .morrow-light .morrow-mention-inbox>button{background:#f7f8fb;border-color:#e1e5ed;color:#263247}
 @media(max-width:650px){.morrow-reaction-chip,.morrow-react-add{height:24px}.morrow-mentions-button{width:30px;height:30px}}
+
+/* Morrow Droid: render original animation on a clean black stage, never over a collectible backdrop. */
+.profile-gift-thumb:has(.morrow-droid-artwork){background:#000!important;isolation:isolate}
+.profile-gift-thumb .morrow-droid-artwork{position:relative!important;inset:auto!important;z-index:2;width:100%;height:100%;object-fit:contain;background:#000!important;mix-blend-mode:normal!important;opacity:1!important;filter:none!important}
