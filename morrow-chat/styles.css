@@ -825,3 +825,5 @@ body{font-family:var(--morrow-ui-font,"DM Sans",sans-serif)}
 .morrow-confirm-modal>p{margin:0;color:#aeb5c3;font-size:13px;line-height:1.6}
 .morrow-confirm-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:22px}
 .morrow-confirm-actions button{min-width:92px;padding:10px 14px;border-radius:10px}
+
+.morrow-droid-artwork{mix-blend-mode:screen!important;background:transparent!important}
