@@ -817,3 +817,11 @@ body{font-family:var(--morrow-ui-font,"DM Sans",sans-serif)}
 .owned-gift-art img{width:100%;height:100%;object-fit:contain}
 .owned-gift-art video,.profile-gift-thumb video{background:transparent}
 .profile-gift-thumb:has(video){isolation:isolate}
+
+
+/* Branded confirmation dialogs */
+.morrow-confirm-modal{width:min(420px,calc(100vw - 34px));padding:22px}
+.morrow-confirm-modal h2{margin:8px 0 10px}
+.morrow-confirm-modal>p{margin:0;color:#aeb5c3;font-size:13px;line-height:1.6}
+.morrow-confirm-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:22px}
+.morrow-confirm-actions button{min-width:92px;padding:10px 14px;border-radius:10px}
