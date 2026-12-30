@@ -110,6 +110,18 @@ function setReplyTarget(message,isDm){
  $("#cancel-reply").onclick=clearReply;$("#body").focus();
 }
 
+
+function messageAttachmentMarkup(m){
+ if(!m.attachment_url)return "";
+ const type=String(m.attachment_type||""),name=String(m.attachment_name||"");
+ if(type.startsWith("video/")&&name.startsWith("MORROW_SHORT:")){
+  const id=name.slice("MORROW_SHORT:".length);
+  return '<button type="button" class="morrow-short-share-card" data-open-short="'+esc(id)+'"><video src="'+esc(m.attachment_url)+'" muted playsinline preload="metadata"></video><span><b>▶ MORROW SHORT</b><small>'+esc(m.body||"Open this Short")+'</small><i>Tap to watch</i></span></button>';
+ }
+ if(type.startsWith("video/"))return '<video class="message-video" src="'+esc(m.attachment_url)+'" controls playsinline preload="metadata" controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback></video>';
+ return '<img class="message-image" src="'+esc(m.attachment_url)+'" alt="'+esc(m.attachment_name||"Shared image")+'">';
+}
+
 const MORROW_REACTIONS=["🤣","❤️","🔥","👍","👎"];
 function renderMentionText(value){
  const raw=String(value||"");
@@ -156,6 +168,7 @@ function bindReactionActions(box,scope){
   if(result.error)return toast(result.error.message);
   if(scope==="dm")await loadDmMessages();else await loadMessages();
  });
+ box.querySelectorAll("[data-open-short]").forEach(b=>b.onclick=()=>window.__morrowOpenShort?.(b.dataset.openShort));
  box.querySelectorAll("[data-mention-user]").forEach(b=>b.onclick=async()=>{
   const {data:p,error}=await db.from("profiles").select("*").ilike("username",b.dataset.mentionUser).maybeSingle();
   if(error||!p)return toast("Member not found.");
@@ -439,7 +452,7 @@ async function loadDmMessages(){
  const replyMap=Object.fromEntries((replies.data||[]).map(x=>[x.id,{...x,username:map[x.sender_id]?.username||"Member"}]));
  const messages=(data||[]).map(m=>({...m,profile:map[m.sender_id]||{},reply:replyMap[m.reply_to]}));await attachReactions(messages,"dm");
  const box=$("#messages");if(!box)return;
- box.innerHTML=messages.map(m=>{const p=m.profile,owner=p.role==="admin",vip=p.vip_until&&new Date(p.vip_until)>new Date(),isGift=String(m.attachment_name||"").startsWith("MORROW_GIFT:");if(isGift)return '<div class="morrow-system-gift" data-message-id="'+m.id+'"><small>MORROW · GIFT DELIVERY</small><p>'+esc(m.body)+'</p><div class="morrow-system-gift-art"><video src="'+esc(m.attachment_url)+'" autoplay muted loop playsinline preload="auto" controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback draggable="false"></video></div></div>';return '<article class="message '+(m.sender_id===S.session.user.id?"own-message ":"")+(p.is_ai?"ai-message ":"")+(owner?"owner-message":vip?"vip-message":"")+'" data-message-id="'+m.id+'">'+avatar(p).replace('class="avatar"','class="avatar" data-profile-id="'+m.sender_id+'"')+'<div><div class="meta"><b data-profile-id="'+m.sender_id+'" class="message-author">'+esc(displayName(p))+'</b>'+badges(p)+'<time>'+new Date(m.created_at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})+'</time></div>'+(m.reply?'<button class="message-reply-context" data-jump="'+m.reply_to+'"><b>↪ '+esc(m.reply.username)+'</b><span>'+esc(m.reply.body.slice(0,120))+'</span></button>':"")+'<p>'+renderMentionText(m.body)+'</p>'+renderReactionMarkup(m.reactions,m.id,"dm")+(m.attachment_url?(String(m.attachment_type||"").startsWith("video/")?'<video class="message-video" src="'+esc(m.attachment_url)+'" playsinline muted loop preload="metadata" controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback draggable="false"></video>':'<img class="message-image" src="'+esc(m.attachment_url)+'" alt="'+esc(m.attachment_name||"Shared image")+'">'):"")+'<div class="actions"><button data-reply="'+m.id+'">Reply</button></div></div></article>'}).join("")||'<p class="empty">This is the beginning of your conversation.</p>';
+ box.innerHTML=messages.map(m=>{const p=m.profile,owner=p.role==="admin",vip=p.vip_until&&new Date(p.vip_until)>new Date(),isGift=String(m.attachment_name||"").startsWith("MORROW_GIFT:");if(isGift)return '<div class="morrow-system-gift" data-message-id="'+m.id+'"><small>MORROW · GIFT DELIVERY</small><p>'+esc(m.body)+'</p><div class="morrow-system-gift-art"><video src="'+esc(m.attachment_url)+'" autoplay muted loop playsinline preload="auto" controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback draggable="false"></video></div></div>';return '<article class="message '+(m.sender_id===S.session.user.id?"own-message ":"")+(p.is_ai?"ai-message ":"")+(owner?"owner-message":vip?"vip-message":"")+'" data-message-id="'+m.id+'">'+avatar(p).replace('class="avatar"','class="avatar" data-profile-id="'+m.sender_id+'"')+'<div><div class="meta"><b data-profile-id="'+m.sender_id+'" class="message-author">'+esc(displayName(p))+'</b>'+badges(p)+'<time>'+new Date(m.created_at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})+'</time></div>'+(m.reply?'<button class="message-reply-context" data-jump="'+m.reply_to+'"><b>↪ '+esc(m.reply.username)+'</b><span>'+esc(m.reply.body.slice(0,120))+'</span></button>':"")+'<p>'+renderMentionText(m.body)+'</p>'+renderReactionMarkup(m.reactions,m.id,"dm")+messageAttachmentMarkup(m)+'<div class="actions"><button data-reply="'+m.id+'">Reply</button></div></div></article>'}).join("")||'<p class="empty">This is the beginning of your conversation.</p>';
  bindMessageActions(box,messages,true);bindReactionActions(box,"dm");$("#feed").scrollTop=$("#feed").scrollHeight;
 }
 
@@ -610,7 +623,7 @@ async function loadMessages(){
  const canPin=canPinCurrentRoom();
  box.innerHTML=(S.messages.length?S.messages.map(m=>{
   const p=m.profile||{},owner=p.role==="admin",vip=p.vip_until&&new Date(p.vip_until)>new Date();
-  return '<article class="message '+(p.is_ai?"ai-message ":"")+(p.is_moderator?"sentinel-message ":"")+(owner?"owner-message":vip?"vip-message":"")+(m.is_pinned?" morrow-is-pinned":"")+'" data-message-id="'+m.id+'">'+avatar(p).replace('class="avatar"','class="avatar" data-profile-id="'+m.user_id+'"')+'<div><div class="meta"><b data-profile-id="'+m.user_id+'" class="message-author">'+esc(displayName(p))+'</b>'+badges(p)+(m.is_pinned?'<span class="morrow-pin-label">📌 PINNED</span>':"")+'<time>'+new Date(m.created_at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})+'</time>'+(m.edited_at?'<time>edited</time>':"")+'</div>'+(m.reply?'<button class="message-reply-context" data-jump="'+m.reply_to+'"><b>↪ '+esc(m.reply.username)+'</b><span>'+esc(m.reply.body.slice(0,120))+'</span></button>':"")+'<p>'+renderMentionText(m.body)+'</p>'+renderReactionMarkup(m.reactions,m.id,"room")+(m.attachment_url?(String(m.attachment_type||"").startsWith("video/")?'<video class="message-video" src="'+esc(m.attachment_url)+'" controls playsinline preload="metadata"></video>':'<img class="message-image" src="'+esc(m.attachment_url)+'" alt="'+esc(m.attachment_name||"Shared image")+'">'):"")+'<div class="actions"><button data-reply="'+m.id+'">Reply</button>'+(m.user_id===S.session.user.id?'<button data-edit="'+m.id+'">Edit</button>':"")+(canPin?'<button data-pin="'+m.id+'" data-pinned="'+(m.is_pinned?"1":"0")+'">'+(m.is_pinned?"Unpin":"Pin")+'</button>':"")+(S.me.role==="admin"?'<button data-delete="'+m.id+'">Delete</button>':"")+'</div></div></article>'
+  return '<article class="message '+(p.is_ai?"ai-message ":"")+(p.is_moderator?"sentinel-message ":"")+(owner?"owner-message":vip?"vip-message":"")+(m.is_pinned?" morrow-is-pinned":"")+'" data-message-id="'+m.id+'">'+avatar(p).replace('class="avatar"','class="avatar" data-profile-id="'+m.user_id+'"')+'<div><div class="meta"><b data-profile-id="'+m.user_id+'" class="message-author">'+esc(displayName(p))+'</b>'+badges(p)+(m.is_pinned?'<span class="morrow-pin-label">📌 PINNED</span>':"")+'<time>'+new Date(m.created_at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})+'</time>'+(m.edited_at?'<time>edited</time>':"")+'</div>'+(m.reply?'<button class="message-reply-context" data-jump="'+m.reply_to+'"><b>↪ '+esc(m.reply.username)+'</b><span>'+esc(m.reply.body.slice(0,120))+'</span></button>':"")+'<p>'+renderMentionText(m.body)+'</p>'+renderReactionMarkup(m.reactions,m.id,"room")+messageAttachmentMarkup(m)+'<div class="actions"><button data-reply="'+m.id+'">Reply</button>'+(m.user_id===S.session.user.id?'<button data-edit="'+m.id+'">Edit</button>':"")+(canPin?'<button data-pin="'+m.id+'" data-pinned="'+(m.is_pinned?"1":"0")+'">'+(m.is_pinned?"Unpin":"Pin")+'</button>':"")+(S.me.role==="admin"?'<button data-delete="'+m.id+'">Delete</button>':"")+'</div></div></article>'
  }).join(""):'<p class="empty">No messages yet. Start the conversation.</p>');
  bindMessageActions(box,S.messages,false);bindReactionActions(box,"room");
  box.querySelectorAll("[data-pin]").forEach(b=>b.onclick=async()=>{b.disabled=true;const {error}=await db.rpc("morrow_set_message_pin",{p_message_id:b.dataset.pin,p_pinned:b.dataset.pinned!=="1"});if(error){toast(error.message);b.disabled=false;return}await loadMessages()});
@@ -686,7 +699,7 @@ document.addEventListener("contextmenu",e=>{if(!e.target.closest("input,textarea
   const main=document.querySelector(".main");if(main){main.classList.remove("shorts-open");main.querySelector("header")?.removeAttribute("hidden");document.getElementById("pinned-banner")?.removeAttribute("hidden");document.getElementById("feed")?.removeAttribute("hidden");main.querySelector("footer")?.removeAttribute("hidden");}
   document.getElementById("morrow-chats-nav")?.classList.add("active");document.getElementById("morrow-shorts-nav")?.classList.remove("active");
  }
- async function openShorts(){
+ async function openShorts(targetId=null){
   if(!db||!S.session)return toast("Sign in to open Morrow Shorts.");
   const main=document.querySelector(".main"),v=shortsView();if(!main||!v)return;
   main.classList.add("shorts-open");main.querySelector("header")?.setAttribute("hidden","");document.getElementById("pinned-banner")?.setAttribute("hidden","");document.getElementById("feed")?.setAttribute("hidden","");main.querySelector("footer")?.setAttribute("hidden","");
@@ -783,8 +796,9 @@ document.addEventListener("contextmenu",e=>{if(!e.target.closest("input,textarea
   const row=shortsRows.find(x=>x.id===id);if(!row)return;
   const {data:dms}=await db.from("dm_conversations").select("id,user_a,user_b").or("user_a.eq."+S.session.user.id+",user_b.eq."+S.session.user.id);
   const ids=[...new Set((dms||[]).map(x=>x.user_a===S.session.user.id?x.user_b:x.user_a))],pr=ids.length?await db.from("profiles").select("id,username,display_name").in("id",ids):{data:[]};
-  modal('<small class="eyebrow">SHARE SHORT</small><h2>Send to</h2><div class="short-share-list"><button id="short-share-general"># General</button>'+ (pr.data||[]).map(p=>'<button data-short-share-user="'+p.id+'">'+esc(displayName(p))+'</button>').join("")+'</div>');
-  $("#short-share-general").onclick=async()=>{const r=await db.from("messages").insert({room_id:S.room?.id||window.__morrowGeneralRoom?.id,user_id:S.session.user.id,body:"Shared a Morrow Short: "+(row.title||"Watch this video"),attachment_url:row.video_url,attachment_name:row.title||"Morrow Short",attachment_type:"video/mp4"});if(r.error)return toast(r.error.message);$("#modal").innerHTML="";toast("Shared to General.")};
+  modal('<small class="eyebrow">SHARE SHORT</small><h2>Send to</h2><div class="short-share-list"><button id="short-share-copy">Copy Short link</button><button id="short-share-general"># General</button>'+ (pr.data||[]).map(p=>'<button data-short-share-user="'+p.id+'">'+esc(displayName(p))+'</button>').join("")+'</div>');
+  $("#short-share-copy").onclick=async()=>{const link=location.origin+location.pathname+"?short="+encodeURIComponent(row.id);try{await navigator.clipboard.writeText(link);toast("Short link copied.")}catch{toast("Copy is unavailable in this browser.")}};
+  $("#short-share-general").onclick=async()=>{const r=await db.from("messages").insert({room_id:S.room?.id||window.__morrowGeneralRoom?.id,user_id:S.session.user.id,body:"Shared a Morrow Short: "+(row.title||"Watch this video"),attachment_url:row.video_url,attachment_name:"MORROW_SHORT:"+row.id,attachment_type:"video/mp4"});if(r.error)return toast(r.error.message);$("#modal").innerHTML="";toast("Shared to General.")};
   document.querySelectorAll("[data-short-share-user]").forEach(b=>b.onclick=async()=>{const peer=b.dataset.shortShareUser,conv=(dms||[]).find(x=>[x.user_a,x.user_b].includes(peer));if(!conv)return toast("Open a direct chat with this member first.");const r=await db.from("dm_messages").insert({conversation_id:conv.id,sender_id:S.session.user.id,body:"Shared a Morrow Short: "+(row.title||"Watch this video"),attachment_url:row.video_url,attachment_name:row.title||"Morrow Short",attachment_type:"video/mp4"});if(r.error)return toast(r.error.message);$("#modal").innerHTML="";toast("Shared to direct messages.")});
  }
  async function shortsProfile(id){
