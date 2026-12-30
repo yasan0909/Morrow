@@ -94,6 +94,7 @@ async function boot(sessionOverride=null){
  if(!r.is_public)throw new Error("Community room general exists but is not public.");
  S.room=r;window.__morrowGeneralRoom=r;shell();await refreshMentionBadge();
  await withTimeout(Promise.all([loadMessages(),heartbeat()]),"Opening your space",18000);
+  const sharedShortId=new URLSearchParams(location.search).get("short");if(sharedShortId)window.__morrowOpenShort?.(sharedShortId);
  db.channel("morrow-messages").on("postgres_changes",{event:"*",schema:"public",table:"messages",filter:"room_id=eq."+r.id},async()=>{if(S.room?.id===r.id&&!activeDm)loadMessages()}).subscribe();
  db.channel("morrow-profiles").on("postgres_changes",{event:"*",schema:"public",table:"profiles"},loadPeople).subscribe();
  db.channel("morrow-presence").on("postgres_changes",{event:"*",schema:"public",table:"online_presence"},loadPeople).subscribe();
