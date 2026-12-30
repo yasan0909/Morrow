@@ -59,11 +59,13 @@ create policy "members read own mentions" on public.chat_mentions for select to 
 drop policy if exists "members create mentions they send" on public.chat_mentions;
 create policy "members create mentions they send" on public.chat_mentions for insert to authenticated with check(
  mentioner_id=auth.uid() and recipient_id<>auth.uid() and (
-  (scope='room' and exists(select 1 from public.messages m where m.id=message_id and m.room_id=room_id and m.user_id=auth.uid()))
+  (scope='room' and exists(select 1 from public.messages m where m.id=chat_mentions.message_id and m.room_id=chat_mentions.room_id and m.user_id=auth.uid()))
   or
-  (scope='dm' and exists(select 1 from public.dm_messages m join public.dm_conversations c on c.id=m.conversation_id where m.id=message_id and m.conversation_id=conversation_id and m.sender_id=auth.uid() and auth.uid() in(c.user_a,c.user_b)))
+  (scope='dm' and exists(select 1 from public.dm_messages m join public.dm_conversations c on c.id=m.conversation_id where m.id=chat_mentions.message_id and m.conversation_id=chat_mentions.conversation_id and m.sender_id=auth.uid() and auth.uid() in(c.user_a,c.user_b)))
  )
 );
 drop policy if exists "members mark own mentions read" on public.chat_mentions;
 create policy "members mark own mentions read" on public.chat_mentions for update to authenticated using(recipient_id=auth.uid()) with check(recipient_id=auth.uid());
-grant select,insert,update on public.chat_mentions to authenticated;
+revoke update on public.chat_mentions from authenticated;
+grant select,insert on public.chat_mentions to authenticated;
+grant update(read_at) on public.chat_mentions to authenticated;
