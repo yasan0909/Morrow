@@ -908,3 +908,20 @@ body{font-family:var(--morrow-ui-font,"DM Sans",sans-serif)}
 .short-owner-counter-tools>span{width:100%;font-size:7px;letter-spacing:.08em;text-align:center;color:#c2b9ff;font-weight:900}
 .short-owner-counter-tools button{padding:4px 5px;border:1px solid #ffffff20;border-radius:6px;background:#ffffff10;color:#eee;font-size:9px;font-weight:900}
 .short-owner-counter-tools button:disabled{opacity:.45}
+
+/* Compact owner counter editor, anchored at the lower-right of the action rail. */
+.short-owner-counter-tools{position:absolute;right:2px;bottom:2px;display:flex;flex-direction:column;gap:4px;width:104px;max-width:104px;margin:0;padding:5px;border:1px solid #a99cff55;border-radius:9px;background:#11131bea;box-shadow:0 4px 14px #0008;backdrop-filter:blur(10px)}
+.short-owner-counter-tools>span{font-size:7px;letter-spacing:.06em;text-align:center;color:#c2b9ff;font-weight:900}
+.short-owner-counter-tools>div:not(.short-counter-steps){display:flex;align-items:center;gap:3px}
+.short-owner-counter-tools label{display:flex;align-items:center;justify-content:space-between;gap:3px;flex:1;min-width:0;color:#d9dced;font-size:8px}
+.short-owner-counter-tools input{width:53px;min-width:0;height:22px;padding:2px 3px;border:1px solid #ffffff25;border-radius:5px;background:#090b12;color:#fff;font-size:10px;text-align:right}
+.short-owner-counter-tools button{padding:3px 5px;border:1px solid #ffffff20;border-radius:5px;background:#ffffff10;color:#eee;font-size:8px;font-weight:850}
+.short-owner-counter-tools .short-counter-steps{display:flex;justify-content:center;gap:3px}
+.short-owner-counter-tools button:disabled{opacity:.45}
+.short-actions{right:7px;bottom:clamp(142px,20vh,190px)}
+/* Keep the full video frame visible; caption occupies its own row instead of covering the lower half. */
+.short-card{grid-template-rows:minmax(0,1fr) auto;min-height:100%;height:100%;}
+.short-video-wrap{grid-row:1;align-self:stretch;height:100%;min-height:0;}
+.short-video{object-fit:contain;object-position:center center;width:100%;height:100%;}
+.short-caption{grid-row:2;align-self:end;position:relative;}
+@media(max-width:650px){.short-owner-counter-tools{right:0;bottom:0;width:94px;max-width:94px;padding:4px}.short-owner-counter-tools input{width:47px;height:20px;font-size:9px}.short-owner-counter-tools>span{font-size:6px}.short-actions{right:5px;bottom:clamp(135px,19vh,170px)}}
