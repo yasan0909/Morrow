@@ -25,7 +25,7 @@ function bootError(err){
 }
 const $=s=>document.querySelector(s), esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function applyMorrowFonts(){const chat={tahoma:"Tahoma, Arial, sans-serif",arial:"Arial, sans-serif",serif:"Georgia, serif"},ui={dm:"\"DM Sans\", sans-serif",manrope:"Manrope, sans-serif",system:"system-ui, Arial, sans-serif"};document.documentElement.style.setProperty("--morrow-chat-font",chat[localStorage.getItem("morrow-chat-font")||"tahoma"]||chat.tahoma);document.documentElement.style.setProperty("--morrow-ui-font",ui[localStorage.getItem("morrow-ui-font")||"dm"]||ui.dm)}
-const S={session:null,me:null,room:null,messages:[],people:[],channel:null};
+const S={session:null,me:null,room:null,messages:[],dmMessages:[],people:[],channel:null};
 const check='<svg class="verified" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1.7 14.5 3l2.8-.1 1.1 2.6 2.4 1.4-.5 2.8 1 2.6-1.9 2.1-.5 2.8-2.7.7-2 2-2.7-.9-2.7.9-2-2-2.7-.7-.5-2.8-1.9-2.1 1-2.6-.5-2.8 2.4-1.4 1.1-2.6 2.8.1L12 1.7Z"/><path d="m7.7 12.1 2.8 2.7 5.9-6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>';
 const crown='<svg class="crown" viewBox="0 0 24 24"><path fill="currentColor" d="m3 18-2-11 6 4 5-8 5 8 6-4-2 11H3Zm1 2h16v2H4z"/></svg>';
 function displayName(p){return p?.display_name||p?.username||"Member"}
@@ -98,7 +98,7 @@ async function boot(sessionOverride=null){
  db.channel("morrow-messages").on("postgres_changes",{event:"*",schema:"public",table:"messages",filter:"room_id=eq."+r.id},async()=>{if(S.room?.id===r.id&&!activeDm)loadMessages()}).subscribe();
  db.channel("morrow-profiles").on("postgres_changes",{event:"*",schema:"public",table:"profiles"},loadPeople).subscribe();
  db.channel("morrow-presence").on("postgres_changes",{event:"*",schema:"public",table:"online_presence"},loadPeople).subscribe();
-  if(!window.__morrowSocialEvents)window.__morrowSocialEvents=db.channel("morrow-social-events").on("postgres_changes",{event:"*",schema:"public",table:"message_reactions"},()=>{if(S.room&&!activeDm)loadMessages()}).on("postgres_changes",{event:"*",schema:"public",table:"dm_message_reactions"},()=>{if(activeDm)loadDmMessages()}).on("postgres_changes",{event:"INSERT",schema:"public",table:"chat_mentions",filter:"recipient_id=eq."+S.session.user.id},refreshMentionBadge).subscribe();
+  if(!window.__morrowSocialEvents)window.__morrowSocialEvents=db.channel("morrow-social-events").on("postgres_changes",{event:"*",schema:"public",table:"message_reactions"},()=>{if(S.room&&!activeDm)refreshReactionRows("room")}).on("postgres_changes",{event:"*",schema:"public",table:"dm_message_reactions"},()=>{if(activeDm)refreshReactionRows("dm")}).on("postgres_changes",{event:"INSERT",schema:"public",table:"chat_mentions",filter:"recipient_id=eq."+S.session.user.id},refreshMentionBadge).subscribe();
  if(!window.__morrowDmListChannel)window.__morrowDmListChannel=db.channel("morrow-dm-list").on("postgres_changes",{event:"*",schema:"public",table:"dm_conversations"},loadSocialNav).on("postgres_changes",{event:"INSERT",schema:"public",table:"dm_messages"},loadSocialNav).subscribe();
  if(!window.__morrowHeartbeat){window.__morrowHeartbeat=setInterval(()=>heartbeat().catch(e=>console.warn(e)),30000);}
 }
@@ -145,20 +145,18 @@ function renderReactionMarkup(rows,id,scope){
  const parts=MORROW_REACTIONS.filter(e=>counts[e]).map(e=>'<button type="button" class="morrow-reaction-chip '+((rows||[]).some(r=>r.emoji===e&&r.user_id===S.session.user.id)?"mine":"")+'" data-react="'+esc(e)+'" data-message="'+id+'" data-scope="'+scope+'"><span>'+e+'</span><b>'+counts[e]+'</b></button>');
  return '<div class="morrow-reaction-row">'+parts.join("")+'</div>';
 }
+async function refreshReactionRows(scope){
+ const messages=scope==="dm"?S.dmMessages:S.messages;if(!messages?.length)return;const ids=messages.map(m=>m.id),table=scope==="dm"?"dm_message_reactions":"message_reactions",key=scope==="dm"?"dm_message_id":"message_id";
+ const {data,error}=await db.from(table).select(key+",user_id,emoji").in(key,ids);if(error){console.warn("Reaction refresh:",error.message);return}
+ const grouped={};(data||[]).forEach(r=>(grouped[r[key]]||(grouped[r[key]]=[])).push(r));
+ messages.forEach(m=>{m.reactions=grouped[m.id]||[];const row=document.querySelector('[data-message-id="'+m.id+'"] .morrow-reaction-row');if(row){row.outerHTML=renderReactionMarkup(m.reactions,m.id,scope);const fresh=document.querySelector('[data-message-id="'+m.id+'"] .morrow-reaction-row');fresh?.querySelectorAll("[data-react]").forEach(btn=>btn.onclick=()=>toggleMessageReaction(m.id,scope,btn.dataset.react))}});
+}
 async function toggleMessageReaction(id,scope,emoji){
- const table=scope==="dm"?"dm_message_reactions":"message_reactions",key=scope==="dm"?"dm_message_id":"message_id";
- const {data:mine,error}=await db.from(table).select("id,emoji").eq(key,id).eq("user_id",S.session.user.id);
- if(error)return toast(error.message);
- const same=(mine||[]).some(r=>r.emoji===emoji);
- if(mine?.length){
-  const removed=await db.from(table).delete().eq(key,id).eq("user_id",S.session.user.id);
-  if(removed.error)return toast(removed.error.message);
- }
- if(!same){
-  const added=await db.from(table).insert({[key]:id,user_id:S.session.user.id,emoji});
-  if(added.error)return toast(added.error.message);
- }
- if(scope==="dm")await loadDmMessages();else await loadMessages();
+ const table=scope==="dm"?"dm_message_reactions":"message_reactions",key=scope==="dm"?"dm_message_id":"message_id",messages=scope==="dm"?S.dmMessages:S.messages,message=messages.find(x=>x.id===id);if(!message)return;
+ const previous=(message.reactions||[]).filter(x=>x.user_id===S.session.user.id),same=previous.some(x=>x.emoji===emoji),next=(message.reactions||[]).filter(x=>x.user_id!==S.session.user.id);if(!same)next.push({[key]:id,user_id:S.session.user.id,emoji});message.reactions=next;
+ const row=document.querySelector('[data-message-id="'+id+'"] .morrow-reaction-row');if(row){row.outerHTML=renderReactionMarkup(next,id,scope);const fresh=document.querySelector('[data-message-id="'+id+'"] .morrow-reaction-row');fresh?.querySelectorAll("[data-react]").forEach(btn=>btn.onclick=()=>toggleMessageReaction(id,scope,btn.dataset.react))}
+ const result=same?await db.from(table).delete().eq(key,id).eq("user_id",S.session.user.id):await db.from(table).upsert({[key]:id,user_id:S.session.user.id,emoji},{onConflict:key+",user_id"});
+ if(result.error){message.reactions=[...(message.reactions||[]).filter(x=>x.user_id!==S.session.user.id),...previous];const current=document.querySelector('[data-message-id="'+id+'"] .morrow-reaction-row');if(current)current.outerHTML=renderReactionMarkup(message.reactions,id,scope);return toast(result.error.message)}
 }
 async function openReactionPicker(id,scope,anchor){
  const old=document.querySelector(".morrow-reaction-picker");old?.remove();
@@ -249,15 +247,13 @@ async function loadMessages(){
  bindMessageActions(box,S.messages,false);$("#feed").scrollTop=$("#feed").scrollHeight;
 }
 async function send(e){
- e.preventDefault();
- const input=$("#body"),body=input.value.trim();if(!body||!S.room||input.dataset.sending==="1")return;
+ e.preventDefault();const input=$("#body"),body=input.value.trim();if(!body||!S.room||input.dataset.sending==="1")return;
  const pendingReply=replyTarget,roomId=S.room.id;input.dataset.sending="1";input.value="";clearReply();
  const row={room_id:roomId,user_id:S.session.user.id,body};if(pendingReply?.id)row.reply_to=pendingReply.id;
- try{
-  const {data,error}=await withTimeout(db.from("messages").insert(row).select("id").single(),"Message send",12000);if(error)throw error;saveMessageMentions(body,data.id,"room",roomId).then(refreshMentionBadge);
-  const mentionsJarvis=/(?:@jarvis|(?:^|[\s،.!؟])(?:jarvis|جارویس|جرویس)(?=$|[\s،.!؟]))/i.test(body),repliesToJarvis=!!(pendingReply&&String(pendingReply.username||"").toLowerCase()==="jarvis");
-  if(mentionsJarvis||repliesToJarvis)requestJarvisAutoReply("general",data.id,roomId).catch(err=>console.warn("Jarvis reply:",err));
- }catch(error){input.value=body;toast("Message not sent: "+(error.message||String(error)))}finally{delete input.dataset.sending}
+ const tempId="pending-"+crypto.randomUUID(),box=$("#messages");S.messages.push({id:tempId,user_id:S.session.user.id,body,created_at:new Date().toISOString(),profile:S.me,reactions:[]});
+ if(box){const el=document.createElement("article");el.className="message own-message morrow-pending-message";el.dataset.messageId=tempId;el.innerHTML=avatar(S.me)+'<div><div class="meta"><b>'+esc(displayName(S.me))+'</b>'+badges(S.me)+'<small class="morrow-send-state">Sending…</small></div><p>'+renderMentionText(body)+'</p><div class="morrow-reaction-row"></div></div>';box.append(el);$("#feed").scrollTop=$("#feed").scrollHeight}
+ try{const {data,error}=await withTimeout(db.from("messages").insert(row).select("id").single(),"Message send",12000);if(error)throw error;const el=document.querySelector('[data-message-id="'+tempId+'"]');if(el){el.dataset.messageId=data.id;el.classList.remove("morrow-pending-message");el.querySelector(".morrow-send-state")?.remove()}const local=S.messages.find(m=>m.id===tempId);if(local)local.id=data.id;saveMessageMentions(body,data.id,"room",roomId).then(refreshMentionBadge);const mentionsJarvis=/(?:@jarvis|(?:^|[\s،.!؟])(?:jarvis|جارویس|جرویس)(?=$|[\s،.!؟]))/i.test(body),repliesToJarvis=!!(pendingReply&&String(pendingReply.username||"").toLowerCase()==="jarvis");if(mentionsJarvis||repliesToJarvis)requestJarvisAutoReply("general",data.id,roomId).catch(err=>console.warn("Jarvis reply:",err))}
+ catch(error){S.messages=S.messages.filter(m=>m.id!==tempId);document.querySelector('[data-message-id="'+tempId+'"]')?.remove();input.value=body;toast("Message not sent: "+(error.message||String(error)))}finally{delete input.dataset.sending}
 }
 async function editMessage(id){const m=S.messages.find(x=>x.id===id);if(!m)return;modal('<small class="eyebrow">MORROW MESSAGE</small><h2>Edit message</h2><form id="morrow-edit-form"><label>Message<textarea id="morrow-edit-body" maxlength="2000" required>'+esc(m.body)+'</textarea></label><button class="primary" type="submit">Save changes</button></form>');const field=$("#morrow-edit-body");field.focus();field.setSelectionRange(field.value.length,field.value.length);$("#morrow-edit-form").onsubmit=async e=>{e.preventDefault();const body=field.value.trim();if(!body)return toast("Message cannot be empty.");const {error}=await db.from("messages").update({body,edited_at:new Date().toISOString()}).eq("id",id);if(error)return toast(error.message);if(S.room)saveMessageMentions(body,id,"room",S.room.id).then(refreshMentionBadge);$("#modal").innerHTML="";await loadMessages()}}
 async function deleteMessage(id){if(!await morrowConfirm("Delete this message?"))return;const {error}=await db.rpc("admin_delete_message",{target_message:id});if(error)toast(error.message);else loadMessages()}
@@ -469,7 +465,7 @@ async function loadDmMessages(){
  const replyIds=[...new Set((data||[]).map(m=>m.reply_to).filter(Boolean))],replies=replyIds.length?await db.from("dm_messages").select("id,body,sender_id").in("id",replyIds):{data:[]};
  const replyUserIds=[...new Set((replies.data||[]).map(x=>x.sender_id).filter(id=>!map[id]))],replyPeople=replyUserIds.length?await db.from("profiles").select("id,username,display_name,is_ai").in("id",replyUserIds):{data:[]};(replyPeople.data||[]).forEach(p=>map[p.id]=p);
  const replyMap=Object.fromEntries((replies.data||[]).map(x=>[x.id,{...x,username:map[x.sender_id]?.username||"Member"}]));
- const messages=(data||[]).map(m=>({...m,profile:map[m.sender_id]||{},reply:replyMap[m.reply_to]}));await attachReactions(messages,"dm");
+ const messages=(data||[]).map(m=>({...m,profile:map[m.sender_id]||{},reply:replyMap[m.reply_to]}));await attachReactions(messages,"dm");S.dmMessages=messages;
  const box=$("#messages");if(!box)return;
  box.innerHTML=messages.map(m=>{const p=m.profile,owner=p.role==="admin",vip=p.vip_until&&new Date(p.vip_until)>new Date(),isGift=String(m.attachment_name||"").startsWith("MORROW_GIFT:");if(isGift)return '<div class="morrow-system-gift" data-message-id="'+m.id+'"><small>MORROW · GIFT DELIVERY</small><p>'+esc(m.body)+'</p><div class="morrow-system-gift-art"><video src="'+esc(m.attachment_url)+'" autoplay muted loop playsinline preload="auto" controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback draggable="false"></video></div></div>';return '<article class="message '+(m.sender_id===S.session.user.id?"own-message ":"")+(p.is_ai?"ai-message ":"")+(owner?"owner-message":vip?"vip-message":"")+'" data-message-id="'+m.id+'">'+avatar(p).replace('class="avatar"','class="avatar" data-profile-id="'+m.sender_id+'"')+'<div><div class="meta"><b data-profile-id="'+m.sender_id+'" class="message-author">'+esc(displayName(p))+'</b>'+badges(p)+'<time>'+new Date(m.created_at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})+'</time></div>'+(m.reply?'<button class="message-reply-context" data-jump="'+m.reply_to+'"><b>↪ '+esc(m.reply.username)+'</b><span>'+esc(m.reply.body.slice(0,120))+'</span></button>':"")+'<p>'+renderMentionText(m.body)+'</p>'+renderReactionMarkup(m.reactions,m.id,"dm")+messageAttachmentMarkup(m)+'<div class="actions"><button data-reply="'+m.id+'">Reply</button></div></div></article>'}).join("")||'<p class="empty">This is the beginning of your conversation.</p>';
  bindMessageActions(box,messages,true);bindReactionActions(box,"dm");$("#feed").scrollTop=$("#feed").scrollHeight;
@@ -512,16 +508,13 @@ async function requestJarvisAutoReply(scope,sourceMessageId,contextId){
  finally{jarvisAutoReplyPending.delete(sourceMessageId)}
 }
 async function sendDm(e){
- e.preventDefault();
- const input=$("#body"),body=input.value.trim(),conversationId=activeDm,peer=activeDmPeer;
- if(!body||!conversationId||input.dataset.sending==="1")return;
- const pendingReply=replyTarget;input.dataset.sending="1";input.value="";clearReply();
- const row={conversation_id:conversationId,sender_id:S.session.user.id,body};if(pendingReply?.id)row.reply_to=pendingReply.id;
- try{const {data,error}=await withTimeout(db.from("dm_messages").insert(row).select("id").single(),"Message send",12000);if(error)throw error;saveMessageMentions(body,data.id,"dm",conversationId).then(refreshMentionBadge);
-  if(peer?.is_ai||String(peer?.username||"").toLowerCase()==="jarvis")requestJarvisAutoReply("dm",data.id,conversationId).catch(err=>console.warn("Jarvis reply:",err));
- }catch(error){input.value=body;toast("Message not sent: "+(error.message||String(error)))}finally{delete input.dataset.sending}
+ e.preventDefault();const input=$("#body"),body=input.value.trim(),conversationId=activeDm,peer=activeDmPeer;if(!body||!conversationId||input.dataset.sending==="1")return;
+ const pendingReply=replyTarget;input.dataset.sending="1";input.value="";clearReply();const row={conversation_id:conversationId,sender_id:S.session.user.id,body};if(pendingReply?.id)row.reply_to=pendingReply.id;
+ const tempId="pending-"+crypto.randomUUID(),box=$("#messages");S.dmMessages.push({id:tempId,sender_id:S.session.user.id,body,created_at:new Date().toISOString(),profile:S.me,reactions:[]});
+ if(box){const el=document.createElement("article");el.className="message own-message morrow-pending-message";el.dataset.messageId=tempId;el.innerHTML=avatar(S.me)+'<div><div class="meta"><b>'+esc(displayName(S.me))+'</b>'+badges(S.me)+'<small class="morrow-send-state">Sending…</small></div><p>'+renderMentionText(body)+'</p><div class="morrow-reaction-row"></div></div>';box.append(el);$("#feed").scrollTop=$("#feed").scrollHeight}
+ try{const {data,error}=await withTimeout(db.from("dm_messages").insert(row).select("id").single(),"Message send",12000);if(error)throw error;const el=document.querySelector('[data-message-id="'+tempId+'"]');if(el){el.dataset.messageId=data.id;el.classList.remove("morrow-pending-message");el.querySelector(".morrow-send-state")?.remove()}const local=S.dmMessages.find(m=>m.id===tempId);if(local)local.id=data.id;saveMessageMentions(body,data.id,"dm",conversationId).then(refreshMentionBadge);if(peer?.is_ai||String(peer?.username||"").toLowerCase()==="jarvis")requestJarvisAutoReply("dm",data.id,conversationId).catch(err=>console.warn("Jarvis reply:",err))}
+ catch(error){S.dmMessages=S.dmMessages.filter(m=>m.id!==tempId);document.querySelector('[data-message-id="'+tempId+'"]')?.remove();input.value=body;toast("Message not sent: "+(error.message||String(error)))}finally{delete input.dataset.sending}
 }
-
 async function openJarvis(){
  activeJarvis=true;activeDm=null;activeDmPeer=null;activeGroup=null;S.room=null;
  closeChatSidebar();$(".channels")?.classList.remove("mobile-nav-open");
