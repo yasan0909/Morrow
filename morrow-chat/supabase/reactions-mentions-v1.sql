@@ -75,3 +75,28 @@ do $$ begin
  if not exists(select 1 from pg_publication_tables where pubname='supabase_realtime' and schemaname='public' and tablename='dm_message_reactions') then alter publication supabase_realtime add table public.dm_message_reactions; end if;
  if not exists(select 1 from pg_publication_tables where pubname='supabase_realtime' and schemaname='public' and tablename='chat_mentions') then alter publication supabase_realtime add table public.chat_mentions; end if;
 end $$;
+
+-- Automatically follow the official Morrow profile in Shorts for existing and new accounts.
+create or replace function public.morrow_auto_follow_official_shorts()
+returns trigger language plpgsql security definer set search_path=public as $$
+declare official_id uuid;
+begin
+ if lower(new.username)='morrow' then
+  official_id:=new.id;
+  insert into public.shorts_follows(follower_id,following_id)
+  select p.id,official_id from public.profiles p where p.id<>official_id
+  on conflict do nothing;
+ else
+  select id into official_id from public.profiles where lower(username)='morrow' limit 1;
+  if official_id is not null and new.id<>official_id then
+   insert into public.shorts_follows(follower_id,following_id) values(new.id,official_id) on conflict do nothing;
+  end if;
+ end if;
+ return new;
+end; $$;
+drop trigger if exists morrow_auto_follow_official_shorts_trigger on public.profiles;
+create trigger morrow_auto_follow_official_shorts_trigger
+after insert on public.profiles for each row execute function public.morrow_auto_follow_official_shorts();
+insert into public.shorts_follows(follower_id,following_id)
+select p.id,official.id from public.profiles p cross join (select id from public.profiles where lower(username)='morrow' limit 1) official
+where p.id<>official.id on conflict do nothing;
