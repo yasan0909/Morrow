@@ -667,7 +667,7 @@ document.addEventListener("contextmenu",e=>{if(!e.target.closest("input,textarea
   const form=document.getElementById("short-upload-form");form.onsubmit=async e=>{
    e.preventDefault();const file=document.getElementById("short-file").files?.[0];if(!file)return;
    if(file.size>15*1024*1024)return toast("Video must be 15 MB or smaller.");
-   const videoExt=/\.(mp4|webm|mov|m4v)$/i.test(file.name||"");if(!(String(file.type||"").startsWith("video/")&&videoExt))return toast("Only video files (MP4, WebM or MOV) are supported.");
+   const videoExt=/\.(mp4|webm|mov|m4v)$/i.test(file.name||"");if(!(String(file.type||"").startsWith("video/")||videoExt))return toast("Only video files (MP4, WebM or MOV) are supported.");
    const title=document.getElementById("short-title").value.trim(),description=document.getElementById("short-description").value.trim(),tags=[...new Set(document.getElementById("short-tags").value.split(/[\s,]+/).map(safeTag).filter(Boolean))].slice(0,5);
    const btn=document.getElementById("short-upload-submit"),prog=document.querySelector(".short-upload-progress"),bar=document.getElementById("short-upload-bar"),percent=document.getElementById("short-upload-percent"),size=document.getElementById("short-upload-size"),status=document.getElementById("short-upload-status");
    btn.disabled=true;prog.hidden=false;status.textContent="Preparing secure upload…";
