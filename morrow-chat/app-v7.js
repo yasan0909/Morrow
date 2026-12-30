@@ -259,7 +259,7 @@ async function openGeneral(){
  if(window.__morrowGroupChannel){db.removeChannel(window.__morrowGroupChannel);window.__morrowGroupChannel=null}
  document.querySelectorAll("#dm-nav-list .social-nav-item").forEach(x=>x.classList.remove("selected"));
  showChatHeader("General","Where the community comes together","community");
- showChatBody("Message #general…");$("#composer").onsubmit=send;clearReply();await loadMessages();
+ showChatBody("Message #general…");window.__morrowEnsureShortsNav?.();$("#composer").onsubmit=send;clearReply();await loadMessages();
 }
 function showChatHeader(title,sub,kind){
  document.body.classList.toggle("morrow-chat-subpage",kind!=="community");
@@ -334,7 +334,7 @@ async function openDm(peer,knownId=null){
  if(knownId){const q=await db.from("dm_conversations").select("*").eq("id",knownId).single();if(q.error)return toast(q.error.message);conv=q.data}
  else{let q=await db.from("dm_conversations").select("*").eq("user_a",a[0]).eq("user_b",a[1]).maybeSingle();if(q.error)return toast(q.error.message);if(!q.data)q=await db.from("dm_conversations").insert({user_a:a[0],user_b:a[1]}).select().single();if(q.error)return toast(q.error.message);conv=q.data}
  activeDm=conv.id;activeDmPeer=peer;activeGroup=null;S.room=null;closeChatSidebar();$(".channels")?.classList.remove("mobile-nav-open");$("#general-nav")?.classList.remove("active");
- showChatHeader(peer.username,"Private conversation · only you and "+peer.username,"dm");showChatBody("Message "+peer.username+"…");clearReply();
+ showChatHeader(peer.username,"Private conversation · only you and "+peer.username,"dm");showChatBody("Message "+peer.username+"…");window.__morrowEnsureShortsNav?.();clearReply();
  await loadDmMessages();$("#composer").onsubmit=sendDm;
  $("#dm-nav-list")?.querySelectorAll("[data-dm]").forEach(x=>x.classList.toggle("selected",x.dataset.dm===conv.id));
  if(window.__morrowDmChannel)db.removeChannel(window.__morrowDmChannel);
@@ -465,7 +465,7 @@ function openGroup(room){
  activeGroup=room.id;activeDm=null;activeDmPeer=null;S.room=room;closeChatSidebar();$("#general-nav")?.classList.remove("active");clearReply();
  if(window.__morrowGroupChannel)db.removeChannel(window.__morrowGroupChannel);
  window.__morrowGroupChannel=db.channel("group-"+room.id).on("postgres_changes",{event:"*",schema:"public",table:"messages",filter:"room_id=eq."+room.id},loadMessages).subscribe();
- showChatHeader(room.name,"Private group · invite-only","group");showChatBody("Message "+room.name+"…");$("#composer").onsubmit=send;loadMessages();
+ showChatHeader(room.name,"Private group · invite-only","group");showChatBody("Message "+room.name+"…");window.__morrowEnsureShortsNav?.();$("#composer").onsubmit=send;loadMessages();
  const header=$(".main header");if(header&&!$("#group-code-display")){const btn=document.createElement("button");btn.id="group-code-display";btn.className="profile-head";btn.textContent="Invite code";btn.onclick=()=>modal('<small class="eyebrow">PRIVATE GROUP</small><h2>Invite code</h2><div class="group-invite-code">'+esc(room.invite_code||"Owner only")+'</div><p class="muted">Anyone with this code can join.</p>');header.querySelector(".head-actions")?.prepend(btn)}
 }
 
