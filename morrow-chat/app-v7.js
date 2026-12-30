@@ -134,7 +134,7 @@ async function send(e){
  const row={room_id:roomId,user_id:S.session.user.id,body};if(pendingReply?.id)row.reply_to=pendingReply.id;
  try{
   const {data,error}=await withTimeout(db.from("messages").insert(row).select("id").single(),"Message send",12000);if(error)throw error;
-  const mentionsJarvis=/(?:@jarvis|(?:^|[\\s،.!؟])(?:jarvis|جارویس|جرویس)(?=$|[\\s،.!؟]))/i.test(body),repliesToJarvis=!!(pendingReply&&String(pendingReply.username||"").toLowerCase()==="jarvis");
+  const mentionsJarvis=/(?:@jarvis|(?:^|[\s،.!؟])(?:jarvis|جارویس|جرویس)(?=$|[\s،.!؟]))/i.test(body),repliesToJarvis=!!(pendingReply&&String(pendingReply.username||"").toLowerCase()==="jarvis");
   if(mentionsJarvis||repliesToJarvis)requestJarvisAutoReply("general",data.id,roomId).catch(err=>console.warn("Jarvis reply:",err));
  }catch(error){input.value=body;toast("Message not sent: "+(error.message||String(error)))}finally{delete input.dataset.sending}
 }
@@ -658,13 +658,13 @@ document.addEventListener("contextmenu",e=>{if(!e.target.closest("input,textarea
   const form=document.getElementById("short-upload-form");form.onsubmit=async e=>{
    e.preventDefault();const file=document.getElementById("short-file").files?.[0];if(!file)return;
    if(file.size>15*1024*1024)return toast("Video must be 15 MB or smaller.");
-   if(!["video/mp4","video/webm","video/quicktime","video/x-m4v"].includes(file.type))return toast("Only MP4, WebM or MOV videos are supported.");
+   const videoExt=/\.(mp4|webm|mov|m4v)$/i.test(file.name||"");if(!(String(file.type||"").startsWith("video/")||videoExt))return toast("Only video files (MP4, WebM or MOV) are supported.");
    const title=document.getElementById("short-title").value.trim(),description=document.getElementById("short-description").value.trim(),tags=[...new Set(document.getElementById("short-tags").value.split(/[\s,]+/).map(safeTag).filter(Boolean))].slice(0,5);
    const btn=document.getElementById("short-upload-submit"),prog=document.querySelector(".short-upload-progress"),bar=document.getElementById("short-upload-bar"),percent=document.getElementById("short-upload-percent"),size=document.getElementById("short-upload-size"),status=document.getElementById("short-upload-status");
    btn.disabled=true;prog.hidden=false;status.textContent="Preparing secure upload…";
    try{
     const session=(await db.auth.getSession()).data.session;if(!session)throw new Error("Session expired. Sign in again.");
-    const ext=file.type==="video/webm"?"webm":file.type==="video/quicktime"?"mov":"mp4",path=S.session.user.id+"/"+crypto.randomUUID()+"."+ext;
+    const ext=file.type==="video/webm"||/\.webm$/i.test(file.name)?"webm":file.type==="video/quicktime"||/\.mov$/i.test(file.name)?"mov":/\.m4v$/i.test(file.name)?"m4v":"mp4",path=S.session.user.id+"/"+crypto.randomUUID()+"."+ext;
     await new Promise((resolve,reject)=>{const xhr=new XMLHttpRequest(),url=cfg.supabaseUrl+"/storage/v1/object/morrow-shorts/"+path.split("/").map(encodeURIComponent).join("/");xhr.open("POST",url);xhr.setRequestHeader("apikey",cfg.supabaseAnonKey);xhr.setRequestHeader("Authorization","Bearer "+session.access_token);xhr.setRequestHeader("Content-Type",file.type);xhr.setRequestHeader("x-upsert","false");xhr.upload.onprogress=e=>{if(e.lengthComputable){const n=Math.round(e.loaded/e.total*100);bar.value=n;percent.textContent=n+"%";size.textContent=(e.loaded/1048576).toFixed(2)+" MB / "+(e.total/1048576).toFixed(2)+" MB";status.textContent="Uploading video…"}};xhr.onload=()=>xhr.status>=200&&xhr.status<300?resolve():reject(new Error("Upload failed ("+xhr.status+"): "+xhr.responseText));xhr.onerror=()=>reject(new Error("Network error during upload."));xhr.send(file)});
     const url=db.storage.from("morrow-shorts").getPublicUrl(path).data.publicUrl;
     const {error}=await db.from("shorts_videos").insert({user_id:S.session.user.id,title,description,hashtags:tags,storage_path:path,video_url:url});if(error)throw error;
