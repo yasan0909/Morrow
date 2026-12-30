@@ -738,7 +738,7 @@ document.addEventListener("contextmenu",e=>{if(!e.target.closest("input,textarea
   let rows=data||[];
   if(shortsMode==="For you"&&S.me?.role==="admin"){const own=await db.from("shorts_videos").select("id,user_id,title,description,hashtags,storage_path,video_url,created_at").eq("user_id",S.me.id).order("created_at",{ascending:false}).limit(500);if(!own.error){const seen=new Set(rows.map(x=>x.id));rows=[...(own.data||[]).filter(x=>!seen.has(x.id)),...rows]}}if(!rows.length){box.innerHTML='<div class="shorts-empty"><b>No videos yet</b><span>Be the first to publish a Short.</span><button id="shorts-empty-upload">Upload a video</button></div>';document.getElementById("shorts-empty-upload").onclick=shortsUploadModal;return}
   const ids=rows.map(x=>x.id),uids=[...new Set(rows.map(x=>x.user_id))];
-  const [pr,lr,vr,cr,fr,likedTags]=await Promise.all([
+  const [pr,lr,vr,ar,cr,fr,likedTags]=await Promise.all([
    db.from("profiles").select("id,username,display_name,avatar_url,is_verified,role").in("id",uids),
    db.from("shorts_likes").select("video_id,user_id").in("video_id",ids),
    db.from("shorts_views").select("video_id").in("video_id",ids),
