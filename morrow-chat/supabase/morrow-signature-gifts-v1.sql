@@ -7,7 +7,8 @@ insert into public.gift_catalog(slug,name,description,icon,rarity,price,sort_ord
 values
  ('chrono-watch','Chrono Watch','A mechanical chronograph with a deep blue dial.','⌚','legendary',1500,31,'chrono-watch','Chrono Watch',true,true),
  ('dark-journal','Dark Journal','A black leather journal paired with a silver pen.','📓','legendary',1500,32,'dark-journal','Dark Journal',true,true),
- ('cosmic-ring','Cosmic Ring','A cosmic ring with a vivid animated finish.','💍','legendary',1500,33,'cosmic-ring','Cosmic Ring',true,true)
+ ('cosmic-ring','Cosmic Ring','A cosmic ring with a vivid animated finish.','💍','legendary',1500,33,'cosmic-ring','Cosmic Ring',true,true),
+ ('morrow-droid','Morrow Droid','A lively green Morrow robot with a vivid animated finish.','🤖','legendary',2000,34,'morrow-droid','Morrow Droid',true,true)
 on conflict(slug) do update set
  name=excluded.name,description=excluded.description,icon=excluded.icon,rarity=excluded.rarity,
  price=excluded.price,sort_order=excluded.sort_order,art_key=excluded.art_key,
