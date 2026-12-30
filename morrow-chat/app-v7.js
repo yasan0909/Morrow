@@ -571,7 +571,7 @@ document.addEventListener("contextmenu",e=>{if(!e.target.closest("input,textarea
 // ================= MORROW SHORTS v1 =================
 (function installMorrowShorts(){
  if(window.__morrowShortsInstalled)return;window.__morrowShortsInstalled=true;
- let shortsRows=[],shortsIndex=0,shortsObserver=null,shortsMode="For you",activeShortTag=null;
+ let shortsRows=[],shortsIndex=0,shortsObserver=null,shortsMode="For you",activeShortTag=null;const shortsViewedThisSession=new Set();
  const fmt=n=>Number(n||0).toLocaleString();
  const safeTag=t=>String(t||"").replace(/^#/,"").toLowerCase().replace(/[^a-z0-9_\u0600-\u06ff]/g,"").slice(0,30);
  function shortsNav(){
@@ -642,7 +642,7 @@ document.addEventListener("contextmenu",e=>{if(!e.target.closest("input,textarea
   box.querySelectorAll("[data-short-tag]").forEach(b=>b.onclick=()=>{shortsMode="Trending";activeShortTag=b.dataset.shortTag;loadShorts()});
   box.querySelectorAll(".short-sound").forEach(b=>b.onclick=()=>{const video=b.closest(".short-card").querySelector("video");video.muted=!video.muted;b.textContent=video.muted?"Sound off":"Sound on"});
   if(shortsObserver)shortsObserver.disconnect();
-  shortsObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{const video=entry.target.querySelector("video");if(entry.isIntersecting&&entry.intersectionRatio>.65){video.play().catch(()=>{});db.rpc("morrow_shorts_record_view",{p_video_id:entry.target.dataset.shortId}).then(({data,error})=>{if(error)console.warn(error);else if(data){const item=shortsRows.find(x=>x.id===entry.target.dataset.shortId);if(item)item.viewCount++}})}else video.pause()}),{threshold:[.25,.65,.9]});
+  shortsObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{const video=entry.target.querySelector("video"),id=entry.target.dataset.shortId;if(entry.isIntersecting&&entry.intersectionRatio>.65){video.play().catch(()=>{});if(!shortsViewedThisSession.has(id)){shortsViewedThisSession.add(id);db.rpc("morrow_shorts_record_view",{p_video_id:id}).then(({data,error})=>{if(error){shortsViewedThisSession.delete(id);console.warn("Short view could not be recorded:",error);return}if(data){const item=shortsRows.find(x=>x.id===id);if(item){item.viewCount++;const label=entry.target.querySelector(".short-actions>small");if(label)label.textContent="◉ "+fmt(item.viewCount)+" views"}}}).catch(error=>{shortsViewedThisSession.delete(id);console.warn(error)})}}else video.pause()}),{threshold:[.25,.65,.9]});
   box.querySelectorAll(".short-card").forEach(el=>shortsObserver.observe(el));
  }
  async function toggleShortLike(id,button){
