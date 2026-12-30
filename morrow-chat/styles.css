@@ -993,42 +993,29 @@ body{background:#0d0f12!important;color:#eceef1!important}
 .layout{background:#0d0f12!important}
 .rail,.channels,.members{background:#12151a!important;border-color:#292e35!important}
 .server,.channel,.general-channel,.welcome,.dock,.main footer form{background:#1b1f25!important;border-color:#343a43!important;color:#d9dde3!important}
-.plus,.send,.primary,.head-actions button,.profile-head,.language-toggle,.shorts-upload-button{background:linear-gradient(135deg,#626a74,#858d97)!important;border:1px solid #aeb5bf44!important;color:#fff!important;box-shadow:none!important}
 .eyebrow,.auth .eyebrow,.settings-profile .eyebrow{color:#b6bdc6!important}
 .mark{background:linear-gradient(145deg,#8b929c,#4e555e)!important;box-shadow:0 7px 22px #0005!important;color:#fff!important}
 .auth,.boot-error{background:radial-gradient(ellipse at 50% 12%,#737b861c,transparent 58%),#0d0f12!important}
 .auth-card,.boot-error-card{background:linear-gradient(155deg,#1d2127,#14171c)!important;border:1px solid #343a43!important;box-shadow:0 22px 65px #0008!important}
 .welcome{background:linear-gradient(135deg,#20252c,#171a20)!important;border-color:#343a43!important}
-.welcome>div,.settings-card-icon,.tg-action,.shorts-tabs button.active{background:#30363e!important;color:#e3e6ea!important}
 .channel{background:#252b33!important;color:#e1e4e9!important}
 .message:hover,.person:hover{background:#ffffff08!important}
-.send{background:#727b86!important}
-.tg-action,.settings-secondary,.settings-profile .settings-secondary{border:1px solid #3c424b!important;background:#22272e!important;color:#e2e5e9!important}
 .tg-profile,.settings-profile{color:#edf0f3!important}
 .tg-profile-top,.tg-profile-info,.tg-profile-tabs,.tg-profile-content,.profile-gifts,.tg-info-row{background:#171b20!important;border-color:#333941!important;color:#e7e9ed!important}
 .tg-profile-name h2,.tg-info-row p,.tg-profile-info p{color:#e6e9ed!important}
 .tg-profile-name .profile-presence,.tg-info-row small,.profile-collection-head>span{color:#9ba3ad!important}
-.tg-profile-tabs button{color:#aeb5bf!important;background:#20252b!important;border-radius:9px!important}
-.tg-profile-tabs button.active{background:#3a414a!important;color:#fff!important}
 .profile-gift-item,.nft-card{background:linear-gradient(145deg,#252b32,#171b20)!important;border-color:#3a414a!important}
 .profile-gifts-heading span,.profile-gift-item small{color:#c1c7ce!important}
 .admin-stars-panel,.admin-control-head,.admin-row{background:#1b2026!important;border-color:#353c45!important;color:#e3e6ea!important}
 .admin-stars-symbol,.admin-members-title span{color:#d1d6dc!important}
-.admin-row button,.admin-search-label input{background:#2a3038!important;color:#e1e5e9!important;border-color:#414852!important}
 .morrow-bottom-nav{background:#15191fef!important;border-color:#414852!important}
-.morrow-bottom-action{background:#242a31!important;color:#dfe3e8!important}
-.morrow-bottom-action.active{background:linear-gradient(110deg,#59616b,#7c858f)!important;color:#fff!important;box-shadow:0 5px 16px #0005!important}
 .shorts-topbar,.shorts-tabs,.shorts-tagbar{background:#14181e!important;border-color:#303740!important}
-.shorts-tabs button,.shorts-top-actions button{background:#252b32!important;color:#cbd1d8!important;border-color:#3b424c!important}
 .short-caption{background:linear-gradient(145deg,#20262d,#15191f)!important;border-color:#3a424b!important}
-.short-actions button b{background:#252b32!important;border-color:#4a525d!important;color:#e2e6eb!important}
 .morrow-reaction-picker,.morrow-reaction-chip{background:#252a31!important;border-color:#48515c!important;color:#e6e9ed!important}
 #toast{background:#252b32!important;border-color:#4a525d!important;color:#f0f2f4!important}
 .modal{background:linear-gradient(155deg,#1d2228,#14181d)!important;border-color:#3b424b!important}
 .modal input,.modal textarea,.modal select{background:#101419!important;border-color:#363e48!important;color:#edf0f3!important}
 .modal input:focus,.modal textarea:focus,.modal select:focus{border-color:#9aa3ae!important}
-.owner,.vip{filter:saturate(.25)!important}
-.profile-message,.tg-action{box-shadow:none!important}
 .tg-profile{gap:8px!important;padding:14px 12px 12px!important}
 .tg-profile-top{padding:7px 0 10px!important;gap:8px!important}
 .tg-profile-avatar .avatar{width:64px!important;height:64px!important;border:2px solid #4b535e!important;box-shadow:none!important}
@@ -1040,7 +1027,6 @@ body{background:#0d0f12!important;color:#eceef1!important}
 .tg-info-row{padding:6px 0!important;border-color:#2e343c!important}
 .tg-info-row small{font-size:8px!important}.tg-info-row p{font-size:10px!important;margin:2px 0!important}
 .tg-profile-tabs{padding:5px!important;gap:4px!important}
-.tg-profile-tabs button{font-size:9px!important;padding:7px 9px!important}
 .profile-gifts{padding:10px!important;margin:8px 0!important}
 .profile-gifts-grid{gap:7px!important}
 .profile-gift-item{padding:7px!important;border-radius:10px!important}
@@ -1076,3 +1062,8 @@ img,video,canvas,svg{-webkit-user-drag:none!important;user-drag:none!important}
  .settings-hero .avatar{width:37px!important;height:37px!important}
  .settings-card,#shorts-privacy-settings{padding:8px!important}
 }
+
+/* Preserve original brand badges and action-button colors */
+.owner{filter:none!important;color:#f1d184!important;background:linear-gradient(100deg,#8a6829,#493719)!important;border:1px solid #d9b35b66!important}
+.vip{filter:none!important;color:#ffe5a1!important;background:linear-gradient(100deg,#6c4a12,#392b15)!important;border:1px solid #d5a84966!important;box-shadow:0 0 14px #e6b84c25!important}
+.verified{color:#55a4ff!important;filter:drop-shadow(0 0 5px #3d8bff66)!important}
