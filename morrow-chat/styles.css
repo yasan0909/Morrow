@@ -897,3 +897,8 @@ body{font-family:var(--morrow-ui-font,"DM Sans",sans-serif)}
 .short-delete-feed{padding:5px 8px;border:1px solid #ff647b55;border-radius:8px;background:#4b1825d9;color:#ffdce2;font-size:9px;font-weight:800}
 .short-delete-feed:disabled{opacity:.5}
 @media(max-width:650px){.short-actions{right:7px;bottom:clamp(135px,19vh,170px);gap:8px;padding:6px 4px}.short-actions button b{width:37px;height:37px}.morrow-reaction-picker button[data-pick]{width:29px;height:29px;flex-basis:29px}}
+
+/* Reaction chooser floats above the chat and never changes message layout. */
+.morrow-reaction-picker{position:fixed!important;z-index:9999!important;margin:0!important;max-width:calc(100vw - 18px);}
+.message{min-width:0;}
+.message .morrow-reaction-row{max-width:100%;}
