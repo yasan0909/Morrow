@@ -872,3 +872,12 @@ body{font-family:var(--morrow-ui-font,"DM Sans",sans-serif)}
 /* Morrow Droid: render original animation on a clean black stage, never over a collectible backdrop. */
 .profile-gift-thumb:has(.morrow-droid-artwork){background:#000!important;isolation:isolate}
 .profile-gift-thumb .morrow-droid-artwork{position:relative!important;inset:auto!important;z-index:2;width:100%;height:100%;object-fit:contain;background:#000!important;mix-blend-mode:normal!important;opacity:1!important;filter:none!important}
+
+/* Rich Short share card inside chats */
+.morrow-short-share-card{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:center;gap:10px;width:min(100%,330px);margin:8px 0;padding:7px;border:1px solid #9b8cff40;border-radius:13px;background:linear-gradient(130deg,#201c35,#131722);color:#f3f1ff;text-align:left}
+.morrow-short-share-card video{width:92px;height:112px;object-fit:cover;border-radius:8px;background:#050505}
+.morrow-short-share-card span{display:grid;gap:7px;min-width:0}
+.morrow-short-share-card b{font-size:9px;letter-spacing:.1em;color:#b9adff}
+.morrow-short-share-card small{font-size:11px;line-height:1.45;overflow-wrap:anywhere}
+.morrow-short-share-card i{font-size:9px;font-style:normal;color:#a89cff;font-weight:800}
+.morrow-light .morrow-short-share-card{background:linear-gradient(130deg,#f3f0ff,#f7f8fc);color:#293247;border-color:#dcd5ff}
