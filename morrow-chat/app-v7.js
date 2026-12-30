@@ -145,32 +145,45 @@ function renderReactionMarkup(rows,id,scope){
  const parts=MORROW_REACTIONS.filter(e=>counts[e]).map(e=>'<button type="button" class="morrow-reaction-chip '+((rows||[]).some(r=>r.emoji===e&&r.user_id===S.session.user.id)?"mine":"")+'" data-react="'+esc(e)+'" data-message="'+id+'" data-scope="'+scope+'"><span>'+e+'</span><b>'+counts[e]+'</b></button>');
  return '<div class="morrow-reaction-row">'+parts.join("")+'</div>';
 }
+async function toggleMessageReaction(id,scope,emoji){
+ const table=scope==="dm"?"dm_message_reactions":"message_reactions",key=scope==="dm"?"dm_message_id":"message_id";
+ const {data:mine,error}=await db.from(table).select("id,emoji").eq(key,id).eq("user_id",S.session.user.id);
+ if(error)return toast(error.message);
+ const same=(mine||[]).some(r=>r.emoji===emoji);
+ if(mine?.length){
+  const removed=await db.from(table).delete().eq(key,id).eq("user_id",S.session.user.id);
+  if(removed.error)return toast(removed.error.message);
+ }
+ if(!same){
+  const added=await db.from(table).insert({[key]:id,user_id:S.session.user.id,emoji});
+  if(added.error)return toast(added.error.message);
+ }
+ if(scope==="dm")await loadDmMessages();else await loadMessages();
+}
 async function openReactionPicker(id,scope,anchor){
  const old=document.querySelector(".morrow-reaction-picker");old?.remove();
  const picker=document.createElement("div");picker.className="morrow-reaction-picker";
  picker.innerHTML='<button type="button" class="morrow-reaction-close" aria-label="Close reactions">×</button>'+MORROW_REACTIONS.map(e=>'<button type="button" data-pick="'+e+'">'+e+'</button>').join("");
- (anchor?.closest(".message")||anchor?.parentElement||document.body).append(picker);
+ document.body.append(picker);
+ const rect=anchor?.getBoundingClientRect?.();
+ if(rect){
+  const width=picker.offsetWidth||190,height=picker.offsetHeight||42;
+  const left=Math.max(9,Math.min(window.innerWidth-width-9,rect.left));
+  const top=rect.top-height-7>=8?rect.top-height-7:Math.min(window.innerHeight-height-8,rect.bottom+7);
+  picker.style.left=left+"px";picker.style.top=Math.max(8,top)+"px";
+ }else{picker.style.left="12px";picker.style.top="12px";}
  picker.querySelector(".morrow-reaction-close").onclick=e=>{e.stopPropagation();picker.remove()};
  picker.querySelectorAll("[data-pick]").forEach(b=>b.onclick=async()=>{
-  const table=scope==="dm"?"dm_message_reactions":"message_reactions",key=scope==="dm"?"dm_message_id":"message_id",emoji=b.dataset.pick;
-  const {data:existing,error:q}=await db.from(table).select("id").eq(key,id).eq("user_id",S.session.user.id).eq("emoji",emoji).maybeSingle();
-  if(q)return toast(q.message);
-  const result=existing?await db.from(table).delete().eq("id",existing.id):await db.from(table).insert({[key]:id,user_id:S.session.user.id,emoji});
-  if(result.error)toast(result.error.message);picker.remove();
-  if(scope==="dm")await loadDmMessages();else await loadMessages();
+  await toggleMessageReaction(id,scope,b.dataset.pick);picker.remove();
  });
- setTimeout(()=>document.addEventListener("click",function close(e){if(!picker.contains(e.target)&&e.target!==anchor){picker.remove();document.removeEventListener("click",close)}}),0);
+ const close=e=>{if(!picker.contains(e.target)){picker.remove();document.removeEventListener("pointerdown",close,true)}};
+ setTimeout(()=>document.addEventListener("pointerdown",close,true),0);
 }
 function bindReactionActions(box,scope){
  box.querySelectorAll(".message[data-message-id]").forEach(article=>article.addEventListener("click",e=>{if(e.target.closest("button,a,video,img,[data-profile-id]"))return;openReactionPicker(article.dataset.messageId,scope,article)}));
  box.querySelectorAll("[data-react-open]").forEach(b=>b.onclick=()=>openReactionPicker(b.dataset.reactOpen,scope,b));
  box.querySelectorAll("[data-react]").forEach(b=>b.onclick=async()=>{
-  const id=b.dataset.message,emoji=b.dataset.react,table=scope==="dm"?"dm_message_reactions":"message_reactions",key=scope==="dm"?"dm_message_id":"message_id";
-  const {data:existing,error}=await db.from(table).select("id").eq(key,id).eq("user_id",S.session.user.id).eq("emoji",emoji).maybeSingle();
-  if(error)return toast(error.message);
-  const result=existing?await db.from(table).delete().eq("id",existing.id):await db.from(table).insert({[key]:id,user_id:S.session.user.id,emoji});
-  if(result.error)return toast(result.error.message);
-  if(scope==="dm")await loadDmMessages();else await loadMessages();
+  await toggleMessageReaction(b.dataset.message,scope,b.dataset.react);
  });
  box.querySelectorAll("[data-open-short]").forEach(b=>b.onclick=()=>window.__morrowOpenShort?.(b.dataset.openShort));
  box.querySelectorAll("[data-mention-user]").forEach(b=>b.onclick=async()=>{
