@@ -713,7 +713,7 @@ document.addEventListener("contextmenu",e=>{if(!e.target.closest("input,textarea
   if(!document.body)return;
   let nav=document.getElementById("morrow-bottom-nav");
   if(!nav){nav=document.createElement("nav");nav.id="morrow-bottom-nav";nav.className="morrow-bottom-nav";nav.setAttribute("aria-label","Morrow navigation");nav.innerHTML='<button id="morrow-shorts-nav" class="morrow-bottom-action" type="button"><span class="shorts-brand-icon">▶</span><b>Morrow Shorts</b></button><button id="morrow-chats-nav" class="morrow-bottom-action" type="button"><span class="chats-brand-icon">▤</span><b>Chats</b></button>';document.body.append(nav)}
-  document.getElementById("morrow-shorts-nav").onclick=openShorts;document.getElementById("morrow-chats-nav").onclick=closeShorts;window.__morrowEnsureShortsNav=shortsNav;
+  document.getElementById("morrow-shorts-nav").onclick=()=>{try{window.__morrowOpenShorts?.()}catch(error){console.error("Morrow Shorts open failed:",error);toast(error?.message||"Morrow Shorts could not open.")}};document.getElementById("morrow-chats-nav").onclick=closeShorts;window.__morrowEnsureShortsNav=shortsNav;
  }
  function shortsView(){
   let v=document.getElementById("morrow-shorts-view");if(v)return v;
@@ -727,9 +727,9 @@ document.addEventListener("contextmenu",e=>{if(!e.target.closest("input,textarea
  }
  async function openShorts(targetId=null){
   if(!db||!S.session)return toast("Sign in to open Morrow Shorts.");
-  const main=document.querySelector(".main"),v=shortsView();if(!main||!v)return;
+  const main=document.querySelector(".main"),v=shortsView();if(!main||!v){toast("Morrow Shorts is unavailable in this view. Open Chats first.");return;}
   main.classList.add("shorts-open");main.querySelector("header")?.setAttribute("hidden","");document.getElementById("pinned-banner")?.setAttribute("hidden","");document.getElementById("feed")?.setAttribute("hidden","");main.querySelector("footer")?.setAttribute("hidden","");
-  v.hidden=false;document.getElementById("morrow-shorts-nav")?.classList.add("active");document.getElementById("morrow-chats-nav")?.classList.remove("active");
+  v.hidden=false;v.style.display="flex";v.style.visibility="visible";v.style.opacity="1";document.getElementById("morrow-shorts-nav")?.classList.add("active");document.getElementById("morrow-chats-nav")?.classList.remove("active");
   v.innerHTML='<div class="shorts-topbar"><div><b>MORROW <span>SHORTS</span></b><small>Discover videos from the community</small></div><div class="shorts-top-actions"><button id="shorts-my-profile">My Shorts</button><button id="shorts-upload-open" class="shorts-upload-button">＋ Upload</button></div></div><div class="shorts-tabs"><button data-shorts-mode="For you" class="active">For you</button><button data-shorts-mode="Following">Following</button><button data-shorts-mode="Trending">Trending</button></div><div id="shorts-feed" class="shorts-feed"><div class="shorts-loading">Loading your feed…</div></div>';
   document.getElementById("shorts-upload-open").onclick=shortsUploadModal;
   document.getElementById("shorts-my-profile").onclick=()=>shortsProfile(S.me.id);
@@ -737,7 +737,7 @@ document.addEventListener("contextmenu",e=>{if(!e.target.closest("input,textarea
   await loadShorts();
   if(targetId){const target=document.querySelector('.short-card[data-short-id="'+targetId+'"]');target?.scrollIntoView({behavior:"smooth",block:"start"});}
  }
- window.__morrowOpenShort=id=>openShorts(id);
+ window.__morrowOpenShort=id=>openShorts(id);window.__morrowOpenShorts=()=>openShorts();
  async function loadShorts(){
   const box=document.getElementById("shorts-feed");if(!box)return;box.innerHTML='<div class="shorts-loading">Loading videos…</div>';
   let q=db.from("shorts_videos").select("id,user_id,title,description,hashtags,storage_path,video_url,created_at").order("created_at",{ascending:false}).limit(100);
