@@ -97,6 +97,7 @@ async function boot(sessionOverride=null){
  db.channel("morrow-messages").on("postgres_changes",{event:"*",schema:"public",table:"messages",filter:"room_id=eq."+r.id},async()=>{if(S.room?.id===r.id&&!activeDm)loadMessages()}).subscribe();
  db.channel("morrow-profiles").on("postgres_changes",{event:"*",schema:"public",table:"profiles"},loadPeople).subscribe();
  db.channel("morrow-presence").on("postgres_changes",{event:"*",schema:"public",table:"online_presence"},loadPeople).subscribe();
+  if(!window.__morrowSocialEvents)window.__morrowSocialEvents=db.channel("morrow-social-events").on("postgres_changes",{event:"*",schema:"public",table:"message_reactions"},()=>{if(S.room&&!activeDm)loadMessages()}).on("postgres_changes",{event:"*",schema:"public",table:"dm_message_reactions"},()=>{if(activeDm)loadDmMessages()}).on("postgres_changes",{event:"INSERT",schema:"public",table:"chat_mentions",filter:"recipient_id=eq."+S.session.user.id},refreshMentionBadge).subscribe();
  if(!window.__morrowDmListChannel)window.__morrowDmListChannel=db.channel("morrow-dm-list").on("postgres_changes",{event:"*",schema:"public",table:"dm_conversations"},loadSocialNav).on("postgres_changes",{event:"INSERT",schema:"public",table:"dm_messages"},loadSocialNav).subscribe();
  if(!window.__morrowHeartbeat){window.__morrowHeartbeat=setInterval(()=>heartbeat().catch(e=>console.warn(e)),30000);}
 }
