@@ -742,18 +742,19 @@ document.addEventListener("contextmenu",e=>{if(!e.target.closest("input,textarea
    db.from("profiles").select("id,username,display_name,avatar_url,is_verified,role").in("id",uids),
    db.from("shorts_likes").select("video_id,user_id").in("video_id",ids),
    db.from("shorts_views").select("video_id").in("video_id",ids),
+   db.from("shorts_counter_adjustments").select("video_id,likes_delta,views_delta").in("video_id",ids),
    db.from("shorts_comments").select("video_id").in("video_id",ids),
    db.from("shorts_follows").select("following_id").eq("follower_id",S.session.user.id),
    db.from("shorts_likes").select("video_id").eq("user_id",S.session.user.id)
   ]);
   const profileMap=Object.fromEntries((pr.data||[]).map(x=>[x.id,x])),likedIds=new Set((lr.data||[]).filter(x=>x.user_id===S.session.user.id).map(x=>x.video_id)),following=new Set((fr.data||[]).map(x=>x.following_id));
   const counts=(arr)=>arr.reduce((m,x)=>(m[x.video_id]=(m[x.video_id]||0)+1,m),{});
-  const likes=counts(lr.data||[]),views=counts(vr.data||[]),comments=counts(cr.data||[]);
+  const likes=counts(lr.data||[]),views=counts(vr.data||[]),comments=counts(cr.data||[]),adjustments=Object.fromEntries((ar.data||[]).map(x=>[x.video_id,x]));
   let interests=[];const ownLiked=(likedTags.data||[]).map(x=>x.video_id);
   if(ownLiked.length){const lrows=await db.from("shorts_videos").select("hashtags").in("id",ownLiked);interests=(lrows.data||[]).flatMap(x=>x.hashtags||[])}
   rows.forEach(x=>{x._score=(x.user_id===S.me.id&&S.me?.role==="admin"?1000000000:0)+(x.hashtags||[]).reduce((n,t)=>n+(interests.includes(t)?3:0),0)+(following.has(x.user_id)?2:0)+(Math.log1p(views[x.id]||0)*.15)+(new Date(x.created_at).getTime()/1e13);});
   if(shortsMode==="For you")rows.sort((a,b)=>b._score-a._score);if(shortsMode==="Trending")rows.sort((a,b)=>(views[b.id]||0)+(likes[b.id]||0)*2-(views[a.id]||0)-(likes[a.id]||0)*2);
-  shortsRows=rows.map(x=>({...x,profile:profileMap[x.user_id],liked:likedIds.has(x.id),following:following.has(x.user_id),likeCount:likes[x.id]||0,viewCount:views[x.id]||0,commentCount:comments[x.id]||0}));
+  shortsRows=rows.map(x=>({...x,profile:profileMap[x.user_id],liked:likedIds.has(x.id),following:following.has(x.user_id),likeCount:Math.max(0,(likes[x.id]||0)+(adjustments[x.id]?.likes_delta||0)),viewCount:Math.max(0,(views[x.id]||0)+(adjustments[x.id]?.views_delta||0)),commentCount:comments[x.id]||0}));
   let tagBar=document.getElementById("shorts-tagbar");if(!tagBar){tagBar=document.createElement("div");tagBar.id="shorts-tagbar";tagBar.className="shorts-tagbar";box.parentNode.insertBefore(tagBar,box)}
   const tagScores={};const dayAgo=Date.now()-86400000;shortsRows.forEach(x=>{if(new Date(x.created_at).getTime()>=dayAgo)(x.hashtags||[]).forEach(t=>tagScores[t]=(tagScores[t]||0)+(views[x.id]||0)+(likes[x.id]||0)*2+1)});
   const trending=Object.entries(tagScores).sort((a,b)=>b[1]-a[1]).slice(0,8).map(x=>x[0]);
@@ -762,11 +763,12 @@ document.addEventListener("contextmenu",e=>{if(!e.target.closest("input,textarea
   if(activeShortTag)shortsRows=shortsRows.filter(x=>(x.hashtags||[]).includes(activeShortTag));
   if(activeShortTag&&!shortsRows.length){box.innerHTML='<div class="shorts-empty">No videos found for #'+esc(activeShortTag)+'.</div>';return}
 
-  box.innerHTML=shortsRows.map((x,i)=>'<article class="short-card" data-short-id="'+x.id+'"><div class="short-video-wrap"><video class="short-video" src="'+esc(x.video_url)+'" playsinline muted loop preload="auto" controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback draggable="false"></video><div class="short-video-overlay"><span class="short-video-index">'+(i+1)+' / '+shortsRows.length+'</span><button class="short-sound" type="button" aria-label="Toggle sound">Sound off</button></div></div><div class="short-actions"><button data-short-like="'+x.id+'" class="'+(x.liked?'liked':'')+'"><b>♥</b><span>'+fmt(x.likeCount)+'</span></button><button data-short-comments="'+x.id+'"><b class="short-comment-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5A7.5 7.5 0 1 1 20 11.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 11.5h8M8 15h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></b><span>'+fmt(x.commentCount)+'</span></button><button data-short-share="'+x.id+'"><b>↗</b><span>Share</span></button><small>◉ '+fmt(x.viewCount)+' views</small>'+((x.user_id===S.session.user.id||morrowIsOwner())?'<button class="short-delete-feed" data-short-delete="'+x.id+'" aria-label="Delete Short">Delete</button>':"") + '</div><div class="short-caption"><div class="short-creator">'+avatar(x.profile||{}).replace('class="avatar"','class="avatar" data-profile-id="'+x.user_id+'"')+'<button class="short-creator-name" data-short-profile="'+x.user_id+'">'+esc(displayName(x.profile||{}))+(x.profile?.is_verified?check:'')+'</button><button class="short-follow '+(x.following?'following':'')+'" data-short-follow="'+x.user_id+'">'+(x.following?'Following':'Follow')+'</button></div><b class="short-title">'+esc(x.title||"Untitled Short")+'</b><p>'+esc(x.description||"")+'</p><div class="short-tags">'+(x.hashtags||[]).map(t=>'<button data-short-tag="'+esc(t)+'">#'+esc(t)+'</button>').join("")+'</div></div></article>').join("");
+  box.innerHTML=shortsRows.map((x,i)=>'<article class="short-card" data-short-id="'+x.id+'"><div class="short-video-wrap"><video class="short-video" src="'+esc(x.video_url)+'" playsinline muted loop preload="auto" controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback draggable="false"></video><div class="short-video-overlay"><span class="short-video-index">'+(i+1)+' / '+shortsRows.length+'</span><button class="short-sound" type="button" aria-label="Toggle sound">Sound off</button></div></div><div class="short-actions"><button data-short-like="'+x.id+'" class="'+(x.liked?'liked':'')+'"><b>♥</b><span>'+fmt(x.likeCount)+'</span></button><button data-short-comments="'+x.id+'"><b class="short-comment-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H6l-3 2v-6.5A7.5 7.5 0 1 1 20 11.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 11.5h8M8 15h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></b><span>'+fmt(x.commentCount)+'</span></button><button data-short-share="'+x.id+'"><b>↗</b><span>Share</span></button><small>◉ '+fmt(x.viewCount)+' views</small>'+(morrowIsOwner()?'<div class="short-owner-counter-tools"><span>OWNER COUNTERS</span><button type="button" data-short-adjust="'+x.id+'" data-counter="likes" data-step="-1">− L</button><button type="button" data-short-adjust="'+x.id+'" data-counter="likes" data-step="1">+ L</button><button type="button" data-short-adjust="'+x.id+'" data-counter="views" data-step="-1">− V</button><button type="button" data-short-adjust="'+x.id+'" data-counter="views" data-step="1">+ V</button></div>':"") +((x.user_id===S.session.user.id||morrowIsOwner())?'<button class="short-delete-feed" data-short-delete="'+x.id+'" aria-label="Delete Short">Delete</button>':"") + '</div><div class="short-caption"><div class="short-creator">'+avatar(x.profile||{}).replace('class="avatar"','class="avatar" data-profile-id="'+x.user_id+'"')+'<button class="short-creator-name" data-short-profile="'+x.user_id+'">'+esc(displayName(x.profile||{}))+(x.profile?.is_verified?check:'')+'</button><button class="short-follow '+(x.following?'following':'')+'" data-short-follow="'+x.user_id+'">'+(x.following?'Following':'Follow')+'</button></div><b class="short-title">'+esc(x.title||"Untitled Short")+'</b><p>'+esc(x.description||"")+'</p><div class="short-tags">'+(x.hashtags||[]).map(t=>'<button data-short-tag="'+esc(t)+'">#'+esc(t)+'</button>').join("")+'</div></div></article>').join("");
   box.querySelectorAll("[data-short-like]").forEach(b=>b.onclick=()=>toggleShortLike(b.dataset.shortLike,b));
   box.querySelectorAll("[data-short-comments]").forEach(b=>b.onclick=()=>shortsComments(b.dataset.shortComments));
   box.querySelectorAll("[data-short-share]").forEach(b=>b.onclick=()=>shortsShare(b.dataset.shortShare));
   box.querySelectorAll("[data-short-delete]").forEach(b=>b.onclick=async()=>{b.disabled=true;await shortsDelete(b.dataset.shortDelete)});
+  box.querySelectorAll("[data-short-adjust]").forEach(b=>b.onclick=()=>adjustShortCounter(b));
   box.querySelectorAll("[data-short-follow]").forEach(b=>b.onclick=()=>toggleShortFollow(b.dataset.shortFollow,b));
   box.querySelectorAll("[data-short-profile]").forEach(b=>b.onclick=()=>shortsProfile(b.dataset.shortProfile));
   box.querySelectorAll("[data-short-tag]").forEach(b=>b.onclick=()=>{shortsMode="Trending";activeShortTag=b.dataset.shortTag;loadShorts()});
@@ -774,6 +776,21 @@ document.addEventListener("contextmenu",e=>{if(!e.target.closest("input,textarea
   if(shortsObserver)shortsObserver.disconnect();
   shortsObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{const video=entry.target.querySelector("video"),id=entry.target.dataset.shortId;if(entry.isIntersecting&&entry.intersectionRatio>.65){video.play().catch(()=>{});if(!shortsViewedThisSession.has(id)){shortsViewedThisSession.add(id);db.rpc("morrow_shorts_record_view",{p_video_id:id}).then(({data,error})=>{if(error){shortsViewedThisSession.delete(id);console.warn("Short view could not be recorded:",error);return}if(data){const item=shortsRows.find(x=>x.id===id);if(item){item.viewCount++;const label=entry.target.querySelector(".short-actions>small");if(label)label.textContent="◉ "+fmt(item.viewCount)+" views"}}}).catch(error=>{shortsViewedThisSession.delete(id);console.warn(error)})}}else video.pause()}),{threshold:[.25,.65,.9]});
   box.querySelectorAll(".short-card").forEach(el=>shortsObserver.observe(el));
+ }
+ async function adjustShortCounter(button){
+  if(!morrowIsOwner()||button.disabled)return;
+  const id=button.dataset.shortAdjust,kind=button.dataset.counter,step=Number(button.dataset.step);
+  if(!id||!["likes","views"].includes(kind)||![-1,1].includes(step))return;
+  button.disabled=true;
+  const {data,error}=await db.rpc("morrow_adjust_short_counters",{p_video_id:id,p_counter:kind,p_delta:step});
+  button.disabled=false;
+  if(error)return toast("Counter update failed: "+error.message);
+  const row=shortsRows.find(x=>x.id===id);
+  if(row){if(kind==="likes")row.likeCount=Math.max(0,Number(data?.likes_count??row.likeCount+step));else row.viewCount=Math.max(0,Number(data?.views_count??row.viewCount+step));
+   const card=button.closest(".short-card");const like=card?.querySelector("[data-short-like] span");if(like)like.textContent=fmt(row.likeCount);
+   const views=card?.querySelector(".short-actions>small");if(views)views.textContent="◉ "+fmt(row.viewCount)+" views";
+  }
+  toast(kind==="likes"?"Public like count updated.":"Public view count updated.");
  }
  async function toggleShortLike(id,button){
   const row=shortsRows.find(x=>x.id===id);if(!row||button.disabled)return;
