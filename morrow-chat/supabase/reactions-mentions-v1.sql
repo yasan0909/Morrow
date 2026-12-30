@@ -69,3 +69,9 @@ create policy "members mark own mentions read" on public.chat_mentions for updat
 revoke update on public.chat_mentions from authenticated;
 grant select,insert on public.chat_mentions to authenticated;
 grant update(read_at) on public.chat_mentions to authenticated;
+
+do $$ begin
+ if not exists(select 1 from pg_publication_tables where pubname='supabase_realtime' and schemaname='public' and tablename='message_reactions') then alter publication supabase_realtime add table public.message_reactions; end if;
+ if not exists(select 1 from pg_publication_tables where pubname='supabase_realtime' and schemaname='public' and tablename='dm_message_reactions') then alter publication supabase_realtime add table public.dm_message_reactions; end if;
+ if not exists(select 1 from pg_publication_tables where pubname='supabase_realtime' and schemaname='public' and tablename='chat_mentions') then alter publication supabase_realtime add table public.chat_mentions; end if;
+end $$;
