@@ -385,13 +385,12 @@ async function requestJarvisAutoReply(scope,sourceMessageId,contextId){
 async function sendDm(e){
  e.preventDefault();
  const input=$("#body"),body=input.value.trim(),conversationId=activeDm,peer=activeDmPeer;
- if(!body||!conversationId)return;
- const row={conversation_id:conversationId,sender_id:S.session.user.id,body};
- if(replyTarget?.id)row.reply_to=replyTarget.id;
- const {data,error}=await db.from("dm_messages").insert(row).select("id").single();
- if(error)return toast(error.message);
- input.value="";clearReply();
- if(peer?.is_ai||String(peer?.username||"").toLowerCase()==="jarvis")await requestJarvisAutoReply("dm",data.id,conversationId);
+ if(!body||!conversationId||input.dataset.sending==="1")return;
+ const pendingReply=replyTarget;input.dataset.sending="1";input.value="";clearReply();
+ const row={conversation_id:conversationId,sender_id:S.session.user.id,body};if(pendingReply?.id)row.reply_to=pendingReply.id;
+ try{const {data,error}=await withTimeout(db.from("dm_messages").insert(row).select("id").single(),"Message send",12000);if(error)throw error;
+  if(peer?.is_ai||String(peer?.username||"").toLowerCase()==="jarvis")requestJarvisAutoReply("dm",data.id,conversationId).catch(err=>console.warn("Jarvis reply:",err));
+ }catch(error){input.value=body;toast("Message not sent: "+(error.message||String(error)))}finally{delete input.dataset.sending}
 }
 
 async function openJarvis(){
