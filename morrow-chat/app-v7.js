@@ -884,7 +884,7 @@ async function shortsProfile(id){
   const field=kind==="followers"?"follower_id":"following_id",target=kind==="followers"?"following_id":"follower_id";
   const {data,error}=await db.from("shorts_follows").select(field).eq(target,id);if(error)return toast(error.message);
   const ids=(data||[]).map(x=>x[field]),pr=ids.length?await db.from("profiles").select("id,display_name,username,is_verified,is_ai").in("id",ids):{data:[]};
-  modal('<div class="short-follow-list"><small class="eyebrow">MORROW SHORTS</small><h2>'+(kind==="followers"?"Followers":"Following")+'</h2>'+(pr.data||[]).map(x=>'<button data-short-person="'+x.id+'">'+esc(x.is_ai?"Anonymous":displayName(x))+(x.is_verified?check:"")+'<small>@'+esc(x.username)+'</small></button>').join("")||'<p class="muted">No members to show.</p>'+'</div>');
+  modal('<div class="short-follow-list"><small class="eyebrow">MORROW SHORTS</small><h2>'+(kind==="followers"?"Followers":"Following")+'</h2>'+(pr.data||[]).map(x=>'<button data-short-person="'+x.id+'">'+esc(x.is_ai?"Anonymous":displayName(x))+(x.is_verified?check:"")+(x.is_ai?"":'<small>@'+esc(x.username)+'</small>')+'</button>').join("")||'<p class="muted">No members to show.</p>'+'</div>');
   document.querySelectorAll("[data-short-person]").forEach(b=>b.onclick=()=>shortsProfile(b.dataset.shortPerson));
  }
  const originalProfileModal=profileModal;
