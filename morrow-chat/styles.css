@@ -757,8 +757,8 @@ body{font-family:var(--morrow-ui-font,"DM Sans",sans-serif)}
 .admin-stars-controls{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .admin-star-apply{width:100%;padding:11px;border-radius:10px;background:linear-gradient(110deg,#7767e8,#9a89ff);color:white;font-size:10px;font-weight:900}
 .admin-star-note{margin:10px 0 0;color:#81899a;font-size:8px;line-height:1.5}
-.admin-members-title{margin:12px 0 8px;color:#8f97a7;font-size:8px;font-weight:900;letter-spacing:.15em}
-@media(max-width:650px){.morrow-bottom-nav{margin-top:7px;margin-bottom:max(8px,env(safe-area-inset-bottom));gap:5px;padding:5px}.morrow-bottom-action{min-width:128px;min-height:42px;padding:7px 9px}.short-actions{gap:9px}.short-actions button b{width:39px;height:39px;border-radius:13px}.short-actions>small{font-size:7px}.short-caption{padding:12px 10px}.short-title{font-size:12px}.short-comments-head h2{font-size:18px}}
+.admin-search-label{display:block;margin:10px 0 14px;color:#aeb5c3;font-size:10px;font-weight:800}.admin-search-label input{display:block;width:100%;margin-top:7px;padding:11px 12px;border:1px solid #ffffff20;border-radius:10px;background:#11131b;color:#f5f6fb;font-size:12px}.admin-row[hidden]{display:none!important}.admin-followers-panel{border-color:#8b7bff35}.short-view-count{font-size:12px!important;font-weight:850!important;line-height:1.35;white-space:nowrap;color:#fff!important;text-shadow:0 1px 5px #000}.morrow-last-seen{display:block;margin-top:4px;color:#9da7b9;font-size:10px}.morrow-pending-message{opacity:.82}.morrow-send-state{color:#9e94e9;font-size:9px;margin-left:5px}.admin-members-title{margin:12px 0 8px;color:#8f97a7;font-size:8px;font-weight:900;letter-spacing:.15em}
+@media(max-width:650px){.morrow-bottom-nav{margin-top:7px;margin-bottom:max(8px,env(safe-area-inset-bottom));gap:5px;padding:5px}.morrow-bottom-action{min-width:128px;min-height:42px;padding:7px 9px}.short-actions{gap:9px}.short-actions button b{width:39px;height:39px;border-radius:13px}.short-actions>small{font-size:12px;font-weight:850}.short-caption{padding:12px 10px}.short-title{font-size:12px}.short-comments-head h2{font-size:18px}}
 .morrow-light .morrow-bottom-nav{background:#ffffffed;border-color:#dce1ea;box-shadow:0 8px 26px #34415a20}
 .morrow-light .morrow-bottom-action{color:#586274}
 .morrow-light .short-caption{background:linear-gradient(145deg,#fff,#f4f5fb);border-color:#dce1ea}
@@ -801,7 +801,7 @@ body{font-family:var(--morrow-ui-font,"DM Sans",sans-serif)}
 .morrow-system-gift>small{font-size:8px;font-weight:900;letter-spacing:.14em;color:#9b8cff}.morrow-system-gift>p{margin:0;font-size:11px;line-height:1.5;color:inherit}
 .morrow-system-gift-art{width:116px;height:116px;display:grid;place-items:center;overflow:hidden;background:#101116;border-radius:50%;pointer-events:none}
 .morrow-system-gift-art video{width:100%;height:100%;object-fit:contain;background:#101116;pointer-events:none}
-.morrow-chat-subpage .morrow-bottom-nav{display:flex!important;visibility:visible!important;opacity:1!important}
+.morrow-bottom-nav{position:sticky;bottom:0;z-index:40;flex:0 0 auto;margin-top:auto;padding-bottom:max(7px,env(safe-area-inset-bottom))}.main{min-height:0}.morrow-chat-subpage .morrow-bottom-nav{display:flex!important;visibility:visible!important;opacity:1!important}
 .short-video::-webkit-media-controls,.short-video::-webkit-media-controls-enclosure{display:none!important}
 .message-video,.morrow-gift-animation{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 @media(max-width:650px){.morrow-shop-grid{grid-template-columns:1fr 1fr}.morrow-shop-art{height:118px}}
@@ -893,7 +893,7 @@ body{font-family:var(--morrow-ui-font,"DM Sans",sans-serif)}
 .short-actions{position:absolute;right:9px;bottom:clamp(142px,20vh,190px);z-index:5;display:flex;align-items:center;gap:10px;padding:7px 5px;border:1px solid #ffffff16;border-radius:17px;background:#090b12a8;backdrop-filter:blur(12px)}
 .short-actions button{min-width:40px}
 .short-actions button b{width:40px;height:40px;border-radius:13px}
-.short-actions>small{max-width:45px}
+.short-actions>small{max-width:66px;font-size:12px;font-weight:850;line-height:1.25}
 .short-delete-feed{padding:5px 8px;border:1px solid #ff647b55;border-radius:8px;background:#4b1825d9;color:#ffdce2;font-size:9px;font-weight:800}
 .short-delete-feed:disabled{opacity:.5}
 @media(max-width:650px){.short-actions{right:7px;bottom:clamp(135px,19vh,170px);gap:8px;padding:6px 4px}.short-actions button b{width:37px;height:37px}.morrow-reaction-picker button[data-pick]{width:29px;height:29px;flex-basis:29px}}
