@@ -205,7 +205,7 @@ async function openMentionInbox(){
    const {data:conv}=await db.from("dm_conversations").select("id,user_a,user_b").eq("id",item.conversation_id).maybeSingle();
    if(conv){const peerId=conv.user_a===S.session.user.id?conv.user_b:conv.user_a,{data:peer}=await db.from("profiles").select("*").eq("id",peerId).single();if(peer)await openDm(peer,conv.id)}
   }else if(item.room_id){
-   const {data:room}=await db.from("chat_rooms").select("id,name,slug,description,is_public,owner_id,room_type,avatar_url").eq("id",item.room_id).single();if(room)openGroup(room);
+   const {data:room}=await db.from("chat_rooms").select("id,name,slug,description,is_public,owner_id,room_type,avatar_url").eq("id",item.room_id).single();if(room){if(room.slug==="general")openGeneral();else openGroup(room)}
   }else openGeneral();
   setTimeout(()=>{const target=document.querySelector('[data-message-id="'+item.message_id+'"]');if(target){target.scrollIntoView({behavior:"smooth",block:"center"});target.classList.add("reply-highlight")}},700);
   await refreshMentionBadge();
