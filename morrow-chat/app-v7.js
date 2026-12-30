@@ -710,7 +710,9 @@ document.addEventListener("contextmenu",e=>{if(!e.target.closest("input,textarea
   document.getElementById("shorts-my-profile").onclick=()=>shortsProfile(S.me.id);
   v.querySelectorAll("[data-shorts-mode]").forEach(b=>b.onclick=()=>{shortsMode=b.dataset.shortsMode;activeShortTag=null;v.querySelectorAll("[data-shorts-mode]").forEach(x=>x.classList.toggle("active",x===b));loadShorts()});
   await loadShorts();
+  if(targetId){const target=document.querySelector('.short-card[data-short-id="'+targetId+'"]');target?.scrollIntoView({behavior:"smooth",block:"start"});}
  }
+ window.__morrowOpenShort=id=>openShorts(id);
  async function loadShorts(){
   const box=document.getElementById("shorts-feed");if(!box)return;box.innerHTML='<div class="shorts-loading">Loading videos…</div>';
   let q=db.from("shorts_videos").select("id,user_id,title,description,hashtags,storage_path,video_url,created_at").order("created_at",{ascending:false}).limit(100);
@@ -800,7 +802,7 @@ document.addEventListener("contextmenu",e=>{if(!e.target.closest("input,textarea
   modal('<small class="eyebrow">SHARE SHORT</small><h2>Send to</h2><div class="short-share-list"><button id="short-share-copy">Copy Short link</button><button id="short-share-general"># General</button>'+ (pr.data||[]).map(p=>'<button data-short-share-user="'+p.id+'">'+esc(displayName(p))+'</button>').join("")+'</div>');
   $("#short-share-copy").onclick=async()=>{const link=location.origin+location.pathname+"?short="+encodeURIComponent(row.id);try{await navigator.clipboard.writeText(link);toast("Short link copied.")}catch{toast("Copy is unavailable in this browser.")}};
   $("#short-share-general").onclick=async()=>{const r=await db.from("messages").insert({room_id:S.room?.id||window.__morrowGeneralRoom?.id,user_id:S.session.user.id,body:"Shared a Morrow Short: "+(row.title||"Watch this video"),attachment_url:row.video_url,attachment_name:"MORROW_SHORT:"+row.id,attachment_type:"video/mp4"});if(r.error)return toast(r.error.message);$("#modal").innerHTML="";toast("Shared to General.")};
-  document.querySelectorAll("[data-short-share-user]").forEach(b=>b.onclick=async()=>{const peer=b.dataset.shortShareUser,conv=(dms||[]).find(x=>[x.user_a,x.user_b].includes(peer));if(!conv)return toast("Open a direct chat with this member first.");const r=await db.from("dm_messages").insert({conversation_id:conv.id,sender_id:S.session.user.id,body:"Shared a Morrow Short: "+(row.title||"Watch this video"),attachment_url:row.video_url,attachment_name:row.title||"Morrow Short",attachment_type:"video/mp4"});if(r.error)return toast(r.error.message);$("#modal").innerHTML="";toast("Shared to direct messages.")});
+  document.querySelectorAll("[data-short-share-user]").forEach(b=>b.onclick=async()=>{const peer=b.dataset.shortShareUser,conv=(dms||[]).find(x=>[x.user_a,x.user_b].includes(peer));if(!conv)return toast("Open a direct chat with this member first.");const r=await db.from("dm_messages").insert({conversation_id:conv.id,sender_id:S.session.user.id,body:"Shared a Morrow Short: "+(row.title||"Watch this video"),attachment_url:row.video_url,attachment_name:"MORROW_SHORT:"+row.id,attachment_type:"video/mp4"});if(r.error)return toast(r.error.message);$("#modal").innerHTML="";toast("Shared to direct messages.")});
  }
  async function shortsProfile(id){
   const {data:p,error}=await db.from("profiles").select("*").eq("id",id).single();if(error)return toast(error.message);
