@@ -64,7 +64,7 @@ function authView(){ $("#app").innerHTML='<main class="auth"><div class="auth-ca
   }
  };
 }
-function baseShell(){const p=S.me;$("#app").innerHTML='<div class="layout"><aside class="rail"><div class="mark">M</div><i></i><button class="server" id="server-home" type="button" aria-label="Open Morrow chats">MC</button></aside><aside class="channels"><div class="workspace"><b>Morrow</b><small>COMMUNITY SPACE</small><button id="close-chat-sidebar" type="button" aria-label="Close chats">×</button></div><p class="section">CHATS</p><button class="channel general-channel active" id="general-nav"><span class="general-avatar">M<span>✦</span></span><span class="general-label"><b>General</b><small>Public community</small></span></button><button class="channel treasury-channel" id="treasury-nav"><span class="treasury-star">✦</span><span class="general-label"><b>Stars & Gifts</b><small>Your collection</small></span></button><button class="channel jarvis-channel" id="jarvis-nav"><span class="jarvis-nav-orb">AI</span><span class="general-label"><b>Jarvis AI</b><small>Official Morrow AI · Online</small></span><i class="jarvis-online-dot"></i></button><div id="social-nav"><div class="social-nav-head"><span>DIRECT MESSAGES</span></div><div id="dm-nav-list"><p class="nav-empty">Your private chats will appear here</p></div><div class="social-nav-head"><span>GROUPS</span><button id="create-group-short" type="button">+</button><button id="join-group-short" type="button">↗</button></div><div id="group-nav-list"><p class="nav-empty">No groups yet</p></div></div><p class="section online-title">ONLINE NOW <span id="online-count">0</span></p><div id="online-list"></div><div class="dock">'+avatar(p)+'<div><b>'+esc(displayName(p))+'</b><small>'+(p.role==="admin"?"Community owner":"Online")+'</small></div>'+badges(p)+'<button id="profile">⚙</button></div></aside><main class="main"><header><button id="mobile-chat-menu" class="mobile-chat-menu" type="button" aria-label="Open chats">☰</button><div><b><span>#</span> general</b><small>Where the community comes together</small></div><div class="head-actions"><span id="online-head">0 online</span><button id="profile-head" class="profile-head" type="button">My profile</button>'+(p.role==="admin"?'<button id="admin">⚡ Manage</button>':"")+'</div></header><section id="pinned-banner" class="morrow-pinned-banner" hidden></section><section class="feed" id="feed"><div class="welcome"><div>✦</div><section><small>THE BEGINNING OF SOMETHING GOOD</small><h2>Welcome to Morrow.</h2><p>This is the start of <b>#general</b>. Say hello and make yourself at home.</p></section></div><div id="messages"></div></section><footer><div id="reply-preview" hidden></div><form id="composer"><button type="button" class="add" id="add-menu" aria-label="More message options">＋</button><input id="body" maxlength="2000" placeholder="Message #general" autocomplete="off"><button class="send" aria-label="Send message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-5 16-3.5-6.5L4 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m11.5 13.5 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></form><small>Be kind. Keep it Morrow.</small></footer></main><aside class="members" id="members"><b>MEMBERS <span id="member-count">0</span></b><div id="member-list"></div></aside><div id="modal"></div></div>';$("#composer").onsubmit=send;$("#profile").onclick=profileModal;$("#profile-head").onclick=profileModal;$("#add-menu").onclick=attachmentMenu;$("#admin")?.addEventListener("click",adminModal);$("#general-nav").onclick=openGeneral;$("#treasury-nav")?.addEventListener("click",()=>window.treasuryModal?.());$("#jarvis-nav")?.addEventListener("click",openJarvis);$("#create-group-short")?.addEventListener("click",createGroupModal);$("#join-group-short")?.addEventListener("click",joinGroupModal);}
+function baseShell(){const p=S.me;$("#app").innerHTML='<div class="layout"><aside class="rail"><div class="mark">M</div><i></i><button class="server" id="server-home" type="button" aria-label="Open Morrow chats">MC</button></aside><aside class="channels"><div class="workspace"><b>Morrow</b><small>COMMUNITY SPACE</small><button id="close-chat-sidebar" type="button" aria-label="Close chats">×</button></div><p class="section">CHATS</p><button class="channel general-channel active" id="general-nav"><span class="general-avatar">M<span>✦</span></span><span class="general-label"><b>General</b><small>Public community</small></span></button><button class="channel treasury-channel" id="treasury-nav"><span class="treasury-star">✦</span><span class="general-label"><b>Stars & Gifts</b><small>Your collection</small></span></button><button class="channel jarvis-channel" id="jarvis-nav"><span class="jarvis-nav-orb">AI</span><span class="general-label"><b>Jarvis AI</b><small>Official Morrow AI · Online</small></span><i class="jarvis-online-dot"></i></button><div id="social-nav"><div class="social-nav-head"><span>DIRECT MESSAGES</span></div><div id="dm-nav-list"><p class="nav-empty">Your private chats will appear here</p></div><div class="social-nav-head"><span>GROUPS</span><button id="create-group-short" type="button">+</button><button id="join-group-short" type="button">↗</button></div><div id="group-nav-list"><p class="nav-empty">No groups yet</p></div></div><p class="section online-title">ONLINE NOW <span id="online-count">0</span></p><div id="online-list"></div><div class="dock">'+avatar(p)+'<div><b>'+esc(displayName(p))+'</b><small>'+(p.role==="admin"?"Community owner":"Online")+'</small></div>'+badges(p)+'<button id="profile">⚙</button></div></aside><main class="main"><header><button id="mobile-chat-menu" class="mobile-chat-menu" type="button" aria-label="Open chats">☰</button><div><b><span>#</span> general</b><small>Where the community comes together</small></div><div class="head-actions"><button id="morrow-mentions-button" class="morrow-mentions-button" type="button" hidden aria-label="Unread mentions">@<i>0</i></button><span id="online-head">0 online</span><button id="profile-head" class="profile-head" type="button">My profile</button>'+(p.role==="admin"?'<button id="admin">⚡ Manage</button>':"")+'</div></header><section id="pinned-banner" class="morrow-pinned-banner" hidden></section><section class="feed" id="feed"><div class="welcome"><div>✦</div><section><small>THE BEGINNING OF SOMETHING GOOD</small><h2>Welcome to Morrow.</h2><p>This is the start of <b>#general</b>. Say hello and make yourself at home.</p></section></div><div id="messages"></div></section><footer><div id="reply-preview" hidden></div><form id="composer"><button type="button" class="add" id="add-menu" aria-label="More message options">＋</button><input id="body" maxlength="2000" placeholder="Message #general" autocomplete="off"><button class="send" aria-label="Send message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12 20 4l-5 16-3.5-6.5L4 12Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m11.5 13.5 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></form><small>Be kind. Keep it Morrow.</small></footer></main><aside class="members" id="members"><b>MEMBERS <span id="member-count">0</span></b><div id="member-list"></div></aside><div id="modal"></div></div>';$("#composer").onsubmit=send;$("#profile").onclick=profileModal;$("#profile-head").onclick=profileModal;$("#morrow-mentions-button")?.addEventListener("click",openMentionInbox);$("#add-menu").onclick=attachmentMenu;$("#admin")?.addEventListener("click",adminModal);$("#general-nav").onclick=openGeneral;$("#treasury-nav")?.addEventListener("click",()=>window.treasuryModal?.());$("#jarvis-nav")?.addEventListener("click",openJarvis);$("#create-group-short")?.addEventListener("click",createGroupModal);$("#join-group-short")?.addEventListener("click",joinGroupModal);}
 async function boot(sessionOverride=null){
  setBootStage("Connecting to Morrow…");
  await withTimeout(initClient(),"Supabase connection");
@@ -92,7 +92,7 @@ async function boot(sessionOverride=null){
  const r=roomResult.data;
  if(!r)throw new Error("Community room general is missing. Run the room seed from schema.sql in Supabase.");
  if(!r.is_public)throw new Error("Community room general exists but is not public.");
- S.room=r;window.__morrowGeneralRoom=r;shell();
+ S.room=r;window.__morrowGeneralRoom=r;shell();await refreshMentionBadge();
  await withTimeout(Promise.all([loadMessages(),heartbeat()]),"Opening your space",18000);
  db.channel("morrow-messages").on("postgres_changes",{event:"*",schema:"public",table:"messages",filter:"room_id=eq."+r.id},async()=>{if(S.room?.id===r.id&&!activeDm)loadMessages()}).subscribe();
  db.channel("morrow-profiles").on("postgres_changes",{event:"*",schema:"public",table:"profiles"},loadPeople).subscribe();
@@ -108,6 +108,95 @@ function setReplyTarget(message,isDm){
  box.hidden=false;box.innerHTML='<div class="reply-preview-copy"><b>Replying to '+esc(replyTarget.username)+'</b><span>'+esc(replyTarget.body.slice(0,140))+'</span></div><button type="button" aria-label="Cancel reply" id="cancel-reply">×</button>';
  $("#cancel-reply").onclick=clearReply;$("#body").focus();
 }
+
+const MORROW_REACTIONS=["🤣","❤️","🔥","👍","👎"];
+function renderMentionText(value){
+ const raw=String(value||"");
+ return raw.split(/(@[A-Za-z0-9_]{3,24})/g).map(part=>{
+  if(/^@[A-Za-z0-9_]{3,24}$/.test(part))return '<button type="button" class="morrow-mention-link" data-mention-user="'+esc(part.slice(1).toLowerCase())+'">'+esc(part)+'</button>';
+  return esc(part);
+ }).join("");
+}
+async function attachReactions(messages,scope){
+ const ids=(messages||[]).map(m=>m.id).filter(Boolean);if(!ids.length)return;
+ const table=scope==="dm"?"dm_message_reactions":"message_reactions",key=scope==="dm"?"dm_message_id":"message_id";
+ const {data,error}=await db.from(table).select(key+",user_id,emoji").in(key,ids);
+ if(error){console.warn("Message reactions:",error.message);return}
+ const grouped={};(data||[]).forEach(r=>{const id=r[key];(grouped[id]||(grouped[id]=[])).push(r)});
+ messages.forEach(m=>{m.reactions=grouped[m.id]||[]});
+}
+function renderReactionMarkup(rows,id,scope){
+ const counts={};(rows||[]).forEach(r=>{counts[r.emoji]=(counts[r.emoji]||0)+1});
+ const parts=MORROW_REACTIONS.filter(e=>counts[e]).map(e=>'<button type="button" class="morrow-reaction-chip '+((rows||[]).some(r=>r.emoji===e&&r.user_id===S.session.user.id)?"mine":"")+'" data-react="'+esc(e)+'" data-message="'+id+'" data-scope="'+scope+'"><span>'+e+'</span><b>'+counts[e]+'</b></button>');
+ return '<div class="morrow-reaction-row">'+parts.join("")+'<button type="button" class="morrow-react-add" data-react-open="'+id+'" data-scope="'+scope+'" aria-label="Add reaction">＋</button></div>';
+}
+async function openReactionPicker(id,scope,anchor){
+ const old=document.querySelector(".morrow-reaction-picker");old?.remove();
+ const picker=document.createElement("div");picker.className="morrow-reaction-picker";
+ picker.innerHTML=MORROW_REACTIONS.map(e=>'<button type="button" data-pick="'+e+'">'+e+'</button>').join("");
+ (anchor?.closest(".message")||anchor?.parentElement||document.body).append(picker);
+ picker.querySelectorAll("[data-pick]").forEach(b=>b.onclick=async()=>{
+  const table=scope==="dm"?"dm_message_reactions":"message_reactions",key=scope==="dm"?"dm_message_id":"message_id",emoji=b.dataset.pick;
+  const {data:existing,error:q}=await db.from(table).select("id").eq(key,id).eq("user_id",S.session.user.id).eq("emoji",emoji).maybeSingle();
+  if(q)return toast(q.message);
+  const result=existing?await db.from(table).delete().eq("id",existing.id):await db.from(table).insert({[key]:id,user_id:S.session.user.id,emoji});
+  if(result.error)toast(result.error.message);picker.remove();
+  if(scope==="dm")await loadDmMessages();else await loadMessages();
+ });
+ setTimeout(()=>document.addEventListener("click",function close(e){if(!picker.contains(e.target)&&e.target!==anchor){picker.remove();document.removeEventListener("click",close)}},{once:true}),0);
+}
+function bindReactionActions(box,scope){
+ box.querySelectorAll("[data-react-open]").forEach(b=>b.onclick=()=>openReactionPicker(b.dataset.reactOpen,scope,b));
+ box.querySelectorAll("[data-react]").forEach(b=>b.onclick=async()=>{
+  const id=b.dataset.message,emoji=b.dataset.react,table=scope==="dm"?"dm_message_reactions":"message_reactions",key=scope==="dm"?"dm_message_id":"message_id";
+  const {data:existing,error}=await db.from(table).select("id").eq(key,id).eq("user_id",S.session.user.id).eq("emoji",emoji).maybeSingle();
+  if(error)return toast(error.message);
+  const result=existing?await db.from(table).delete().eq("id",existing.id):await db.from(table).insert({[key]:id,user_id:S.session.user.id,emoji});
+  if(result.error)return toast(result.error.message);
+  if(scope==="dm")await loadDmMessages();else await loadMessages();
+ });
+ box.querySelectorAll("[data-mention-user]").forEach(b=>b.onclick=async()=>{
+  const {data:p,error}=await db.from("profiles").select("*").ilike("username",b.dataset.mentionUser).maybeSingle();
+  if(error||!p)return toast("Member not found.");
+  if(typeof publicProfile==="function")publicProfile(p.id);
+ });
+}
+async function saveMessageMentions(body,messageId,scope,contextId){
+ const names=[...new Set([...String(body||"").matchAll(/@([A-Za-z0-9_]{3,24})/g)].map(x=>x[1].toLowerCase()))];
+ if(!names.length)return;
+ const {data:people,error}=await db.from("profiles").select("id,username").in("username",names);
+ if(error)return console.warn("Mention lookup:",error.message);
+ const recipients=(people||[]).filter(p=>p.id!==S.session.user.id);if(!recipients.length)return;
+ const rows=recipients.map(p=>({recipient_id:p.id,mentioner_id:S.session.user.id,scope,message_id:messageId,room_id:scope==="room"?contextId:null,conversation_id:scope==="dm"?contextId:null}));
+ const saved=await db.from("chat_mentions").insert(rows);if(saved.error)console.warn("Mention save:",saved.error.message);
+}
+async function refreshMentionBadge(){
+ const b=document.getElementById("morrow-mentions-button");if(!b||!S.session)return;
+ const {count,error}=await db.from("chat_mentions").select("id",{count:"exact",head:true}).eq("recipient_id",S.session.user.id).is("read_at",null);
+ if(error){console.warn("Mention count:",error.message);return}
+ const n=count||0;b.hidden=n===0;const badge=b.querySelector("i");if(badge)badge.textContent=n>99?"99+":String(n);
+}
+async function openMentionInbox(){
+ const {data,error}=await db.from("chat_mentions").select("id,scope,message_id,room_id,conversation_id,created_at,mentioner_id").eq("recipient_id",S.session.user.id).is("read_at",null).order("created_at",{ascending:false}).limit(100);
+ if(error)return toast(error.message);
+ const ids=[...new Set((data||[]).map(x=>x.mentioner_id))],pr=ids.length?await db.from("profiles").select("id,username,display_name").in("id",ids):{data:[]},pm=Object.fromEntries((pr.data||[]).map(x=>[x.id,x]));
+ if(!data?.length){await refreshMentionBadge();return}
+ modal('<div class="morrow-mention-inbox"><small class="eyebrow">MENTIONS</small><h2>You were mentioned</h2>'+data.map(x=>'<button data-mention-id="'+x.id+'"><b>@'+esc(pm[x.mentioner_id]?.username||"member")+'</b><span>'+new Date(x.created_at).toLocaleString()+'</span><small>'+ (x.scope==="dm"?"Direct message":x.room_id?"Group / community":"Message")+'</small></button>').join("")+'</div>');
+ document.querySelectorAll("[data-mention-id]").forEach(b=>b.onclick=async()=>{
+  const item=data.find(x=>x.id===b.dataset.mentionId);if(!item)return;
+  const upd=await db.from("chat_mentions").update({read_at:new Date().toISOString()}).eq("id",item.id).eq("recipient_id",S.session.user.id);if(upd.error)return toast(upd.error.message);
+  $("#modal").innerHTML="";
+  if(item.scope==="dm"){
+   const {data:conv}=await db.from("dm_conversations").select("id,user_a,user_b").eq("id",item.conversation_id).maybeSingle();
+   if(conv){const peerId=conv.user_a===S.session.user.id?conv.user_b:conv.user_a,{data:peer}=await db.from("profiles").select("*").eq("id",peerId).single();if(peer)await openDm(peer,conv.id)}
+  }else if(item.room_id){
+   const {data:room}=await db.from("chat_rooms").select("id,name,slug,description,is_public,owner_id,room_type,avatar_url").eq("id",item.room_id).single();if(room)openGroup(room);
+  }else openGeneral();
+  setTimeout(()=>{const target=document.querySelector('[data-message-id="'+item.message_id+'"]');if(target){target.scrollIntoView({behavior:"smooth",block:"center"});target.classList.add("reply-highlight")}},700);
+  await refreshMentionBadge();
+ });
+}
+
 function bindMessageActions(box,messages,isDm){
  box.querySelectorAll("[data-reply]").forEach(b=>b.onclick=()=>{const m=messages.find(x=>x.id===b.dataset.reply);if(m)setReplyTarget(m,isDm)});
  box.querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>{const target=box.querySelector('[data-message-id="'+b.dataset.jump+'"]');if(target){target.scrollIntoView({behavior:"smooth",block:"center"});target.classList.add("reply-highlight");setTimeout(()=>target.classList.remove("reply-highlight"),1400)}});
@@ -124,7 +213,7 @@ async function loadMessages(){
  const replyMap=Object.fromEntries((replies.data||[]).map(x=>[x.id,{...x,username:map[x.user_id]?.username||"Member"}]));
  S.messages=(data||[]).map(m=>({...m,profile:map[m.user_id],reply:replyMap[m.reply_to]}));
  const box=$("#messages");if(!box)return;
- box.innerHTML=S.messages.length?S.messages.map(m=>{const p=m.profile||{},owner=p.role==="admin",vip=p.vip_until&&new Date(p.vip_until)>new Date();return '<article class="message '+(p.is_ai?"ai-message ":"")+(p.is_moderator?"sentinel-message ":"")+(owner?"owner-message":vip?"vip-message":"")+'" data-message-id="'+m.id+'">'+avatar(p).replace('class="avatar"','class="avatar" data-profile-id="'+m.user_id+'"')+'<div><div class="meta"><b data-profile-id="'+m.user_id+'" class="message-author">'+esc(displayName(p))+'</b>'+badges(p)+'<time>'+new Date(m.created_at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})+'</time>'+(m.edited_at?'<time>edited</time>':"")+'</div>'+(m.reply?'<button class="message-reply-context" data-jump="'+m.reply_to+'"><b>↪ '+esc(m.reply.username)+'</b><span>'+esc(m.reply.body.slice(0,120))+'</span></button>':"")+'<p>'+esc(m.body)+'</p>'+(m.attachment_url?(String(m.attachment_type||"").startsWith("video/")?(String(m.attachment_name||"").startsWith("MORROW_GIFT:")?'<video class="message-video morrow-gift-animation" src="'+esc(m.attachment_url)+'" autoplay muted loop playsinline preload="auto"></video>':'<video class="message-video" src="'+esc(m.attachment_url)+'" controls playsinline preload="metadata"></video>'):'<img class="message-image" src="'+esc(m.attachment_url)+'" alt="'+esc(m.attachment_name||"Shared image")+'">'):"")+'<div class="actions"><button data-reply="'+m.id+'">Reply</button>'+(m.user_id===S.session.user.id?'<button data-edit="'+m.id+'">Edit</button>':"")+(S.me.role==="admin"?'<button data-delete="'+m.id+'">Delete</button>':"")+'</div></div></article>'}).join(""):'<p class="empty">No messages yet. Start the conversation.</p>';
+ box.innerHTML=S.messages.length?S.messages.map(m=>{const p=m.profile||{},owner=p.role==="admin",vip=p.vip_until&&new Date(p.vip_until)>new Date();return '<article class="message '+(p.is_ai?"ai-message ":"")+(p.is_moderator?"sentinel-message ":"")+(owner?"owner-message":vip?"vip-message":"")+'" data-message-id="'+m.id+'">'+avatar(p).replace('class="avatar"','class="avatar" data-profile-id="'+m.user_id+'"')+'<div><div class="meta"><b data-profile-id="'+m.user_id+'" class="message-author">'+esc(displayName(p))+'</b>'+badges(p)+'<time>'+new Date(m.created_at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})+'</time>'+(m.edited_at?'<time>edited</time>':"")+'</div>'+(m.reply?'<button class="message-reply-context" data-jump="'+m.reply_to+'"><b>↪ '+esc(m.reply.username)+'</b><span>'+esc(m.reply.body.slice(0,120))+'</span></button>':"")+'<p>'+renderMentionText(m.body)+'</p>'+renderReactionMarkup(m.reactions,m.id,"room")'+(m.attachment_url?(String(m.attachment_type||"").startsWith("video/")?(String(m.attachment_name||"").startsWith("MORROW_GIFT:")?'<video class="message-video morrow-gift-animation" src="'+esc(m.attachment_url)+'" autoplay muted loop playsinline preload="auto"></video>':'<video class="message-video" src="'+esc(m.attachment_url)+'" controls playsinline preload="metadata"></video>'):'<img class="message-image" src="'+esc(m.attachment_url)+'" alt="'+esc(m.attachment_name||"Shared image")+'">'):"")+'<div class="actions"><button data-reply="'+m.id+'">Reply</button>'+(m.user_id===S.session.user.id?'<button data-edit="'+m.id+'">Edit</button>':"")+(S.me.role==="admin"?'<button data-delete="'+m.id+'">Delete</button>':"")+'</div></div></article>'}).join(""):'<p class="empty">No messages yet. Start the conversation.</p>';
  bindMessageActions(box,S.messages,false);$("#feed").scrollTop=$("#feed").scrollHeight;
 }
 async function send(e){
@@ -133,7 +222,7 @@ async function send(e){
  const pendingReply=replyTarget,roomId=S.room.id;input.dataset.sending="1";input.value="";clearReply();
  const row={room_id:roomId,user_id:S.session.user.id,body};if(pendingReply?.id)row.reply_to=pendingReply.id;
  try{
-  const {data,error}=await withTimeout(db.from("messages").insert(row).select("id").single(),"Message send",12000);if(error)throw error;
+  const {data,error}=await withTimeout(db.from("messages").insert(row).select("id").single(),"Message send",12000);if(error)throw error;saveMessageMentions(body,data.id,"room",roomId).then(refreshMentionBadge);
   const mentionsJarvis=/(?:@jarvis|(?:^|[\s،.!؟])(?:jarvis|جارویس|جرویس)(?=$|[\s،.!؟]))/i.test(body),repliesToJarvis=!!(pendingReply&&String(pendingReply.username||"").toLowerCase()==="jarvis");
   if(mentionsJarvis||repliesToJarvis)requestJarvisAutoReply("general",data.id,roomId).catch(err=>console.warn("Jarvis reply:",err));
  }catch(error){input.value=body;toast("Message not sent: "+(error.message||String(error)))}finally{delete input.dataset.sending}
@@ -347,9 +436,9 @@ async function loadDmMessages(){
  const replyIds=[...new Set((data||[]).map(m=>m.reply_to).filter(Boolean))],replies=replyIds.length?await db.from("dm_messages").select("id,body,sender_id").in("id",replyIds):{data:[]};
  const replyUserIds=[...new Set((replies.data||[]).map(x=>x.sender_id).filter(id=>!map[id]))],replyPeople=replyUserIds.length?await db.from("profiles").select("id,username,display_name,is_ai").in("id",replyUserIds):{data:[]};(replyPeople.data||[]).forEach(p=>map[p.id]=p);
  const replyMap=Object.fromEntries((replies.data||[]).map(x=>[x.id,{...x,username:map[x.sender_id]?.username||"Member"}]));
- const messages=(data||[]).map(m=>({...m,profile:map[m.sender_id]||{},reply:replyMap[m.reply_to]}));
+ const messages=(data||[]).map(m=>({...m,profile:map[m.sender_id]||{},reply:replyMap[m.reply_to]}));await attachReactions(messages,"dm");
  const box=$("#messages");if(!box)return;
- box.innerHTML=messages.map(m=>{const p=m.profile,owner=p.role==="admin",vip=p.vip_until&&new Date(p.vip_until)>new Date(),isGift=String(m.attachment_name||"").startsWith("MORROW_GIFT:");if(isGift)return '<div class="morrow-system-gift" data-message-id="'+m.id+'"><small>MORROW · GIFT DELIVERY</small><p>'+esc(m.body)+'</p><div class="morrow-system-gift-art"><video src="'+esc(m.attachment_url)+'" autoplay muted loop playsinline preload="auto" controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback draggable="false"></video></div></div>';return '<article class="message '+(m.sender_id===S.session.user.id?"own-message ":"")+(p.is_ai?"ai-message ":"")+(owner?"owner-message":vip?"vip-message":"")+'" data-message-id="'+m.id+'">'+avatar(p).replace('class="avatar"','class="avatar" data-profile-id="'+m.sender_id+'"')+'<div><div class="meta"><b data-profile-id="'+m.sender_id+'" class="message-author">'+esc(displayName(p))+'</b>'+badges(p)+'<time>'+new Date(m.created_at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})+'</time></div>'+(m.reply?'<button class="message-reply-context" data-jump="'+m.reply_to+'"><b>↪ '+esc(m.reply.username)+'</b><span>'+esc(m.reply.body.slice(0,120))+'</span></button>':"")+'<p>'+esc(m.body)+'</p>'+(m.attachment_url?(String(m.attachment_type||"").startsWith("video/")?'<video class="message-video" src="'+esc(m.attachment_url)+'" playsinline muted loop preload="metadata" controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback draggable="false"></video>':'<img class="message-image" src="'+esc(m.attachment_url)+'" alt="'+esc(m.attachment_name||"Shared image")+'">'):"")+'<div class="actions"><button data-reply="'+m.id+'">Reply</button></div></div></article>'}).join("")||'<p class="empty">This is the beginning of your conversation.</p>';
+ box.innerHTML=messages.map(m=>{const p=m.profile,owner=p.role==="admin",vip=p.vip_until&&new Date(p.vip_until)>new Date(),isGift=String(m.attachment_name||"").startsWith("MORROW_GIFT:");if(isGift)return '<div class="morrow-system-gift" data-message-id="'+m.id+'"><small>MORROW · GIFT DELIVERY</small><p>'+esc(m.body)+'</p><div class="morrow-system-gift-art"><video src="'+esc(m.attachment_url)+'" autoplay muted loop playsinline preload="auto" controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback draggable="false"></video></div></div>';return '<article class="message '+(m.sender_id===S.session.user.id?"own-message ":"")+(p.is_ai?"ai-message ":"")+(owner?"owner-message":vip?"vip-message":"")+'" data-message-id="'+m.id+'">'+avatar(p).replace('class="avatar"','class="avatar" data-profile-id="'+m.sender_id+'"')+'<div><div class="meta"><b data-profile-id="'+m.sender_id+'" class="message-author">'+esc(displayName(p))+'</b>'+badges(p)+'<time>'+new Date(m.created_at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})+'</time></div>'+(m.reply?'<button class="message-reply-context" data-jump="'+m.reply_to+'"><b>↪ '+esc(m.reply.username)+'</b><span>'+esc(m.reply.body.slice(0,120))+'</span></button>':"")+'<p>'+renderMentionText(m.body)+'</p>'+renderReactionMarkup(m.reactions,m.id,"dm")'+(m.attachment_url?(String(m.attachment_type||"").startsWith("video/")?'<video class="message-video" src="'+esc(m.attachment_url)+'" playsinline muted loop preload="metadata" controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture disableremoteplayback draggable="false"></video>':'<img class="message-image" src="'+esc(m.attachment_url)+'" alt="'+esc(m.attachment_name||"Shared image")+'">'):"")+'<div class="actions"><button data-reply="'+m.id+'">Reply</button></div></div></article>'}).join("")||'<p class="empty">This is the beginning of your conversation.</p>';
  bindMessageActions(box,messages,true);$("#feed").scrollTop=$("#feed").scrollHeight;
 }
 
@@ -395,7 +484,7 @@ async function sendDm(e){
  if(!body||!conversationId||input.dataset.sending==="1")return;
  const pendingReply=replyTarget;input.dataset.sending="1";input.value="";clearReply();
  const row={conversation_id:conversationId,sender_id:S.session.user.id,body};if(pendingReply?.id)row.reply_to=pendingReply.id;
- try{const {data,error}=await withTimeout(db.from("dm_messages").insert(row).select("id").single(),"Message send",12000);if(error)throw error;
+ try{const {data,error}=await withTimeout(db.from("dm_messages").insert(row).select("id").single(),"Message send",12000);if(error)throw error;saveMessageMentions(body,data.id,"dm",conversationId).then(refreshMentionBadge);
   if(peer?.is_ai||String(peer?.username||"").toLowerCase()==="jarvis")requestJarvisAutoReply("dm",data.id,conversationId).catch(err=>console.warn("Jarvis reply:",err));
  }catch(error){input.value=body;toast("Message not sent: "+(error.message||String(error)))}finally{delete input.dataset.sending}
 }
