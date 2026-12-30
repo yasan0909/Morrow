@@ -160,6 +160,7 @@ async function openReactionPicker(id,scope,anchor){
  setTimeout(()=>document.addEventListener("click",function close(e){if(!picker.contains(e.target)&&e.target!==anchor){picker.remove();document.removeEventListener("click",close)}}),0);
 }
 function bindReactionActions(box,scope){
+ box.querySelectorAll(".message[data-message-id]").forEach(article=>article.addEventListener("click",e=>{if(e.target.closest("button,a,video,img,[data-profile-id]"))return;const add=article.querySelector(".morrow-react-add");openReactionPicker(article.dataset.messageId,scope,add||article)}));
  box.querySelectorAll("[data-react-open]").forEach(b=>b.onclick=()=>openReactionPicker(b.dataset.reactOpen,scope,b));
  box.querySelectorAll("[data-react]").forEach(b=>b.onclick=async()=>{
   const id=b.dataset.message,emoji=b.dataset.react,table=scope==="dm"?"dm_message_reactions":"message_reactions",key=scope==="dm"?"dm_message_id":"message_id";
