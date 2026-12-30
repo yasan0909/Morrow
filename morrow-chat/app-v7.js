@@ -342,7 +342,7 @@ function shell(){
  $("#server-home")?.addEventListener("click",e=>{e.stopPropagation();if($("#modal .backdrop"))return;const panel=$(".channels");if(panel?.classList.contains("mobile-nav-open"))closeChatSidebar();else openChatSidebar()});
  $("#close-chat-sidebar")?.addEventListener("click",closeChatSidebar);
  document.querySelectorAll(".language-toggle").forEach(x=>x.remove());
- shortsNav();loadSocialNav().catch(e=>console.warn("Morrow navigation load:",e));
+ window.__morrowEnsureShortsNav?.();loadSocialNav().catch(e=>console.warn("Morrow navigation load:",e));
 }
 document.addEventListener("click",e=>{
  if(!window.matchMedia("(max-width:650px)").matches)return;
