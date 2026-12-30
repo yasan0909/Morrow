@@ -112,7 +112,19 @@ function setReplyTarget(message,isDm){
 }
 
 
-function morrowLastSeenLabel(value,isAi=false){if(isAi)return "Online now";if(!value)return "Last seen a long time ago";const d=new Date(value);if(!Number.isFinite(d.getTime()))return "Last seen a long time ago";const now=new Date(),age=now-d;if(age<=90000)return "Online now";const t=d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"}),day=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime(),days=Math.floor((day(now)-day(d))/86400000);if(days===0)return "Last seen at "+t;if(days===1)return "Last seen yesterday "+t;if(age>=90*86400000)return "Last seen a long time ago";if(age>=30*86400000)return "Last seen 1 month ago";if(age>=7*86400000)return "Last seen one week ago";return "Last seen "+days+" days ago"}
+function morrowLastSeenLabel(value,isAi=false){
+ if(isAi)return "آنلاین";
+ if(!value)return "لست سین خیلی وقت پیش";
+ const d=new Date(value);if(!Number.isFinite(d.getTime()))return "لست سین خیلی وقت پیش";
+ const now=new Date(),age=now-d;if(age<=90000)return "آنلاین";
+ const time=d.toLocaleTimeString("fa-IR",{hour:"2-digit",minute:"2-digit"}),day=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime(),days=Math.floor((day(now)-day(d))/86400000);
+ if(days===0)return "لست سین این "+time;
+ if(days===1)return "لست سین دیروز "+time;
+ if(age>=90*86400000)return "لست سین خیلی وقت پیش";
+ if(age>=30*86400000)return "لست سین ۱ ماه پیش";
+ if(age>=7*86400000)return "لست سین یک هفته پیش";
+ return "لست سین "+days+" روز پیش";
+}
 function morrowIsOwner(){return String(S.me?.username||"").toLowerCase()==="morrow"}
 function messageAttachmentMarkup(m){
  if(!m.attachment_url)return "";
