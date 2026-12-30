@@ -129,16 +129,14 @@ async function loadMessages(){
 }
 async function send(e){
  e.preventDefault();
- const input=$("#body"),body=input.value.trim();if(!body||!S.room)return;
- const pendingReply=replyTarget;
- const row={room_id:S.room.id,user_id:S.session.user.id,body};
- if(pendingReply?.id)row.reply_to=pendingReply.id;
- const {data,error}=await db.from("messages").insert(row).select("id").single();
- if(error)return toast(error.message);
- input.value="";clearReply();
- const mentionsJarvis=/(?:@jarvis|(?:^|[\s،.!؟])(?:jarvis|جارویس|جرویس)(?=$|[\s،.!؟]))/i.test(body);
- const repliesToJarvis=!!(pendingReply&&String(pendingReply.username||"").toLowerCase()==="jarvis");
- if(mentionsJarvis||repliesToJarvis)await requestJarvisAutoReply("general",data.id,S.room.id);
+ const input=$("#body"),body=input.value.trim();if(!body||!S.room||input.dataset.sending==="1")return;
+ const pendingReply=replyTarget,roomId=S.room.id;input.dataset.sending="1";input.value="";clearReply();
+ const row={room_id:roomId,user_id:S.session.user.id,body};if(pendingReply?.id)row.reply_to=pendingReply.id;
+ try{
+  const {data,error}=await withTimeout(db.from("messages").insert(row).select("id").single(),"Message send",12000);if(error)throw error;
+  const mentionsJarvis=/(?:@jarvis|(?:^|[\\s،.!؟])(?:jarvis|جارویس|جرویس)(?=$|[\\s،.!؟]))/i.test(body),repliesToJarvis=!!(pendingReply&&String(pendingReply.username||"").toLowerCase()==="jarvis");
+  if(mentionsJarvis||repliesToJarvis)requestJarvisAutoReply("general",data.id,roomId).catch(err=>console.warn("Jarvis reply:",err));
+ }catch(error){input.value=body;toast("Message not sent: "+(error.message||String(error)))}finally{delete input.dataset.sending}
 }
 async function editMessage(id){const m=S.messages.find(x=>x.id===id);if(!m)return;modal('<small class="eyebrow">MORROW MESSAGE</small><h2>Edit message</h2><form id="morrow-edit-form"><label>Message<textarea id="morrow-edit-body" maxlength="2000" required>'+esc(m.body)+'</textarea></label><button class="primary" type="submit">Save changes</button></form>');const field=$("#morrow-edit-body");field.focus();field.setSelectionRange(field.value.length,field.value.length);$("#morrow-edit-form").onsubmit=async e=>{e.preventDefault();const body=field.value.trim();if(!body)return toast("Message cannot be empty.");const {error}=await db.from("messages").update({body,edited_at:new Date().toISOString()}).eq("id",id);if(error)return toast(error.message);$("#modal").innerHTML="";await loadMessages()}}
 async function deleteMessage(id){if(!confirm("Delete this message?"))return;const {error}=await db.rpc("admin_delete_message",{target_message:id});if(error)toast(error.message);else loadMessages()}
@@ -171,7 +169,7 @@ window.treasuryModal=async function(){
   const [bal,cat,owned]=await Promise.all([db.rpc("morrow_stars_balance"),db.from("gift_catalog").select("id,slug,name,description,icon,rarity,price,art_key,model_name").eq("active",true).eq("collectible",true).order("sort_order",{ascending:true}),db.from("user_gifts").select("id,acquired_at,level,model_name,background_name,background_hex,backdrop_start_color,backdrop_edge_color,backdrop_pattern_color,backdrop_pattern,gift_catalog(name,slug,rarity,art_key)").eq("owner_id",S.session.user.id).order("acquired_at",{ascending:false})]);
   if(bal.error)throw bal.error;if(cat.error)throw cat.error;if(owned.error)throw owned.error;
   const catalog=cat.data||[],gifts=owned.data||[];
-  const card=g=>'<article class="morrow-shop-card"><div class="morrow-shop-art">'+(["chrono-watch","dark-journal","cosmic-ring","morrow-droid"].includes(g.art_key)?'<video src="./assets/gifts/'+esc(g.art_key)+'.mp4" autoplay muted loop playsinline preload="auto" controlslist="nodownload" disablepictureinpicture></video>':'<span>'+esc(g.icon||"✦")+'</span>')+'</div><div class="morrow-shop-copy"><small>'+esc(String(g.rarity||"COLLECTIBLE").toUpperCase())+'</small><b>'+esc(g.name)+'</b><p>'+esc(g.description||"A Morrow collectible.")+'</p><strong>✦ '+Number(g.price||0).toLocaleString()+' Stars</strong><button class="primary" data-buy-morrow-gift="'+esc(g.slug)+'">Add to collection</button></div></article>';
+  const card=g=>'<article class="morrow-shop-card"><div class="morrow-shop-art">'+(["chrono-watch","dark-journal","cosmic-ring","morrow-droid"].includes(g.art_key)?'<video src="./assets/gifts/'+esc(g.art_key)+'.mp4" autoplay muted loop playsinline preload="auto" controlslist="nodownload" disablepictureinpicture></video>':String(g.art_key||"").startsWith("horse-")?'<img class="morrow-shop-horse-art" src="./assets/horses/file_00000000dff89210bb0fbc23c047ee88.gif" alt="'+esc(g.name)+'">' : '<span>'+esc(g.icon||"✦")+'</span>')+'</div><div class="morrow-shop-copy"><small>'+esc(String(g.rarity||"COLLECTIBLE").toUpperCase())+'</small><b>'+esc(g.name)+'</b><p>'+esc(g.description||"A Morrow collectible.")+'</p><strong>✦ '+Number(g.price||0).toLocaleString()+' Stars</strong><button class="primary" data-buy-morrow-gift="'+esc(g.slug)+'">Add to collection</button></div></article>';
   const list=gifts.map(g=>'<div class="owned-gift"><div class="owned-gift-art">'+(["chrono-watch","dark-journal","cosmic-ring","morrow-droid"].includes(g.gift_catalog?.art_key)?'<video src="./assets/gifts/'+esc(g.gift_catalog.art_key)+'.mp4" autoplay muted loop playsinline preload="metadata" controlslist="nodownload" disablepictureinpicture></video>':String(g.gift_catalog?.art_key||"").startsWith("horse-")?'<img src="./assets/horses/file_00000000dff89210bb0fbc23c047ee88.gif" alt="Morrow horse collectible">':'<span>✦</span>')+'</div><div><b>'+esc(g.gift_catalog?.name||g.model_name||"Collectible")+'</b><small>'+esc(g.gift_catalog?.rarity||"COLLECTIBLE")+' · Level '+Number(g.level||1)+'</small></div></div>').join("")||'<p class="muted">Your collection is empty.</p>';
   root.innerHTML='<div class="backdrop"><section class="modal treasury-modal"><button class="close" type="button">×</button><div class="treasury-top"><small class="eyebrow">MORROW TREASURY</small><h2>Stars & Gifts</h2><div class="star-balance"><span>✦</span><b>'+(Number(bal.data)>1e15?"∞":Number(bal.data||0).toLocaleString())+'</b><small>STARS</small></div></div><div class="treasury-section"><h3>COLLECTIBLE SHOP</h3><div class="morrow-shop-grid">'+(catalog.map(card).join("")||'<p class="muted">No collectibles are available right now.</p>')+'</div></div><div class="treasury-section"><h3>YOUR COLLECTION <span>'+gifts.length+'</span></h3><div class="gift-collection">'+list+'</div></div></section></div>';
   $(".close").onclick=()=>root.innerHTML="";$(".backdrop").onclick=e=>{if(e.target.classList.contains("backdrop"))root.innerHTML=""};
