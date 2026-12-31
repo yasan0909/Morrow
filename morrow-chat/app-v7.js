@@ -332,7 +332,7 @@ async function adminModal(){
  document.querySelectorAll(".admin-row").forEach(row=>row.querySelectorAll("button").forEach(btn=>btn.onclick=async()=>{btn.disabled=true;const p=S.people.find(x=>x.id===row.dataset.id),kind=btn.dataset.kind;if(kind==="ban"){const {error}=await db.rpc("morrow_admin_set_ban",{p_target_user:p.id,p_banned:!p.is_banned,p_reason:"Suspended by Morrow administrator"});if(error){toast(error.message);btn.disabled=false}else{await loadPeople();adminModal()}return}const args={p_target_user:p.id,p_verified:kind==="verify"?!p.is_verified:p.is_verified,p_vip_days:kind==="vip"?(p.vip_until&&new Date(p.vip_until)>new Date()?0:30):-1};const {error}=await db.rpc("morrow_admin_set_badges",args);if(error){toast(error.message);btn.disabled=false}else{await loadPeople();adminModal()}}));
  }
 /* MORROW SOCIAL + COLLECTIBLE UI */
-let activeDm=null,activeDmPeer=null,activeGroup=null,activeJarvis=false,jarvisMessages=[],jarvisThinking=false;
+let activeDm=null,activeDmPeer=null,activeGroup=null,activeJarvis=false,jarvisMessages=[],jarvisThinking=false,jarvisError=null;
 function closeChatSidebar(){const panel=$(".channels");if(panel){panel.classList.remove("mobile-nav-open");panel.setAttribute("aria-hidden","true")}}
 function openChatSidebar(){const panel=$(".channels");if(!panel||$("#modal .backdrop"))return;panel.classList.add("mobile-nav-open");panel.setAttribute("aria-hidden","false")}
 function shell(){
@@ -543,13 +543,25 @@ async function openJarvis(){
  await loadJarvisMessages();
 }
 async function loadJarvisMessages(){
- const {data,error}=await db.from("jarvis_messages").select("id,role,content,created_at").eq("user_id",S.session.user.id).order("created_at",{ascending:false}).limit(100);
- if(error){toast("Jarvis chat database is not ready. Run the Jarvis SQL setup in Supabase.");console.error("Jarvis history:",error.message);return}
- jarvisMessages=(data||[]).reverse();renderJarvisMessages();
+ try{
+  const {data,error}=await db.from("jarvis_messages").select("id,role,content,created_at").eq("user_id",S.session.user.id).order("created_at",{ascending:false}).limit(100);
+  if(error)throw error;
+  jarvisMessages=(data||[]).reverse();
+  renderJarvisMessages();
+  return true;
+ }catch(error){
+  console.error("Jarvis history:",error);
+  jarvisError="Could not load Jarvis history: "+(error?.message||String(error));
+  renderJarvisMessages();
+  return false;
+ }
 }
 function renderJarvisMessages(){
  const box=$("#messages");if(!box||!activeJarvis)return;
- box.innerHTML=(jarvisMessages.length?jarvisMessages.map(m=>'<article class="jarvis-row '+(m.role==="assistant"?"assistant":"user")+'">'+(m.role==="assistant"?'<div class="jarvis-message-mark">AI</div>':"")+'<div class="jarvis-bubble"><small>'+(m.role==="assistant"?"JARVIS AI":"YOU")+'</small><p>'+esc(m.content)+'</p><time>'+new Date(m.created_at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})+'</time></div></article>').join(""):'<div class="jarvis-empty"><span>✦</span><b>Start a conversation</b><p>Ask Jarvis about Morrow, coding, ideas, or anything you want to learn.</p></div>')+(jarvisThinking?'<div class="jarvis-row assistant"><div class="jarvis-message-mark">AI</div><div class="jarvis-bubble jarvis-typing"><small>JARVIS AI</small><span></span><span></span><span></span></div></div>':"");
+ const history=jarvisMessages.length?jarvisMessages.map(m=>'<article class="jarvis-row '+(m.role==="assistant"?"assistant":"user")+'">'+(m.role==="assistant"?'<div class="jarvis-message-mark">AI</div>':"")+'<div class="jarvis-bubble"><small>'+(m.role==="assistant"?"JARVIS AI":"YOU")+'</small><p>'+esc(m.content)+'</p><time>'+new Date(m.created_at).toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"})+'</time></div></article>').join(""):'<div class="jarvis-empty"><span>✦</span><b>Start a conversation</b><p>Ask Jarvis about Morrow, coding, ideas, or anything you want to learn.</p></div>';
+ const error=jarvisError?'<article class="jarvis-row assistant jarvis-error-row" role="alert" aria-live="assertive"><div class="jarvis-message-mark">!</div><div class="jarvis-bubble jarvis-error"><small>JARVIS ERROR · MESSAGE NOT COMPLETED</small><p>'+esc(jarvisError)+'</p><span class="jarvis-error-note">This error stays here until the next send attempt.</span></div></article>':"";
+ const thinking=jarvisThinking?'<div class="jarvis-row assistant"><div class="jarvis-message-mark">AI</div><div class="jarvis-bubble jarvis-typing"><small>JARVIS AI</small><span></span><span></span><span></span></div></div>':"";
+ box.innerHTML=history+error+thinking;
  const feed=$("#feed");if(feed)feed.scrollTop=feed.scrollHeight;
 }
 async function sendJarvis(e){
@@ -559,6 +571,7 @@ async function sendJarvis(e){
  if(content.length>2500)return toast("Message is too long.");
  const sendButton=$("#composer .send");if(sendButton)sendButton.disabled=true;
  input.value="";
+ jarvisError=null;
  jarvisThinking=true;renderJarvisMessages();
  try{
   const inserted=await db.from("jarvis_messages").insert({user_id:S.session.user.id,role:"user",content}).select("id,role,content,created_at").single();
@@ -579,18 +592,10 @@ async function sendJarvis(e){
   await loadJarvisMessages();
  }catch(error){
   console.error("Jarvis dedicated chat failed:",error);
+  const detail=String(error?.message||error||"Unknown error");
   await loadJarvisMessages();
-  const box=$("#messages");
-  if(box){
-   const row=document.createElement("article");
-   row.className="jarvis-row assistant";
-   const mark=document.createElement("div");mark.className="jarvis-message-mark";mark.textContent="!";
-   const bubble=document.createElement("div");bubble.className="jarvis-bubble jarvis-error";
-   const label=document.createElement("small");label.textContent="JARVIS ERROR";
-   const detail=document.createElement("p");detail.textContent=error?.message||String(error)||"Unknown error";
-   bubble.append(label,detail);row.append(mark,bubble);box.append(row);
-   const feed=$("#feed");if(feed)feed.scrollTop=feed.scrollHeight;
-  }
+  jarvisError=detail;
+  renderJarvisMessages();
  }finally{jarvisThinking=false;if(sendButton)sendButton.disabled=false;renderJarvisMessages();input.focus();}
 }
 
