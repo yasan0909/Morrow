@@ -1077,3 +1077,12 @@ img,video,canvas,svg{-webkit-user-drag:none!important;user-drag:none!important}
 /* Keep Jarvis failures readable inside the conversation instead of behind transient toasts. */
 .jarvis-bubble.jarvis-error{border:1px solid rgba(190,76,76,.55);background:rgba(190,76,76,.09)}
 .jarvis-bubble.jarvis-error p{white-space:pre-wrap;overflow-wrap:anywhere}
+
+/* Jarvis errors remain readable above the composer and navigation overlays. */
+.jarvis-error-row{position:sticky;bottom:8px;z-index:80;align-items:flex-start;margin:14px 8px 10px;padding:10px;border:1px solid #d65c6c88;border-radius:14px;background:linear-gradient(145deg,#2b171cfa,#17191ff7);box-shadow:0 10px 30px #000b;backdrop-filter:blur(14px)}
+.jarvis-error-row .jarvis-message-mark{background:linear-gradient(145deg,#d85b6c,#712b3b);border-color:#ff9aaa;color:#fff}
+.jarvis-bubble.jarvis-error{max-width:100%;width:100%;border:1px solid #d65c6c88!important;background:linear-gradient(135deg,#351b22,#24191e)!important;box-shadow:none!important;animation:none!important}
+.jarvis-bubble.jarvis-error:before,.jarvis-bubble.jarvis-error:after{display:none!important}
+.jarvis-bubble.jarvis-error small{color:#ff9aa8!important}
+.jarvis-bubble.jarvis-error p{color:#fff0f2!important;white-space:pre-wrap;overflow-wrap:anywhere}
+.jarvis-error-note{display:block;margin-top:8px;color:#c99ba3;font-size:9px}
