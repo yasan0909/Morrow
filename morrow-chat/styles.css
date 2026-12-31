@@ -1073,3 +1073,7 @@ img,video,canvas,svg{-webkit-user-drag:none!important;user-drag:none!important}
 #composer .send,.main footer form .send,.jarvis-composer .send{background:linear-gradient(135deg,#1677f2,#268cff)!important;color:#fff!important;border:1px solid #58a5ff!important;box-shadow:0 4px 14px #1677f244!important}
 #composer .send:hover,.main footer form .send:hover,.jarvis-composer .send:hover{background:linear-gradient(135deg,#0d68df,#1677f2)!important;box-shadow:0 5px 18px #1677f266!important}
 #composer .send:disabled,.main footer form .send:disabled{opacity:.48!important;filter:saturate(.7)}
+
+/* Keep Jarvis failures readable inside the conversation instead of behind transient toasts. */
+.jarvis-bubble.jarvis-error{border:1px solid rgba(190,76,76,.55);background:rgba(190,76,76,.09)}
+.jarvis-bubble.jarvis-error p{white-space:pre-wrap;overflow-wrap:anywhere}
