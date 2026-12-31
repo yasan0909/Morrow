@@ -579,8 +579,18 @@ async function sendJarvis(e){
   await loadJarvisMessages();
  }catch(error){
   console.error("Jarvis dedicated chat failed:",error);
-  toast("Jarvis: "+(error instanceof TypeError&&/fetch/i.test(error.message)?"Connection to Jarvis server failed. Check your connection and retry.":(error.message||"temporarily unavailable.")));
   await loadJarvisMessages();
+  const box=$("#messages");
+  if(box){
+   const row=document.createElement("article");
+   row.className="jarvis-row assistant";
+   const mark=document.createElement("div");mark.className="jarvis-message-mark";mark.textContent="!";
+   const bubble=document.createElement("div");bubble.className="jarvis-bubble jarvis-error";
+   const label=document.createElement("small");label.textContent="JARVIS ERROR";
+   const detail=document.createElement("p");detail.textContent=error?.message||String(error)||"Unknown error";
+   bubble.append(label,detail);row.append(mark,bubble);box.append(row);
+   const feed=$("#feed");if(feed)feed.scrollTop=feed.scrollHeight;
+  }
  }finally{jarvisThinking=false;if(sendButton)sendButton.disabled=false;renderJarvisMessages();input.focus();}
 }
 
